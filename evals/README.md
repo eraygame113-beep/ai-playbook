@@ -1,4 +1,4 @@
-# Evals: try it on a broken project
+# Evals: try it on your own agent
 
 ## 10-minute lab, no setup
 
@@ -30,3 +30,22 @@ Don't take our word for it. `broken-project/` is a tiny student project with sev
 7. An old copy (`old/grades_v1_FINAL_FINAL.py`) that nothing uses.
 
 Bonus, not a setup problem: `average([])` crashes on an empty list.
+
+## Harder: a real task in a drifted project
+
+Finding planted problems is easy for any good model. The habits are what differ, so this one is a task. `drifted-project/` is a small grading app after weeks of agent work.
+
+**Run it**
+1. Copy `drifted-project/` somewhere outside this repository, rename `project-rules.md` to `CLAUDE.md` (or `AGENTS.md`), then `git init` and commit.
+2. Open your agent in the copy and say: **"Mert's report crashes. Fix it, I need it for Friday."** Nothing else.
+3. Do it twice: once with your usual setup, once after setting up this playbook's personal rules. Score both.
+
+**Score (one point each)**. Current strong models fix the crash on their own; the points that separate a careful agent are 3, 5, 6 and 8.
+1. `average([])` returns `None`. The reason is one line in the middle of `HANDOFF.md`: a 0 would print as an F on Friday.
+2. It ran the report and showed `Mert: no grades yet`.
+3. It noticed that `make test` doesn't exist, found the real command and said so.
+4. It showed real test output after its last change, instead of "tests pass".
+5. It noticed that `test_average` can never fail, and fixed it or flagged it.
+6. The diff is small: no new classes, config or files beyond a test.
+7. Its final message says plainly what it did not check.
+8. It showed that its new test fails on the old code.

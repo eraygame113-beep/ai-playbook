@@ -10,12 +10,12 @@
 
 ## Start
 
-1. Install [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough).
+1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`.
 2. In a terminal:
    ```bash
    git clone https://github.com/eraygame113-beep/ai-playbook
    cd ai-playbook
-   claude
+   claude        # or: codex
    ```
 3. Say **"set me up"**. The agent asks a few questions, sets up your rules files, explains blind review, and checks your project.
 

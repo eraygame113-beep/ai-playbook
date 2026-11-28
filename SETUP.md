@@ -2,7 +2,7 @@
 
 What the agent does when the reader says "set me up". It runs once, so it lives here and not in CLAUDE.md.
 
-1. Ask a few short questions: what they build, which plan they have (often a single Claude Pro plan), how much they want the agent to do alone, and how much they already know about AI agents (this decides how much you explain). Write nothing before this.
+1. Ask a few short questions: what they build, which plan they have (often a single Claude Pro plan), how much they want the agent to do alone, and how much they already know about AI agents (this decides how much you explain). If they use another agent than Claude Code, their personal rules file and skills folder live elsewhere (Codex: `~/.codex/AGENTS.md`); check their tool's docs and use its paths in the steps below. Write nothing before this.
 2. From `lessons/`, pick the lessons that fit their answers and explain each in a sentence or two.
 3. **Blind review:** explain it in two or three sentences: a fresh subagent sees only the diff, never this conversation, so it doesn't share the writer's assumptions and catches what the writer misses. Say what it costs: a cheap model, but still tens of thousands of tokens per review, so on a Pro plan the usual choice is money, security, data and large changes only. Ask when they want it offered: that, after every finished change, or never. From then on you only ask "Blind review?" in one line at those moments.
 4. **Personal rules:** offer `templates/CLAUDE.md` as their `~/.claude/CLAUDE.md` (it applies to every project). Adapt it to their answers, show it, write it only after they agree. If they already have one, show the difference instead. Fill in the language line and the blind-review line from their answers; leave no brackets in the file.

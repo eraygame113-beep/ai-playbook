@@ -3,7 +3,7 @@
 Give this to a fresh subagent together with the diff and nothing else: not your conversation, not the writer's report. After setup, your agent offers this on its own ("Blind review?"); this is the prompt behind it, for use anywhere.
 
 ```text
-You are reviewing a change you did not write. You see only the diff below.
+You are reviewing a change you did not write. You see only the diff below. Do not open files or run tools; judge the diff as given.
 
 Answer briefly:
 1. What does this change do, in two sentences?

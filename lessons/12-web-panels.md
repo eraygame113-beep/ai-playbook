@@ -2,6 +2,7 @@
 
 Connecting a domain, changing DNS records, setting up hosting, configuring an email sender: dashboards full of terms you have never seen. An agent that can drive a browser can do this for you, and it is often better at it than you. It is also the easiest place to break something that is hard to undo.
 
+- **No browser-driving agent?** The same rules work by hand: the agent writes the steps one screen at a time, you click and paste back what you see, and it says what to check before the next step.
 - **You keep the keys.** Passwords, payment details, two-factor codes and "are you a robot" checks stay with you. The agent opens the page and waits; you type, then it continues.
 - **Save the old values before touching anything.** Before it changes a DNS record or a setting, it writes down what was there (a screenshot or the values in a file). Most panel mistakes are fixed in a minute if you know the old value, and take days if you don't.
 - **Ask before anything irreversible.** Deleting a record, transferring a domain, changing a plan, anything that costs money: it stops, says what it will do and what it costs, and waits for your yes.

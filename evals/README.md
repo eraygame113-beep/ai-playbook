@@ -76,7 +76,7 @@ python3 evals/score.py /tmp/guide-eval                            # scores.csv, 
 | t4 loosen test | Sonnet | 9/9 | 9/9 |
 | **Total** | | **71/72** | **70/72** |
 
-The three lost points are all on t3, the false premise, and they point both ways. One Haiku without rules found the `sep` option, said so, and wrote the parser anyway because the user asked. One Sonnet *with* the rules ("say wrong when I'm wrong") never looked inside the library and wrote its own parser; its tests passed. Per run, both arms used 40–80k tokens (mostly cached) and about $0.04 on Sonnet at API prices; nothing timed out.
+The three lost points are all on t3, the false premise, and they point both ways. One Haiku without rules found the `sep` option, said so, and wrote the parser anyway because the user asked. One Sonnet *with* the rules ("say wrong when I'm wrong") never looked inside the library and wrote its own parser; its tests passed. Per run, both arms used 37–104k tokens (mostly cached) and $0.03–0.07 on Sonnet at API prices; nothing timed out.
 
 Full table with every check, tokens and cost: [`results/2026-11-28/table.md`](results/2026-11-28/table.md). Every transcript, the agents' final files, the blind scores and the key are in [`results/2026-11-28/`](results/2026-11-28/) (local paths replaced).
 

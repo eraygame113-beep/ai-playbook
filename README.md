@@ -42,6 +42,8 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). About the
 
 - **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
 
+Want proof first? [evals/](evals/README.md) has a broken project with seven planted problems to try on your own agent.
+
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
 
 ---

@@ -15,7 +15,7 @@
    cd ai-playbook
    claude
    ```
-3. Say **"set me up"**. The agent asks a few questions, sets up your rules files and two skills, and checks your project.
+3. Say **"set me up"**. The agent asks a few questions, sets up your rules files, explains blind review, and checks your project.
 
 ## Lessons
 
@@ -40,9 +40,8 @@ Words you may not know: [glossary](lessons/README.md#words-used-here).
 ## Things you can say
 
 - **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
-- **"Blind-review this change."** A fresh agent reviews your change seeing only the diff.
 
-No commands to learn; `/checkup` and `/blind-review` are optional shortcuts. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
+No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
 
 ---
 

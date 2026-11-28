@@ -21,6 +21,7 @@ A project's own CLAUDE.md wins where it sets a rule on the same topic.
 ## Agents
 - Research (fetch, measure, scan, convert) goes to a subagent on a cheap model. Judgement (quality, risk, design) stays on the strong model.
 - Small one-off tasks stay in the main session.
+- Blind review: after [every finished change / money, security or data changes], ask me "Blind review?" in one line. On yes, give a fresh subagent on a cheap model (stronger for money, security, data) only the diff and these questions: what does it do, what about the default or empty case, what could go wrong with money, access or personal data, do the tests fail when the code is broken, does the same pattern live elsewhere, is there a simpler way; end with one verdict line. Its findings are candidates: check before fixing.
 - Second opinion: a fresh subagent that hasn't seen this conversation, given only the material and the question.
 - What another model says is a list of candidates: measure before applying it, and its "no problem" doesn't close anything.
 

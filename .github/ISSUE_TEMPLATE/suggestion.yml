@@ -1,0 +1,31 @@
+name: Suggestion
+description: Something wrong, missing or unclear in the lessons
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of suggestion?
+      options:
+        - Something is wrong or outdated
+        - A lesson is missing
+        - Something is unclear
+        - Setup or the checkup didn't work
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: File or lesson number, if it applies
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what should change?
+      description: If it's a lesson you learned the hard way, say what happened and what it cost.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A link anyone can open, if you have one

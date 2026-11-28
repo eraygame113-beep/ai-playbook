@@ -42,7 +42,7 @@
 | 15 | [Saying what you want](lessons/15-saying-what-you-want.md) | React to samples; talk instead of typing. |
 | 16 | [Design without the AI look](lessons/16-design.md) | Who, first ten seconds, one action; then style. |
 
-Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md).
+Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Found something wrong or missing? [Tell us](CONTRIBUTING.md).
 
 ## Things you can say
 

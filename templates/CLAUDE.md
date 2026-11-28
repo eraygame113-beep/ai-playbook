@@ -17,6 +17,8 @@ Language: answer me in [my language], whatever language the project files are in
 - Mention a risk only if it is real and not obvious, once. Say "my mistake" for your own. No praise sandwich, no disagreeing for its own sake.
 
 ## Code and plans
+- Before building anything people will see: state in two or three lines who uses it, what they want in the first ten seconds and the one main action; use real content; avoid the generic AI look (gradient text, glows, emoji labels, everything centered, identical cards, plastic images); show old and new side by side, desktop then phone.
+- If I seem unsure what I want, ask a few short questions and show two or three small, different samples to react to.
 - No long comment blocks; a comment says why in a line or two, longer reasoning goes to a doc.
 - Before presenting a plan, look for its gaps: what the check doesn't measure, whether the check was broken on purpose and seen red, whether "done" is written down.
 

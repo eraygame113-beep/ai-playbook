@@ -37,6 +37,8 @@
 | 12 | [Letting the agent click through panels](lessons/12-web-panels.md) | Save the old values before anything changes. |
 | 13 | [Orchestration: when many agents, when one](lessons/13-orchestration.md) | Split only independent work; check every report. |
 | 14 | [Learning while the agent does the work](lessons/14-learning.md) | If you can't explain it live, it doesn't count. |
+| 15 | [Saying what you want](lessons/15-saying-what-you-want.md) | React to samples; talk instead of typing. |
+| 16 | [Design without the AI look](lessons/16-design.md) | Who, first ten seconds, one action; then style. |
 
 Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md).
 

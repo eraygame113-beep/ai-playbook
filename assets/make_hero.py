@@ -124,7 +124,7 @@ bx,by=px_+70,py-190
 a(f'''<g filter="url(#glow)" opacity=".35"><rect x="{bx-4}" y="{by-4}" width="388" height="84" rx="40" fill="#ffe2b4"/></g>
 <rect x="{bx}" y="{by}" width="380" height="76" rx="38" fill="#fff8ee"/>
 <path d="M{bx+40} {by+70} L{bx-18} {by+112} L{bx+78} {by+74} Z" fill="#fff8ee"/>
-<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">I said ONE subagent...</text>''')
+<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#2a1a2e">I only asked one question!</text>''')
 # creatures: placement
 items=[]
 peak=(tx+tw-6,tt+4); base_r=tx+tw+640

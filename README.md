@@ -53,6 +53,8 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
+**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents with the guide's rules scored 70/72 and agents without them 71/72 (Sonnet and Haiku, 48 runs). No difference: current models already have those habits on small tasks. Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
+
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
 
 ---

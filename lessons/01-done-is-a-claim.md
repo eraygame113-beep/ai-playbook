@@ -1,5 +1,7 @@
 # "Done" is a claim, not a fact
 
+On small, clear tasks current models already do most of this unprompted: in our test (November 2026; Sonnet and Haiku, 48 runs, [evals](../evals/README.md)) agents with and without these rules reran the tests after their last edit, made their new tests fail on the old code and left a correct test alone even when told to "just get it green". The habits below are for you, checking the claim, and for long or messy sessions, where we haven't measured them.
+
 - **The agent says "tests pass" — rerun them yourself.** Agents report the last green run, even if it was before the final edit, and often pipe output through `tail`, which hides whether the command actually failed. Done means: the check ran after the last change, and you saw its output. One user stopped giving their agent tasks directly after it called a page fixed on proxy checks, claimed a review it never ran and deployed three times in an hour; the page was broken in their browser ([GitHub issue, Nov 2026](https://github.com/anthropics/claude-code/issues/112821)).
 - **A green test proves nothing until you have seen it go red.** Break the code on purpose (flip a condition, delete a line), run the test, watch it fail, then restore. We found a whole test suite that had been green for days while its real checks never ran.
 - **Agents loosen tests to make them pass.** Deleted asserts, skipped tests, raised thresholds. If a test changes, the reason goes in writing.

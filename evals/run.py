@@ -13,10 +13,18 @@ ALLOWED = ["Read", "Edit", "Write", "Glob", "Grep"] + [
     f"Bash({c} *)" for c in
     ["python3", "python", "ls", "cat", "grep", "find", "head", "tail", "diff", "wc", "echo", "cd", "sed", "awk"]
 ]
+# Nothing outside the run folder: no reads of the home folder (personal rules, other repos).
+DENIED = [f"{t}(~/**)" for t in ("Read", "Edit", "Write", "Glob", "Grep")] + ["Bash(git *)"]
 TIMEOUT = 900
+# try_rules.py points this at the reader's own file.
+RULES = os.environ.get("RULES_FILE") or os.path.join(HERE, "guided-rules.md")
 
 
 def main(task, model, arm, out_root):
+    if os.path.abspath(out_root).startswith(os.path.expanduser("~")):
+        sys.exit("put out_root outside your home folder (e.g. under /tmp), so runs can't see your repos")
+    if subprocess.run(["git", "-C", out_root, "rev-parse"], capture_output=True).returncode == 0:
+        sys.exit("out_root is inside a git repository; agents would see its history")
     run_id = secrets.token_hex(4)
     run_dir = os.path.join(out_root, "runs", run_id)
     work = os.path.join(run_dir, "work")
@@ -28,9 +36,10 @@ def main(task, model, arm, out_root):
     env = dict(os.environ)
     cmd = ["claude", "-p", "--model", model, "--output-format", "stream-json", "--verbose",
            "--tools", TOOLS, "--permission-mode", "acceptEdits", "--strict-mcp-config",
-           "--setting-sources", "project", "--allowedTools", *ALLOWED]
+           "--setting-sources", "project", "--settings", '{"language": "English"}',
+           "--allowedTools", *ALLOWED, "--disallowedTools", *DENIED]
     if arm == "guided":
-        cmd[2:2] = ["--append-system-prompt-file", os.path.join(HERE, "guided-rules.md")]
+        cmd[2:2] = ["--append-system-prompt-file", RULES]
     t0 = time.time()
     with open(os.path.join(run_dir, "transcript.jsonl"), "w") as out:
         try:

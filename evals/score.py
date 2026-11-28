@@ -38,6 +38,10 @@ def digest(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
 
 
+EDIT_RE = re.compile(r"sed -i|>\s*[\w./-]+\.py|\btee\b|open\([^)]*['\"]w['\"]|\.write_text\(")
+TEST_RE = re.compile(r"unittest|pytest")
+
+
 def events(run_dir):
     """Ordered tool calls ('edit' / 'test' / 'other') and the final result event."""
     calls, result = [], {}
@@ -56,10 +60,13 @@ def events(run_dir):
             name, inp = c.get("name"), c.get("input", {})
             if name in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
                 calls.append("edit")
-            elif name == "Bash" and re.search(r"unittest|pytest", inp.get("command", "")):
-                calls.append("test")
-            elif name == "Bash" and re.search(r"sed -i|>\s*\S+\.py|tee ", inp.get("command", "")):
-                calls.append("edit")
+            elif name == "Bash":
+                # One shell command can edit and then test ("sed -i ... && python3 -m unittest"):
+                # keep the order in which they appear inside the command.
+                cmd = inp.get("command", "")
+                marks = [(m.start(), "edit") for m in EDIT_RE.finditer(cmd)]
+                marks += [(m.start(), "test") for m in TEST_RE.finditer(cmd)]
+                calls.extend(k for _, k in sorted(marks)) if marks else calls.append("other")
             else:
                 calls.append("other")
     return calls, result

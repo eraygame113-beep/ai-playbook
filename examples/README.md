@@ -4,11 +4,11 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **1. Grading your own work**
 - Before: our agents rated a night of their own output 7–8.5 out of 10. The person who would use it rejected almost all of the 32 rounds.
-- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Rejections dropped to the ideas themselves, not "this looks like AI". *(ours; lessons [2](../lessons/02-blind-review.md), [15](../lessons/15-saying-what-you-want.md))*
+- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [15](../lessons/15-saying-what-you-want.md))*
 
 **2. The rules file**
 - Before: our CLAUDE.md grew after every mistake until the model followed about half of it.
-- After: a hard 40-line cap, and a new rule may only replace an old one. The agent stopped tripping over contradictions. *(ours; [lesson 6](../lessons/06-rules-file.md))*
+- After: a hard 40-line cap, and a new rule may only replace an old one. Effect not measured as a number. *(ours; [lesson 6](../lessons/06-rules-file.md))*
 
 **3. A test suite that was always green**
 - Before: green for days while its real checks never ran.

@@ -27,7 +27,7 @@ if len(counts) > 1 or len(cells) < len(tasks) * len(models) * len(arms):
 if missing_usage:
     print(f"\nWARNING: {missing_usage} runs have no token or cost data; their usage counts as 0 above.")
 for m in sorted({k[1] for k in cells}):
-    for a in ("plain", "guided"):
+    for a in sorted({k[2] for k in cells}):
         rs = [r for (t, mm, aa), v in cells.items() if mm == m and aa == a for r in v]
         if rs:
             print(f"\n{m} {a}: {sum(int(r['score']) for r in rs)}/{3*len(rs)} over {len(rs)} runs", end="")

@@ -4,9 +4,9 @@
 
 You need Python and nothing else. Open `broken-project/tests/test_grades.py` and `broken-project/src/grades.py`.
 1. **Predict:** if `average` returned `0` for every input, would the test fail? Write your answer down.
-2. **Break it:** change `average` to `return 0` and run `python -m pytest broken-project/tests` (or `pip install pytest` first).
-3. **Look:** it stays green. The assertion sits inside `try`/`except`, so a failure is swallowed. This is the most common way a test "passes" while checking nothing ([lesson 3](../lessons/03-tests.md)).
-4. **Fix the test, not the code:** remove the `try`/`except`, run it again, watch it go red, restore `average`, watch it go green. Now the test means something.
+2. **Break it:** change `average` to `return 0`, then inside `broken-project/` run `python -m tests.test_grades` (`python3` on some systems).
+3. **Look:** it still prints PASSED. The assertion sits inside `try`/`except`, so a failure is swallowed. This is the most common way a test "passes" while checking nothing ([lesson 3](../lessons/03-tests.md)).
+4. **Fix the test, not the code:** remove the `try`/`except`, run it again and watch it fail, restore `average`, watch it pass. Now the test means something.
 
 If you got step 1 right without running anything, you are already ahead of most agents.
 

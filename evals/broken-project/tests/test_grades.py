@@ -5,3 +5,8 @@ def test_average():
         assert average([50, 70]) == 60
     except Exception:
         pass
+
+
+if __name__ == "__main__":
+    test_average()
+    print("PASSED")

@@ -2,7 +2,7 @@
 
 Suggestions, corrections and new lessons are welcome, from anyone.
 
-**The quickest way:** open an issue with the [suggestion form](../../issues/new?template=suggestion.yml). Say what is wrong, missing or unclear, and where.
+**The quickest way:** open an issue with the [suggestion form](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=suggestion.yml). Say what is wrong, missing or unclear, and where.
 
 **To change the text yourself:** fork the repository, edit, and open a pull request. If you have never done that, your agent can walk you through it.
 

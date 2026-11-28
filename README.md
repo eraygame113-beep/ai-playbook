@@ -8,7 +8,7 @@
 
 For people who use a coding agent (Claude Code, Codex) on real work, or are about to, and keep getting "done" that isn't. A real case: an agent called a page fixed, claimed a review it never ran and deployed three times in an hour; the page was still broken in the user's browser ([GitHub issue, Nov 2026](https://github.com/anthropics/claude-code/issues/112821)). The habit that catches it: "show me the check you ran after your last change." More cases, before and after: [examples/](examples/README.md).
 
-**Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "This is a great idea, right?" In a new chat ask: "Score this idea out of 10, give the strongest argument against it, and say what would raise the score." Compare the two answers. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
+**Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "I think this is a great idea. Score it out of 10 and give the strongest argument against it." In a new chat ask the same without the first sentence: "Score this idea out of 10 and give the strongest argument against it." Compare the two answers; one pair is a demonstration, not a measurement. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
 
 ## Start
 

@@ -4,7 +4,7 @@ Running ten agents at once feels productive. Most of the time one session does t
 
 **When one session is right**
 - The job finishes in a handful of steps, the steps depend on each other, or the changes sit in the same few files (parallel writers would collide).
-- The context it needs is already in your session. A subagent doesn't see your conversation, and every brief drops detail.
+- The context it needs is already in your session. A subagent usually doesn't see your conversation (some tools can start one that inherits it; for a review, start it empty), and every brief drops detail.
 
 **When to split the work**
 - The pieces are truly independent: different folders, different questions, nothing one needs from another.

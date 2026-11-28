@@ -1,4 +1,4 @@
-# CLAUDE.md: shorter works better
+# Rules files (CLAUDE.md, AGENTS.md): shorter works better
 
 - **Every line loads every session.** Anthropic's [guidance](https://code.claude.com/docs/en/memory) is under 200 lines; in our experience 30–100 is enough. Ours grew after every mistake until the model ignored half of it.
 - **Only write what the agent can't find by reading the code.** Anthropic's test: "Could it find this by reading the code? Would it actually go and look?" If both are yes, leave it out ([best practices](https://code.claude.com/docs/en/best-practices)). Architecture and folder overviews fail this test; a starter file from `/init` mostly needs lines removed.

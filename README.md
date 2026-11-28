@@ -30,7 +30,7 @@
 | 03 | [Tests: more is not better](lessons/03-tests.md) | A test you haven't seen go red proves nothing. |
 | 04 | [The agent doesn't know when to stop](lessons/04-simplicity.md) | Smallest change that works; delete before you rewrite. |
 | 05 | [Context: what gets lost](lessons/05-context.md) | Decisions go in a file, then `/clear`. |
-| 06 | [CLAUDE.md: shorter works better](lessons/06-rules-file.md) | A rule only after the same mistake twice. |
+| 06 | [Rules files: shorter works better](lessons/06-rules-file.md) | A rule only after the same mistake twice. |
 | 07 | [Tokens are money and quota](lessons/07-cost.md) | Pick the model per task; fix the brief, not the model. |
 | 08 | [Security: what we actually check](lessons/08-security.md) | Break each money and access check on purpose. |
 | 09 | [Working in parallel](lessons/09-parallel-work.md) | One writer per folder. |

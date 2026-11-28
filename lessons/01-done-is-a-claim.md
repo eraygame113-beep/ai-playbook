@@ -6,3 +6,4 @@
 - **"Behaviour didn't change" is proven by running, not reading.** Run the old tests on the old code and on the new code. Same results, or it changed.
 - **"It doesn't exist / it's impossible" gets verified before you act on it.** Two workers told us opposite things on the same day; the option was sitting in a settings menu.
 - **Write what "done" means before you start.** Without a list, the agent tends to stop before everything is finished and call it complete. The list is: what must work, which check proves it, what not to touch.
+- **You own what you asked for.** The Claude Code team's rule: whoever called the agent is responsible for the change, however much of it the agent wrote or reviewed ([Anthropic, Nov 2026](https://claude.dev/blog/the-work-after-you-open-a-pr/)).

@@ -10,14 +10,16 @@
 
 ## Start
 
-1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`.
+1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`. Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
 2. In a terminal:
    ```bash
    git clone https://github.com/eraygame113-beep/ai-playbook
    cd ai-playbook
-   claude        # or: codex
+   claude
    ```
-3. Say **"set me up"**. The agent asks a few questions, sets up your rules files, explains blind review, and checks your project.
+3. Say **"set me up"**, here in this folder. The agent asks three short questions, shows you a personal rules file before saving it, and, if you have a project, checks it by its path. It reads nothing outside this folder without asking. About ten minutes. You're done when you have a rules file and know what to say next time; after that, you open the agent in your own project folder.
+
+You don't need to read the lessons first; the agent picks the two or three that fit you.
 
 **Where to start reading:** new to AI agents → lessons 14, 1, 13. Using them every day → 16, 17, 12. Building something people will see → 15.
 

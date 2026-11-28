@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="A person on a tower shouts "It was a one-line fix" while a sea of small orange creatures piles up to reach them" width="100%">
+  <img src="assets/hero.png" alt="A person on a tower shouts “It was a one-line fix” while a sea of small orange creatures piles up to reach them" width="100%">
 </p>
 
 <h1 align="center">ai-playbook</h1>

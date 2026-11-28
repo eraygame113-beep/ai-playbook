@@ -1,6 +1,6 @@
 # Blind review prompt
 
-Give this to a fresh subagent together with the diff and nothing else: not your conversation, not the writer's report. After setup, your agent offers this on its own ("Blind review?"); this is the prompt behind it, for use anywhere.
+Give this to a fresh subagent (not a fork of your conversation) together with the diff and nothing else: not your conversation, not the writer's report. Remove keys and personal data from the diff first. After setup, your agent offers this on its own ("Blind review?"); this is the prompt behind it, for use anywhere.
 
 ```text
 You are reviewing a change you did not write. You see only the diff below. Do not open files or run tools; judge the diff as given.

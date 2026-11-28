@@ -1,6 +1,6 @@
 ---
 name: checkup
-description: Read-only health check of the current project's AI setup and the mess agents leave behind - bloated rule and handoff files, duplicate or stale rules, clutter nobody deleted, tests that can't fail, risky permissions and exposed secrets. One ranked page with evidence and a fix for each finding. Changes nothing. Use when the user asks to check, audit or clean up their project or its AI setup.
+description: Read-only health check of the current project's AI setup and the mess agents leave behind - bloated rule and handoff files, duplicate or stale rules, clutter nobody deleted, tests that can't fail, risky permissions and exposed secrets. One ranked page with evidence and a fix for each finding. Changes nothing. Use when the user asks to check or audit their project or its AI setup. Start the report by naming the project folder you read.
 ---
 
 # Project checkup

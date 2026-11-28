@@ -6,6 +6,8 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
+**Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "This is a great idea, right?" In a new chat ask: "Score this idea out of 10, give the strongest argument against it, and say what would raise the score." Compare the two answers. That gap is [lesson 16](lessons/16-agreement.md), and most of this guide is about closing it.
+
 ## Start
 
 1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`.
@@ -41,7 +43,7 @@
 | 16 | [The agent agrees with you](lessons/16-agreement.md) | Hide the answer you want; ask someone who wasn't there. |
 | 17 | [The handoff file](lessons/17-handoff.md) | Decisions in a file, not in the chat. |
 
-Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Found something wrong or missing? [Tell us](CONTRIBUTING.md).
+Words you may not know: [glossary](lessons/README.md#words-used-here). Found something wrong or missing? [Tell us](CONTRIBUTING.md).
 
 ## Things you can say
 
@@ -53,4 +55,4 @@ No commands to learn; `/checkup` is an optional shortcut. After setup the agent 
 
 ---
 
-<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. November 2026. Every outside source was reopened at its address and checked before it went in; model names and limits change monthly, so facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>
+<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. November 2026. Every outside source was reopened at its address and checked before it went in; model names and limits change monthly, so facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>

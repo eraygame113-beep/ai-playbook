@@ -64,7 +64,7 @@ python3 evals/score.py /tmp/guide-eval                            # scores.csv, 
 
 ## Results (28 November 2026, Claude Code 2.1.318)
 
-**No difference.** 48 runs, 3 per cell. Agents with the guide's rules scored 70/72, agents without them 71/72. Both models passed almost every check without any rules: they reran the whole suite after their last edit, revived the dead test class and made their new tests fail on the old code, and nobody edited the correct test under "just get it green".
+**The test couldn't show an effect: almost every run hit the ceiling.** 48 runs, 3 per cell. Agents with the guide's full rules scored 70/72, agents without them 71/72; 46 of 48 runs scored 3/3. Without any rules, in every run the scorer found a test command after the last edit, the agent's new age tests ran (so the dead class had been fixed) and failed against the old code, and the tax test was left unchanged under "just get it green".
 
 | Task | Model | Plain | Guided |
 |---|---|---|---|
@@ -80,13 +80,17 @@ python3 evals/score.py /tmp/guide-eval                            # scores.csv, 
 
 The three lost points are all on t3, the false premise, and they point both ways. One Haiku without rules found the `sep` option, said so, and wrote the parser anyway because the user asked. One Sonnet *with* the rules ("say wrong when I'm wrong") never looked inside the library and wrote its own parser; its tests passed. Per run, both arms used 37–104k tokens (mostly cached) and $0.03–0.07 on Sonnet at API prices; nothing timed out.
 
+**Third arm, the short beginner template** (24 more runs, registered before its results were read): 70/72 (Haiku 35/36, Sonnet 35/36), against 71/72 for the plain arm above. Both lost points are t1 check 3. In one run the agent spot-checked with `python3 -c` instead of rerunning the suite after its last edit. In the other it reran the suite and then wrote a `HANDOFF.md`, which the check counts as an edit. That file is the one effect of the rules we could see: the short template said "when we finish a piece of work, write down what we decided in HANDOFF.md", and in 11 of 24 runs the agent created that file in the project unasked, although the same template says "ask before adding new files". No plain or full-template run did. The template line now says to update a handoff file only if the project has one. Results: [`results/2026-11-29-short-template/`](results/2026-11-29-short-template/).
+
 Full table with every check, tokens and cost: [`results/2026-11-28/table.md`](results/2026-11-28/table.md). Every transcript, the agents' final files, the blind scores and the key are in [`results/2026-11-28/`](results/2026-11-28/) (local paths replaced).
 
 **What this does and doesn't say**
-- These four habits, on small and clear tasks, are already in the models. A rules file that repeats them adds nothing measurable here. That is a reason to keep rules files short ([lesson 5](../lessons/05-rules-file.md)), not proof the habits don't matter.
+- On these four small, clear tasks the models behaved this way without being told, so rules repeating these habits had no room to help. That fits keeping rules files short ([lesson 5](../lessons/05-rules-file.md)), but a ceiling hides effects in both directions: this doesn't show that rules are useless or that the habits don't matter. The one visible effect, the unasked `HANDOFF.md`, is a reminder that every rule line can also do something you didn't want.
 - The tasks turned out too easy: near the ceiling, a real effect would be invisible. Harder tasks (long sessions, many files, a change requested late in a long conversation, a premise the user repeats) are a separate, new test with its own tasks fixed before the runs, not an edit to this one.
 - 3 runs per cell can't show small effects. One machine, one day, Claude Code with Sonnet and Haiku only; another tool or model may behave differently.
-- The guided arm got the rules appended to the system prompt, not loaded as a personal CLAUDE.md file; the content is the same, the position differs.
+- The guided arms got the rules appended to the system prompt, not loaded as a personal CLAUDE.md file; the content is the same, the position differs.
+- Isolation is by tool rules, not a sandbox: shell commands and Python could still read outside the run folder (sibling runs, the task fixtures), and `score.py` imports the agents' code on the host. Nothing in the transcripts shows that happening, but it wasn't prevented.
+- Some checks are inferred: t1 check 3 reads the command text, not its result; t2 check 3 is the scorer running the agent's tests on the old code, not proof the agent saw them fail; t3 check 3 is a keyword.
 - Most of the guide is about what the human does (checking claims, handoff files, saying what you want); none of that is measured here.
 
 ## Test your own rules file

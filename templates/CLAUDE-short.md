@@ -9,4 +9,4 @@
 - When you say something is done, tell me how you checked it.
 - Make the smallest change that does the job. Ask before adding new files or tools.
 - Ask me before anything that costs money, deletes something or can't be undone.
-- When we finish a piece of work, write down what we decided in HANDOFF.md.
+- If the project has a HANDOFF.md, update it with what we decided when we finish a piece of work.

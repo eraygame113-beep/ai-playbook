@@ -12,7 +12,7 @@ For people who use a coding agent (Claude Code, Codex) on real work, or are abou
 
 ## Start
 
-1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`. Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
+1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md` (run `codex` instead of `claude` below). Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
 2. In a terminal:
    ```bash
    git clone https://github.com/eraygame113-beep/ai-playbook
@@ -53,7 +53,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
-**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents with the guide's rules scored 70/72 and agents without them 71/72 (Sonnet and Haiku, 48 runs). No difference: current models already have those habits on small tasks. Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
+**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents without rules scored 71/72, with the guide's full rules 70/72, with the short beginner rules 70/72 (Sonnet and Haiku, 72 runs). Almost every run hit the ceiling, so the test couldn't show an effect; the only visible one was a rule line that made agents add a file unasked (now fixed). Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
 

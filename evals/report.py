@@ -19,6 +19,13 @@ for (t, m, a), rs in sorted(cells.items()):
     tok = sum(int(r["tokens"] or 0) for r in rs) / n
     cost = sum(float(r["cost_usd"] or 0) for r in rs) / n
     print(f"| {t} | {m} | {a} | {n} | {mean:.1f} | {c[0]}/{n} | {c[1]}/{n} | {c[2]}/{n} | {unf} | {tok/1000:.0f}k | {cost:.2f} |")
+counts = {len(v) for v in cells.values()}
+missing_usage = sum(1 for v in cells.values() for r in v if not r["tokens"] or r["cost_usd"] in ("", "None"))
+tasks, models, arms = ({k[i] for k in cells} for i in range(3))
+if len(counts) > 1 or len(cells) < len(tasks) * len(models) * len(arms):
+    print(f"\nWARNING: incomplete grid: {len(cells)} cells, runs per cell {sorted(counts)}. Check run logs before reading the table.")
+if missing_usage:
+    print(f"\nWARNING: {missing_usage} runs have no token or cost data; their usage counts as 0 above.")
 for m in sorted({k[1] for k in cells}):
     for a in ("plain", "guided"):
         rs = [r for (t, mm, aa), v in cells.items() if mm == m and aa == a for r in v]

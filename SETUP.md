@@ -7,7 +7,7 @@ What the agent does when the reader says "set me up". It runs once, so it lives 
 - Don't open files outside this folder (their personal rules file, their project) without asking first; or ask them to paste it. Never say what a file contains unless you read it in this session.
 - Record only decisions the reader made. If they skipped a question, use the default and say so.
 - Never say "saved" or "recorded" unless a file was written. A choice that isn't in a file lives only in this chat; say so and offer the one line that would keep it.
-- At most two questions per message. When an answer comes from general knowledge rather than the lessons, say so as you give it.
+- After the opening questions, at most two questions per message. Don't mention step numbers or this file's structure to the reader. When an answer comes from general knowledge rather than the lessons, say so as you give it.
 - Writing outside this folder makes Claude Code show an Allow box; say so before it appears ("you'll see a box asking to allow this; choose Allow"). If the write still fails, show the file and give one paste-ready command, and say to run it in a new Terminal tab (Cmd+T), because this one is busy with the agent.
 
 1. **Ask, in one short message:** what they build (or "nothing yet"), how much they know about AI agents (never used one / use one sometimes / use one every day), and which plan they have (often a single Claude Pro plan). If they use another agent than Claude Code, their personal rules file and skills folder live elsewhere (Codex: `~/.codex/AGENTS.md`); check their tool's docs and use its paths. Write nothing before this. Then take one lane:

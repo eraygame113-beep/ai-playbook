@@ -6,6 +6,8 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
+For people who use a coding agent (Claude Code, Codex) on real work, or are about to, and keep getting "done" that isn't. A real case: an agent called a page fixed, claimed a review it never ran and deployed three times in an hour; the page was still broken in the user's browser ([GitHub issue, Nov 2026](https://github.com/anthropics/claude-code/issues/112821)). The habit that catches it: "show me the check you ran after your last change." More cases, before and after: [examples/](examples/README.md).
+
 **Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "This is a great idea, right?" In a new chat ask: "Score this idea out of 10, give the strongest argument against it, and say what would raise the score." Compare the two answers. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
 
 ## Start
@@ -17,7 +19,9 @@
    cd ai-playbook
    claude
    ```
-3. Say **"set me up"**, here in this folder. The agent asks three short questions, shows you a personal rules file before saving it, and, if you have a project, checks it by its path. It reads nothing outside this folder without asking. About ten minutes. You're done when you have a rules file and know what to say next time; after that, you open the agent in your own project folder.
+3. Say **"set me up"**, here in this folder. The agent follows [SETUP.md](SETUP.md) (read it first if you like): it asks a few short questions, shows you a personal rules file and saves it as `~/.claude/CLAUDE.md` only after you approve, and, if you have a project, checks it by its path. Claude Code asks your permission before it reads or writes outside this folder. You're done when you have a rules file and know what to say next time; after that, you open the agent in your own project folder.
+
+<img src="assets/demo.svg" alt="A real setup run, shortened: the agent asks three questions, then shows an eight-line rules file and asks before saving it" width="100%">
 
 You don't need to read the lessons first; the agent picks the two or three that fit you. Someone installed Claude Code for you? Skip step 1. Worried about cost: on a Pro plan, reaching the limit means waiting for it to reset; you pay extra only if you switched on extra usage in your Claude account. Worried about breaking something: the agent asks before it writes anywhere outside this folder.
 
@@ -53,4 +57,4 @@ No commands to learn; `/checkup` is an optional shortcut. After setup the agent 
 
 ---
 
-<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. November 2026. Every outside source was reopened at its address and checked before it went in; model names and limits change monthly, so facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>
+<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. November 2026. Outside sources are linked with their dates; if one is wrong or dead, [tell us](CONTRIBUTING.md); model names and limits change monthly, so facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>

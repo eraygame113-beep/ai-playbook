@@ -4,7 +4,7 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **1. Grading your own work**
 - Before: our agents rated a night of their own output 7–8.5 out of 10. The person who would use it rejected almost all of the 32 rounds.
-- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [14](../lessons/13-saying-what-you-want.md))*
+- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [13](../lessons/13-saying-what-you-want.md))*
 
 **2. The rules file**
 - Before: our CLAUDE.md grew after every mistake until the model followed about half of it.

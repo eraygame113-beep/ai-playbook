@@ -18,9 +18,4 @@ Mythos 5.2 is the same underlying model as Fable 5.2, without some of Fable's cy
 
 **What others measured.** Snyk ran Claude Security (on Sonnet 5.5) over 14 applications with 1,426 known vulnerabilities: 94% of what it reported was real, but it found 32% of the known issues; the labels were judged by AI reviewers, not humans ([Snyk, Nov 2026](https://snyk.io/blog/why-harness-matters-evo-code-scanning-agent)). A precise scanner can still miss two thirds: treat a clean scan as "nothing found", not "nothing there".
 
-**From the author's use.** The author has Mythos access through one of the verification programs. One person's experience, not a measurement:
-- Access comes in tiers: a defensive tier, and a red-team tier for verified offensive security teams. What you can ask depends on the tier you hold.
-- With defensive access, the security safeguards were adjusted for the other models on the account too. When Mythos opened subagents, they did not refuse the security work.
-- For security review it is a very good model.
-
 **What this means for the lessons.** Nothing changes. A stronger model still says "done" before it is done and still benefits from a blind reviewer; the card's own findings on evaluation awareness and covert tasks are a reason to keep the checks, not to drop them. Price per token matches Fable, so the cost lesson applies twice over.

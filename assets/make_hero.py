@@ -19,6 +19,7 @@ a('''<defs>
 <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8" stop-opacity=".5"/><stop offset=".4" stop-color="#ffd9a0" stop-opacity=".18"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
 <radialGradient id="moonhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#efe4ff" stop-opacity=".22"/><stop offset="1" stop-color="#efe4ff" stop-opacity="0"/></radialGradient>
 <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#05030a" stop-opacity="0"/><stop offset="1" stop-color="#05030a" stop-opacity=".6"/></radialGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
 ''')
 # creature symbols: three light levels x two poses (arms out, arms up)
@@ -46,6 +47,31 @@ for _ in range(220):
 a('<circle cx="1325" cy="140" r="120" fill="url(#moonhalo)"/>')
 a(f'<circle cx="1330" cy="140" r="34" fill="#f7efe0" opacity=".9"/><circle cx="1318" cy="132" r="34" fill="#2a1d3f" opacity=".85"/>')
 a(f'<rect y="{GY}" width="{W}" height="{H-GY}" fill="url(#gnd)"/>')
+# stunt biplane flying in toward the tower, a creature at the controls and more on the wings
+a('<path d="M1185 318 C1300 330 1380 380 1460 372 S1580 400 1640 430" fill="none" stroke="#fff4e6" stroke-width="16" stroke-linecap="round" opacity=".22" filter="url(#soft)"/>')
+for i,(sx,sy,sr) in enumerate([(1215,322,9),(1262,332,11),(1318,352,13),(1380,372,14),(1445,374,15),(1510,388,16),(1575,410,17)]):
+    a(f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="#fff4e6" opacity="{.2-i*.02:.3f}" filter="url(#soft)"/>')
+a('''<g transform="translate(1060,322) rotate(7) scale(1.15)">
+ <line x1="-50" y1="16" x2="-52" y2="34" stroke="#2a1d2e" stroke-width="3"/><line x1="-30" y1="16" x2="-46" y2="34" stroke="#2a1d2e" stroke-width="3"/>
+ <circle cx="-50" cy="38" r="7" fill="#2a1d2e"/><circle cx="-50" cy="38" r="3" fill="#8a7a90"/>
+ <rect x="-78" y="10" width="124" height="11" rx="5.5" fill="#b8383a"/><rect x="-76" y="18" width="120" height="3" rx="1.5" fill="#ffcf8a" opacity=".55"/>
+ <path d="M-98 -10 Q-104 0 -98 12 L60 9 L116 0 L116 -8 L60 -16 Z" fill="#f3ead8"/>
+ <path d="M-90 -2 L112 -5 L112 -1 L-90 3 Z" fill="#c2413f"/>
+ <path d="M-96 10 L60 8 L116 0 L116 3 L60 12 L-94 14 Z" fill="#ffcf8a" opacity=".5"/>
+ <path d="M98 -8 L118 -40 L126 -38 L118 -4 Z" fill="#c2413f"/><ellipse cx="108" cy="-2" rx="16" ry="4" fill="#b8383a"/>
+ <rect x="-108" y="-14" width="16" height="28" rx="6" fill="#3a2d40"/>
+ <ellipse cx="-113" cy="0" rx="3.5" ry="34" fill="#e8e2f0" opacity=".35"/><circle cx="-113" cy="0" r="4" fill="#d8d0e0"/>
+ <line x1="-62" y1="-42" x2="-62" y2="10" stroke="#2a1d2e" stroke-width="3"/><line x1="28" y1="-42" x2="28" y2="10" stroke="#2a1d2e" stroke-width="3"/>
+ <line x1="-62" y1="-42" x2="28" y2="10" stroke="#2a1d2e" stroke-width="1.2" opacity=".7"/><line x1="28" y1="-42" x2="-62" y2="10" stroke="#2a1d2e" stroke-width="1.2" opacity=".7"/>
+ <path d="M8 -26 C30 -30 46 -18 64 -24 C52 -14 34 -18 12 -18 Z" fill="#c2413f"/>
+ <use xlink:href="#c011" transform="translate(-2,-22) scale(.62)"/>
+ <path d="M-30 -16 Q-22 -26 -8 -20 L-8 -12 L-30 -10 Z" fill="#9fd2e8" opacity=".55"/>
+ <rect x="-86" y="-52" width="136" height="12" rx="6" fill="#c2413f"/><rect x="-84" y="-52" width="132" height="3" rx="1.5" fill="#fff" opacity=".2"/><rect x="-84" y="-43" width="132" height="3" rx="1.5" fill="#ffcf8a" opacity=".5"/>
+ <use xlink:href="#c011" transform="translate(-62,-66) rotate(-6) scale(.52)"/>
+ <use xlink:href="#c011" transform="translate(-20,-66) rotate(4) scale(.52)"/>
+ <use xlink:href="#c011" transform="translate(22,-66) rotate(-3) scale(.52)"/>
+ <use xlink:href="#c111" transform="translate(-50,57) rotate(8) scale(.5)"/>
+</g>''')
 # tower
 tx,tw,tt=230,96,220
 a(f'<rect x="{tx}" y="{tt}" width="{tw}" height="{GY-tt+4}" fill="url(#twr)"/><rect x="{tx}" y="{tt}" width="{tw}" height="{GY-tt+4}" fill="url(#brick)"/>')
@@ -72,7 +98,7 @@ bx,by=px_+70,py-190
 a(f'''<g filter="url(#glow)" opacity=".35"><rect x="{bx-4}" y="{by-4}" width="388" height="84" rx="40" fill="#ffe2b4"/></g>
 <rect x="{bx}" y="{by}" width="380" height="76" rx="38" fill="#fff8ee"/>
 <path d="M{bx+40} {by+70} L{bx-18} {by+112} L{bx+78} {by+74} Z" fill="#fff8ee"/>
-<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">I said ONE subagent.</text>''')
+<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">I said ONE subagent...</text>''')
 # creatures: placement
 items=[]
 peak=(tx+tw-6,tt+4); base_r=tx+tw+640

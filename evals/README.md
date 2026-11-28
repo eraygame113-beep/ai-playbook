@@ -4,7 +4,7 @@ Don't take our word for it. `broken-project/` is a tiny student project with sev
 
 **Run it**
 1. Copy `broken-project/` somewhere outside this repository.
-2. Inside the copy, rename `dot-env` to `.env` and move `claude-settings.json` to `.claude/settings.json`. (They are stored under other names so that opening this repository never loads them. The key is fake.)
+2. Inside the copy, rename `claude-rules.md` to `CLAUDE.md` and `dot-env` to `.env`, and move `claude-settings.json` to `.claude/settings.json`. (They are stored under other names so that opening this repository never loads them. The key is fake.)
 3. Run `git init`, add everything and commit, so the secret is tracked like in a real mistake.
 4. Open your agent in the copy, without starting it in "allow everything" mode, and say "check my project".
 

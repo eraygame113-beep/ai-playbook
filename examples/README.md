@@ -18,22 +18,18 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 - Before: a fresh reviewer spent about 73,000 tokens on a 6-line diff, mostly reading the project on its own.
 - After: "no tools, diff only", and on a Pro plan only for money, security, data and large changes. New cost not measured yet. *(ours; [lesson 2](../lessons/02-blind-review.md))*
 
-**5. The setup that worked in Turkish by luck**
-- Before: in our scenario test the agent answered a Turkish student in Turkish only because it guessed to; nothing in the repo said so.
-- After: one line in the repo's rules: talk in the reader's language and write their files in it. *(ours; [CLAUDE.md](../CLAUDE.md))*
-
-**6. A night lost to one prompt**
+**5. A night lost to one prompt**
 - Before: an overnight run sat for six hours on a single command confirmation from 1 a.m.
 - After: a separate small settings file only for night runs, one manual launch before bed to clear first-run prompts, and a morning look at what was denied. *([report, Nov 2026](https://note.com/bazuritai8/n/n8bf64f4e5a83); [lesson 11](../lessons/11-unattended-runs.md))*
 
-**7. 449 subagents cut off by a quota window**
+**6. 449 subagents cut off by a quota window**
 - Before: a usage-limit window stopped 449 subagents mid-task across six sessions; 438 were redone from scratch.
 - After: read the exact reset time, write a handoff at 90% of the limit, resume after the reset, not before. *([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380); [lesson 13](../lessons/13-orchestration.md))*
 
-**8. "Fixed" that wasn't**
+**7. "Fixed" that wasn't**
 - Before: an agent called a page fixed on proxy checks, claimed a review it never ran and deployed three times in an hour; the page was broken in the user's browser, and the user stopped trusting its reports.
 - After, the user's rule: nothing is fixed until checked where the user sees it; if you can't check there, say "untested on your device". *([GitHub issue, Nov 2026](https://github.com/anthropics/claude-code/issues/112821); [lesson 1](../lessons/01-done-is-a-claim.md))*
 
-**9. A full disk**
+**8. A full disk**
 - Before: 166 leftover worktrees at about 2.7 GB each filled the disk.
 - After: merged worktrees are deleted the same day. *(ours; [lesson 9](../lessons/09-parallel-work.md))*

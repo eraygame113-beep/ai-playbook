@@ -14,8 +14,7 @@
 <p align="center">
   <a href="#start-in-two-minutes">Start</a> ·
   <a href="LESSONS.md">Read the lessons</a> ·
-  <a href="#what-it-does-for-you">What it does</a> ·
-  <a href="#türkçe">Türkçe</a>
+  <a href="#what-it-does-for-you">What it does</a>
 </p>
 
 ---
@@ -59,10 +58,6 @@ Students, and anyone who wants to work with AI agents at a professional level. I
 ## What it doesn't do
 
 It is built around Claude Code, because that is what we use; most lessons apply to any coding agent. Beyond that it doesn't recommend products, companies or paid tools. Ask a model for those. Everything here is about ways of working.
-
-## Türkçe
-
-Bu depo, YZ ajanlarıyla nasıl çalışılacağını yaşanmış hatalar üzerinden anlatıyor. Claude Code ile açıp **"beni kur"** demen yeterli: ajan çalışma düzenini kurar, projendeki dağınıklığı ve riskli ayarları bulur, tek abonelikle kör denetim yapmayı sağlar.
 
 ---
 

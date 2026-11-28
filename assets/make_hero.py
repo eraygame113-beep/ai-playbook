@@ -21,15 +21,15 @@ tones=[("#f6a27c","#d9714f","#a9503a"),("#d98263","#b65e45","#83402f"),("#9b5a4d
 for ti,(hi,mid,lo) in enumerate(tones):
     a(f'<linearGradient id="g{ti}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{hi}"/><stop offset=".55" stop-color="{mid}"/><stop offset="1" stop-color="{lo}"/></linearGradient>')
     for pose in (0,1):
-        arms = ('<rect x="-25" y="-6" width="6" height="8" rx="1"/><rect x="19" y="-6" width="6" height="8" rx="1"/>' if pose==0
-                else '<rect x="-23" y="-22" width="6" height="14" rx="1"/><rect x="17" y="-22" width="6" height="14" rx="1"/>')
+        arms = ('<rect x="-25" y="-6" width="6" height="8" rx="3"/><rect x="19" y="-6" width="6" height="8" rx="3"/>' if pose==0
+                else '<rect x="-23" y="-22" width="6" height="14" rx="3"/><rect x="17" y="-22" width="6" height="14" rx="3"/>')
         a(f'''<g id="c{ti}{pose}">
  <ellipse cx="0" cy="17" rx="20" ry="3" fill="#000" opacity=".25"/>
  <g fill="url(#g{ti})" stroke="#20121a" stroke-width="2" stroke-linejoin="round">{arms}
-  <rect x="-15" y="8" width="5" height="7"/><rect x="-6" y="8" width="5" height="7"/><rect x="1" y="8" width="5" height="7"/><rect x="10" y="8" width="5" height="7"/>
-  <rect x="-20" y="-14" width="40" height="24" rx="3"/></g>
+  <rect x="-15" y="6" width="5" height="9" rx="2.5"/><rect x="-6" y="6" width="5" height="9" rx="2.5"/><rect x="1" y="6" width="5" height="9" rx="2.5"/><rect x="10" y="6" width="5" height="9" rx="2.5"/>
+  <rect x="-20" y="-14" width="40" height="24" rx="8"/></g>
  <rect x="-17" y="-12" width="34" height="4" rx="2" fill="#fff" opacity=".18"/>
- <rect x="-10" y="-8" width="5" height="10" rx="1" fill="#140c14"/><rect x="5" y="-8" width="5" height="10" rx="1" fill="#140c14"/>
+ <rect x="-10" y="-8" width="5" height="10" rx="2.5" fill="#140c14"/><rect x="5" y="-8" width="5" height="10" rx="2.5" fill="#140c14"/>
  <rect x="-9" y="-7" width="2" height="2" fill="#fff" opacity=".7"/><rect x="6" y="-7" width="2" height="2" fill="#fff" opacity=".7"/>
 </g>''')
 a('</defs>')
@@ -60,18 +60,22 @@ a(f'''<g transform="translate({px_},{py})">
  <path d="M-7 -82 C-8 -94 12 -96 13 -84 L13 -86 C8 -90 0 -88 -3 -80 Z" fill="#2a1c18"/>
  <rect x="8" y="-81" width="2" height="3" fill="#2a1c18"/>
 </g>''')
-for k,rad in enumerate([26,46,66,86]):
-    a(f'<path d="M{px_+44} {py-88-rad*0.8} A{rad} {rad} 0 0 1 {px_+44} {py-88+rad*0.8}" transform="translate({rad*0.35:.0f},0)" fill="none" stroke="#ffe2b4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity="{0.8-k*0.17:.2f}"/>')
+bx,by=px_+70,py-190
+a(f'''<g filter="url(#glow)" opacity=".35"><rect x="{bx-4}" y="{by-4}" width="388" height="84" rx="40" fill="#ffe2b4"/></g>
+<rect x="{bx}" y="{by}" width="380" height="76" rx="38" fill="#fff8ee"/>
+<path d="M{bx+40} {by+70} L{bx-18} {by+112} L{bx+78} {by+74} Z" fill="#fff8ee"/>
+<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">Did you run the tests?</text>''')
 # creatures: placement
 items=[]
 peak=(tx+tw-6,tt+4); base_r=tx+tw+640
 def inside_pile(x,y):
     if y<peak[1] or y>GY+10: return False
     t=(y-peak[1])/(GY+10-peak[1])
-    return tx+tw-12 < x < tx+tw+(base_r-tx-tw)*(t**1.25)+20
+    if tx+tw-12 < x < tx+tw+(base_r-tx-tw)*(t**1.25)+20: return True
+    return tx-(tx+40)*(t**1.9) < x < tx+14 and t>0.25
 step=27
 for gy in range(int(peak[1]),GY+14,int(step*0.62)):
-    for gx in range(tx+tw-14,base_r+40,int(step*0.92)):
+    for gx in range(-30,base_r+40,int(step*0.92)):
         x=gx+random.uniform(-7,7); y=gy+random.uniform(-5,5)
         if inside_pile(x,y):
             t=(y-peak[1])/(GY-peak[1])
@@ -83,7 +87,7 @@ for y in range(tt+30,GY-20,34):
 y=GY-8.0; row=0
 while y<H+30:
     sc=0.32+(max(0,y-GY)/(H-GY))**1.3*1.0
-    for x in range(int(base_r-160 if row<5 else tx+tw-20),W+40,int(44*sc*1.05)):
+    for x in range(int(base_r-160 if row<5 else -20),W+40,int(44*sc*1.05)):
         xx=x+random.uniform(-10,10)
         if not inside_pile(xx,y):
             tone=2 if row<4 else (1 if row<10 else 0)

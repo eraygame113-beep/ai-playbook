@@ -15,6 +15,12 @@ The promise is that the agent works while you sleep. The usual reality is that i
 - **Stop safely near the quota** (see [lesson 6](06-cost.md)): finish the current small step, save, update the handoff, stop.
 - **Stop on any bot or verification warning.** If a website shows an "are you a robot" check, a rate-limit page or an unusual-activity warning, the run stops there. Retrying gets the account flagged; the human decides in the morning.
 
+**When the run is longer than one context**
+- **Repeated compaction blurs things.** An orchestrator left alone for a night or a weekend fills its context and summarises itself again and again. In our experience, after many rounds of that the details go soft: decisions get vaguer, the agent re-checks what it already settled. Nobody is there to clear it.
+- **Hand off instead of compacting.** At a threshold (for example when the context is mostly full), the orchestrator updates the [handoff file](17-handoff.md), writes STOPPED with the reason, and ends. Then a fresh session starts with one line: "Read HANDOFF.md and continue." It gets one clean page instead of a twentieth summary.
+- **Let something small press the button.** That fresh start can be automated: a tiny watcher (a cheap model on the lowest effort, or a few lines of script) that notices the STOPPED marker and starts a new headless session, for example `claude -p "Read HANDOFF.md and continue"`. It needs no judgement, so it should cost almost nothing.
+- **Only works if the handoff is good.** If the next session asks questions the handoff should have answered, fix the handoff template, not the agent.
+
 **In the morning**
 - **One-line summary first,** then details only if you ask: what got done, what failed, what needs your decision.
 - **Check the claims.** "Done" overnight is still a claim (see [lesson 1](01-done-is-a-claim.md)). Rerun the one check that matters before you build on it.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="A person on a tower calling out to a crowd of small orange Claude creatures" width="100%">
+  <img src="assets/hero.png" alt="A person on a tower calls out while a sea of small orange Claude creatures piles up to reach them" width="100%">
 </p>
 
 <h1 align="center">ai-playbook</h1>
@@ -28,9 +28,9 @@ Writing code is becoming something everyone can do, the way using a computer did
    cd ai-playbook
    claude
    ```
-3. Say **"set me up"**, in any language.
+3. Say **"set me up"**.
 
-The agent asks a few questions, then helps you write two files for your own project: a short **CLAUDE.md** (the rules the agent reads at the start of every session) and a **handoff file** (decisions, open requests and the next step, so a fresh session can pick up where the last one stopped). It uses only the lessons that fit you, and it talks to you in your language.
+The agent asks a few questions, then helps you write two files for your own project: a short **CLAUDE.md** (the rules the agent reads at the start of every session) and a **handoff file** (decisions, open requests and the next step, so a fresh session can pick up where the last one stopped). It uses only the lessons that fit you.
 
 Prefer to read? Go straight to **[LESSONS.md](LESSONS.md)**.
 
@@ -39,7 +39,8 @@ Prefer to read? Go straight to **[LESSONS.md](LESSONS.md)**.
 | | |
 |---|---|
 | **[LESSONS.md](LESSONS.md)** | Ten short sections: "done" is a claim · blind review on a single subscription · tests · simplicity · context · CLAUDE.md · cost · security · parallel work · you, the human |
-| **[CLAUDE.md](CLAUDE.md)** | Tells the agent how to use this playbook with you |
+| **[templates/CLAUDE.md](templates/CLAUDE.md)** | The personal rules file we actually use, ready to adapt: short answers, honesty (no agreement reflex, scores out of 10), plans, agents, context, safety |
+| **[SETUP.md](SETUP.md)** | The one-time setup the agent follows when you say "set me up" |
 
 ## Who it's for
 
@@ -55,4 +56,4 @@ Bu depo, YZ ajanlarıyla nasıl çalışılacağını yaşanmış hatalar üzeri
 
 ---
 
-<sub>Draft, November 2026. Model names and limits change monthly; dated facts carry their date. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot.</sub>
+<sub>Draft, November 2026. Model names and limits change monthly; dated facts carry their date. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>

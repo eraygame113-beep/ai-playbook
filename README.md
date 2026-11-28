@@ -32,7 +32,7 @@
 | 07 | [Tokens are money and quota](lessons/07-cost.md) | Pick the model per task; fix the brief, not the model. |
 | 08 | [Security: what we actually check](lessons/08-security.md) | Break each money and access check on purpose. |
 | 09 | [Working in parallel](lessons/09-parallel-work.md) | One writer per folder. |
-| 10 | [You, the human](lessons/10-you-the-human.md) | Show an example, not an adjective. |
+| 10 | [You, the human](lessons/10-you-the-human.md) | Ask for a score and the strongest counterargument. |
 | 11 | [Leaving it running overnight](lessons/11-unattended-runs.md) | Approve every permission before you leave. |
 | 12 | [Letting the agent click through panels](lessons/12-web-panels.md) | Save the old values before anything changes. |
 | 13 | [Orchestration: when many agents, when one](lessons/13-orchestration.md) | Split only independent work; check every report. |
@@ -46,7 +46,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). About the
 
 - **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
 
-Want proof first? [evals/](evals/README.md) has a broken project with seven planted problems to try on your own agent.
+Real cases, before and after: [examples/](examples/README.md). Want proof first? [evals/](evals/README.md) has a broken project with seven planted problems to try on your own agent.
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
 

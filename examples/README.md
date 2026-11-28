@@ -4,15 +4,15 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **1. Grading your own work**
 - Before: our agents rated a night of their own output 7–8.5 out of 10. The person who would use it rejected almost all of the 32 rounds.
-- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [15](../lessons/15-saying-what-you-want.md))*
+- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [14](../lessons/14-saying-what-you-want.md))*
 
 **2. The rules file**
 - Before: our CLAUDE.md grew after every mistake until the model followed about half of it.
-- After: a hard 40-line cap, and a new rule may only replace an old one. Effect not measured as a number. *(ours; [lesson 6](../lessons/06-rules-file.md))*
+- After: a hard 40-line cap, and a new rule may only replace an old one. Effect not measured as a number. *(ours; [lesson 5](../lessons/05-rules-file.md))*
 
 **3. A test suite that was always green**
 - Before: green for days while its real checks never ran.
-- After: every new test is broken on purpose once and has to go red. Today's [10-minute lab](../evals/README.md#10-minute-lab-no-setup) shows the same trap. *(ours; [lesson 3](../lessons/03-tests.md))*
+- After: every new test is broken on purpose once and has to go red. *(ours; [lesson 1](../lessons/01-done-is-a-claim.md))*
 
 **4. Blind review that ate the budget**
 - Before: a fresh reviewer spent about 73,000 tokens on a 6-line diff, mostly reading the project on its own.
@@ -20,11 +20,11 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **5. A night lost to one prompt**
 - Before: an overnight run sat for six hours on a single command confirmation from 1 a.m.
-- After: a separate small settings file only for night runs, one manual launch before bed to clear first-run prompts, and a morning look at what was denied. *([report, Nov 2026](https://note.com/bazuritai8/n/n8bf64f4e5a83); [lesson 11](../lessons/11-unattended-runs.md))*
+- After: a separate small settings file only for night runs, one manual launch before bed to clear first-run prompts, and a morning look at what was denied. *([report, Nov 2026](https://note.com/bazuritai8/n/n8bf64f4e5a83); [lesson 10](../lessons/10-unattended-runs.md))*
 
 **6. 449 subagents cut off by a quota window**
 - Before: a usage-limit window stopped 449 subagents mid-task across six sessions; 438 were redone from scratch.
-- After: read the exact reset time, write a handoff at 90% of the limit, resume after the reset, not before. *([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380); [lesson 13](../lessons/13-orchestration.md))*
+- After: read the exact reset time, write a handoff at 90% of the limit, resume after the reset, not before. *([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380); [lesson 12](../lessons/12-orchestration.md))*
 
 **7. "Fixed" that wasn't**
 - Before: an agent called a page fixed on proxy checks, claimed a review it never ran and deployed three times in an hour; the page was broken in the user's browser, and the user stopped trusting its reports.
@@ -32,4 +32,4 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **8. A full disk**
 - Before: 166 leftover worktrees at about 2.7 GB each filled the disk.
-- After: merged worktrees are deleted the same day. *(ours; [lesson 9](../lessons/09-parallel-work.md))*
+- After: merged worktrees are deleted the same day. *(ours; [lesson 8](../lessons/08-parallel-work.md))*

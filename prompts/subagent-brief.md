@@ -17,4 +17,4 @@ Done means: [the check that proves it works, e.g. "this test goes red when you b
 Report back in at most [10] lines: what you did, what you could not do, file paths. Mark anything you did not verify as "not verified".
 ```
 
-Which model to give it: [lesson 7](../lessons/07-cost.md).
+Which model to give it: [lesson 6](../lessons/06-cost.md).

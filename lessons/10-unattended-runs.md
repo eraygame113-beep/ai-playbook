@@ -12,7 +12,7 @@ The promise is that the agent works while you sleep. The usual reality is that i
 - **A status file, updated as it goes.** What it finished, what it is on, what is left. If it dies, the next session starts from that file instead of from zero.
 - **A clear stop marker.** When it stops for any reason, it writes STOPPED and the reason at the top of the status file. Silence is the worst outcome: you can't tell "finished" from "crashed".
 - **Don't stop and wait for an answer.** It takes the most reasonable option, marks it changeable, and collects questions for the morning. Only money, publishing and irreversible steps wait for you.
-- **Stop safely near the quota** (see [lesson 7](07-cost.md)): finish the current small step, save, update the handoff, stop.
+- **Stop safely near the quota** (see [lesson 6](06-cost.md)): finish the current small step, save, update the handoff, stop.
 - **Stop on any bot or verification warning.** If a website shows an "are you a robot" check, a rate-limit page or an unusual-activity warning, the run stops there. Retrying gets the account flagged; the human decides in the morning.
 
 **In the morning**

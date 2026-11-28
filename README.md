@@ -6,8 +6,6 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
-**Try it in 10 minutes, no install:** [catch a test that passes while checking nothing](evals/README.md#10-minute-lab-no-setup).
-
 ## Start
 
 1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md`.
@@ -19,7 +17,7 @@
    ```
 3. Say **"set me up"**. The agent asks a few questions, sets up your rules files, explains blind review, and checks your project.
 
-**Where to start reading:** new to AI agents → lessons 15, 1, 14. Using them every day → 5, 7, 13. Building something people will see → 16.
+**Where to start reading:** new to AI agents → lessons 14, 1, 13. Using them every day → 16, 17, 12. Building something people will see → 15.
 
 ## Lessons
 
@@ -27,20 +25,21 @@
 |---|---|---|
 | 01 | [“Done” is a claim, not a fact](lessons/01-done-is-a-claim.md) | Rerun the check yourself, after the last change. |
 | 02 | [The writer never grades its own work](lessons/02-blind-review.md) | A fresh agent that sees only the diff. |
-| 03 | [Tests: more is not better](lessons/03-tests.md) | A test you haven't seen go red proves nothing. |
-| 04 | [The agent doesn't know when to stop](lessons/04-simplicity.md) | Smallest change that works; delete before you rewrite. |
-| 05 | [Context: what gets lost](lessons/05-context.md) | Decisions go in a file, then `/clear`. |
-| 06 | [Rules files: shorter works better](lessons/06-rules-file.md) | A rule only after the same mistake twice. |
-| 07 | [Tokens are money and quota](lessons/07-cost.md) | Pick the model per task; fix the brief, not the model. |
-| 08 | [Security: what we actually check](lessons/08-security.md) | Break each money and access check on purpose. |
-| 09 | [Working in parallel](lessons/09-parallel-work.md) | One writer per folder. |
-| 10 | [You, the human](lessons/10-you-the-human.md) | Ask for a score and the strongest counterargument. |
-| 11 | [Leaving it running overnight](lessons/11-unattended-runs.md) | Approve every permission before you leave. |
-| 12 | [Letting the agent click through panels](lessons/12-web-panels.md) | Save the old values before anything changes. |
-| 13 | [Orchestration: when many agents, when one](lessons/13-orchestration.md) | Split only independent work; check every report. |
-| 14 | [Learning while the agent does the work](lessons/14-learning.md) | If you can't explain it live, it doesn't count. |
-| 15 | [Saying what you want](lessons/15-saying-what-you-want.md) | React to samples; talk instead of typing. |
-| 16 | [Design without the AI look](lessons/16-design.md) | Who, first ten seconds, one action; then style. |
+| 03 | [The agent doesn't know when to stop](lessons/03-simplicity.md) | Smallest change that works; delete before you rewrite. |
+| 04 | [Context: what gets lost](lessons/04-context.md) | Decisions go in a file, then `/clear`. |
+| 05 | [Rules files: shorter works better](lessons/05-rules-file.md) | A rule only after the same mistake twice. |
+| 06 | [Tokens are money and quota](lessons/06-cost.md) | Pick the model per task; fix the brief, not the model. |
+| 07 | [Security: what an agent setup needs](lessons/07-security.md) | Keys out of the agent's reach; read before you install. |
+| 08 | [Working in parallel](lessons/08-parallel-work.md) | One writer per folder. |
+| 09 | [You, the human](lessons/09-you-the-human.md) | Ask for a score and the strongest counterargument. |
+| 10 | [Leaving it running overnight](lessons/10-unattended-runs.md) | Approve every permission before you leave. |
+| 11 | [Letting the agent click through panels](lessons/11-web-panels.md) | Save the old values before anything changes. |
+| 12 | [Orchestration: when many agents, when one](lessons/12-orchestration.md) | Split only independent work; check every report. |
+| 13 | [Learning while the agent does the work](lessons/13-learning.md) | If you can't explain it live, it doesn't count. |
+| 14 | [Saying what you want](lessons/14-saying-what-you-want.md) | React to samples; talk instead of typing. |
+| 15 | [Design without the AI look](lessons/15-design.md) | Who, first ten seconds, one action; then style. |
+| 16 | [The agent agrees with you](lessons/16-agreement.md) | Hide the answer you want; ask someone who wasn't there. |
+| 17 | [The handoff file](lessons/17-handoff.md) | Decisions in a file, not in the chat. |
 
 Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md). Found something wrong or missing? [Tell us](CONTRIBUTING.md).
 
@@ -48,7 +47,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). About the
 
 - **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
 
-Real cases, before and after: [examples/](examples/README.md). Want proof first? [evals/](evals/README.md) has a broken project with seven planted problems to try on your own agent.
+Real cases, before and after: [examples/](examples/README.md).
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
 

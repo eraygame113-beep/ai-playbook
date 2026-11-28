@@ -1,6 +1,6 @@
 # Cost: tokens are money and quota
 
-- **API price and plan quota are different budgets.** Per-task dollar figures (see [lesson 13](13-orchestration.md)) come from the API; on a subscription what you spend is your 5-hour and weekly limit. The best measure is your own: how often the result is accepted, at what cost, on your kind of task.
+- **API price and plan quota are different budgets.** Per-task dollar figures (see [lesson 12](12-orchestration.md)) come from the API; on a subscription what you spend is your 5-hour and weekly limit. The best measure is your own: how often the result is accepted, at what cost, on your kind of task.
 - **The same ladder in every tool** (November 2026; names change, the tiers don't):
 
   | Job | Claude | OpenAI |

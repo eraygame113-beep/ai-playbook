@@ -18,6 +18,14 @@ Running ten agents at once feels productive. Most of the time one session does t
 - **But a weak worker loses the evidence.** In a November 2026 study, strong lead agents reading the evidence themselves almost never accepted a forged record (1 in 180 and 0 in 180). Relying on a weaker subagent's report, they accepted it 20 and 44 times in 180: the subagent dropped where the information came from. A checker that saw the original source brought errors to zero ([paper](https://arxiv.org/abs/2611.17520)). Let the lead read the source for anything that matters.
 - **More parallel agents add little.** Another study found parallel subagents raised hidden-test pass rates by only 1–5 points at up to 3.8 times the cost of one agent ([paper](https://arxiv.org/abs/2611.33893)).
 
+**By budget** (November 2026)
+
+| Your plan | Lead | Workers | Skip |
+|---|---|---|---|
+| One Pro plan | Opus in the main session; Sonnet when the job is clear | Haiku subagents for reading and research | Fable (paid from extra credits on Pro), reviewer panels, many parallel agents |
+| Max | Opus; Fable for long work where a mistake is expensive | Sonnet writes, Haiku reads | Fable on routine work |
+| API, paying per token | Whatever wins on cost per solved task on your own work | One model below the lead | Breaking the prompt cache: cached input costs 1/20 to 1/40 of the normal price ([Anthropic](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)) |
+
 **Roles that worked for us**
 - **Main session (orchestrator):** talks to you, splits the work, writes the briefs, checks results, decides. Strongest model. It doesn't grade its own ideas.
 - **Writers:** middle model, one per folder, each with a written brief ([prompt](../prompts/subagent-brief.md)).

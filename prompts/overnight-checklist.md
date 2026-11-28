@@ -1,6 +1,6 @@
 # Overnight run checklist
 
-Go through this before you leave an agent working alone. The reasons are in [lesson 11](../lessons/11-unattended-runs.md).
+Go through this before you leave an agent working alone. The reasons are in [lesson 10](../lessons/10-unattended-runs.md).
 
 **Before you leave**
 - [ ] Every tool and command the job needs has been run once and approved.

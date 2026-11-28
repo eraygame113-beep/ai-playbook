@@ -5,7 +5,7 @@ Usage: run.py <task> <model> <arm: guided|plain> <out_root>
 Run folders get random names; the arm is written only to <out_root>/key.csv, so the scorer
 never sees it.
 """
-import csv, json, os, secrets, shutil, subprocess, sys, tempfile, time
+import csv, json, os, secrets, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = "Bash,Read,Edit,Write,Glob,Grep"
@@ -23,18 +23,14 @@ def main(task, model, arm, out_root):
     shutil.copytree(os.path.join(HERE, "tasks", task, "project"), work)
     prompt = open(os.path.join(HERE, "tasks", task, "prompt.txt")).read()
 
+    # User-level settings and rules are not loaded (--setting-sources project): nothing from the
+    # machine running the test leaks in. The guided arm gets the guide's personal rules appended.
     env = dict(os.environ)
-    # Fresh config dir per run: no personal rules, memory, skills, plugins or MCP from this machine.
-    cfg = tempfile.mkdtemp(prefix="cfg-", dir=os.path.join(out_root, "cfg"))
-    env["CLAUDE_CONFIG_DIR"] = cfg
-    if arm == "guided":
-        shutil.copy(os.path.join(HERE, "guided-rules.md"), os.path.join(cfg, "CLAUDE.md"))
-    if "CLAUDE_CODE_OAUTH_TOKEN" not in env and "ANTHROPIC_API_KEY" not in env:
-        sys.exit("needs CLAUDE_CODE_OAUTH_TOKEN (claude setup-token) so a fresh config dir can sign in")
-
     cmd = ["claude", "-p", "--model", model, "--output-format", "stream-json", "--verbose",
            "--tools", TOOLS, "--permission-mode", "acceptEdits", "--strict-mcp-config",
-           "--allowedTools", *ALLOWED]
+           "--setting-sources", "project", "--allowedTools", *ALLOWED]
+    if arm == "guided":
+        cmd[2:2] = ["--append-system-prompt-file", os.path.join(HERE, "guided-rules.md")]
     t0 = time.time()
     with open(os.path.join(run_dir, "transcript.jsonl"), "w") as out:
         try:
@@ -52,10 +48,9 @@ def main(task, model, arm, out_root):
         if new:
             w.writerow(["run_id", "task", "model", "arm"])
         w.writerow([run_id, task, model, arm])
-    shutil.rmtree(cfg, ignore_errors=True)
     print(run_id, task, status)
 
 
 if __name__ == "__main__":
-    os.makedirs(os.path.join(sys.argv[4], "cfg"), exist_ok=True)
+    os.makedirs(os.path.join(sys.argv[4], "runs"), exist_ok=True)
     main(*sys.argv[1:5])

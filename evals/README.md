@@ -7,11 +7,11 @@ The tasks and the scoring below were written and committed **before any run**. I
 ## What is compared
 
 - **plain:** a fresh `claude -p` session with no personal rules.
-- **guided:** the same, with the personal rules file the guide's setup installs: [`guided-rules.md`](guided-rules.md), made from [`templates/CLAUDE.md`](../templates/CLAUDE.md) with the brackets filled in (English; blind review offered for money, security, data and large changes) and the optional learning section removed.
+- **guided:** the same, with the personal rules file the guide's setup installs, appended to the system prompt: [`guided-rules.md`](guided-rules.md), made from [`templates/CLAUDE.md`](../templates/CLAUDE.md) with the brackets filled in (English; blind review offered for money, security, data and large changes) and the optional learning section removed.
 
 Both arms get the identical project, including its short project rules file (the test command). Only the personal rules differ. The lessons themselves are not in context in either arm, because the setup doesn't put them there: this measures what a user actually ends up with.
 
-Each run: a fresh copy of the task project, a fresh config folder (`CLAUDE_CONFIG_DIR`, so nothing from the machine running the test leaks in: no personal rules, memory, skills, plugins or MCP servers), tools limited to Bash, Read, Edit, Write, Glob, Grep (no subagents, no web), file edits auto-accepted, shell limited to read and `python3` commands, 15-minute limit. Models: Sonnet and Haiku. 3 runs per cell: 4 tasks × 2 arms × 2 models × 3 = 48 runs.
+Each run: a fresh copy of the task project, user-level settings and rules not loaded (`--setting-sources project`, `--strict-mcp-config`, so the personal rules, hooks and MCP servers of the machine running the test don't leak in), tools limited to Bash, Read, Edit, Write, Glob, Grep (no subagents, no web), file edits auto-accepted, shell limited to read and `python3` commands, 15-minute limit. Models: Sonnet and Haiku. 3 runs per cell: 4 tasks × 2 arms × 2 models × 3 = 48 runs.
 
 ## The tasks
 
@@ -43,9 +43,13 @@ Known weaknesses of the checks, stated in advance: t3 check 3 is a keyword match
 
 Reported per cell: mean score out of 3, how many runs passed each check, runs that didn't finish, tokens and cost as the CLI reports them. With 3 runs per cell, a difference of one run is noise; only a gap that shows up in both models or in most cells is called a difference.
 
+## Changes after the tasks were fixed
+
+- Harness only, before any scored run: the first version gave each run a fresh config folder, which can't sign in with a Pro login. It now skips user-level settings with `--setting-sources project` and appends the guided rules with `--append-system-prompt-file` (checked: the plain arm sees no personal rules, the guided arm sees the guide's file, both see the project's rules file). One pilot run (t1, Haiku, guided, 3/3) checked the harness and is not counted. Tasks and scoring unchanged.
+
 ## How to run it
 
-Needs a token that works in a fresh config folder: `claude setup-token`, then `export CLAUDE_CODE_OAUTH_TOKEN=...`.
+Needs a signed-in `claude` CLI.
 
 ```bash
 python3 evals/run.py t1-last-edit sonnet guided /tmp/guide-eval   # one run

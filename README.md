@@ -37,12 +37,12 @@
 
 Words you may not know: [glossary](lessons/README.md#words-used-here).
 
-## Tools
+## Things you can say
 
-- **`/checkup`**: reads your project and its AI setup, gives one ranked page of what drifted. Changes nothing. [skill](skills/checkup/SKILL.md)
-- **`/blind-review`**: a fresh agent reviews your change seeing only the diff. [skill](skills/blind-review/SKILL.md)
-- **[prompts/](prompts/)**: copy-paste briefs: subagent brief, blind review, overnight checklist.
-- **[templates/CLAUDE.md](templates/CLAUDE.md)**: the personal rules file we use.
+- **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
+- **"Blind-review this change."** A fresh agent reviews your change seeing only the diff.
+
+No commands to learn; `/checkup` and `/blind-review` are optional shortcuts. Copy-paste briefs are in [prompts/](prompts/), the personal rules file in [templates/](templates/CLAUDE.md).
 
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: blind-review
-description: Review the current change with a fresh subagent that sees only the diff, never this conversation. Works on a single subscription - Haiku by default, Sonnet for money, security or data changes.
-disable-model-invocation: true
+description: Review the current change with a fresh subagent that sees only the diff, never this conversation. Works on a single subscription - Haiku by default, Sonnet for money, security or data changes. Use when the user asks for a blind, fresh or independent review of a change.
 ---
 
 # Blind review

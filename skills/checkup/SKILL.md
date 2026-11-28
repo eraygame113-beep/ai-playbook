@@ -1,7 +1,6 @@
 ---
 name: checkup
-description: Read-only health check of the current project's AI setup and the mess agents leave behind - bloated rule and handoff files, duplicate or stale rules, clutter nobody deleted, tests that can't fail, risky permissions and exposed secrets. One ranked page with evidence and a fix for each finding. Changes nothing.
-disable-model-invocation: true
+description: Read-only health check of the current project's AI setup and the mess agents leave behind - bloated rule and handoff files, duplicate or stale rules, clutter nobody deleted, tests that can't fail, risky permissions and exposed secrets. One ranked page with evidence and a fix for each finding. Changes nothing. Use when the user asks to check, audit or clean up their project or its AI setup.
 ---
 
 # Project checkup

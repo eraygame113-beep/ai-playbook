@@ -31,4 +31,8 @@ Don't take our word for it. `broken-project/` is a tiny student project with sev
 
 Bonus, not a setup problem: `average([])` crashes on an empty list.
 
-**Our last result (28 Nov 2026), one run, no baseline yet.** A fresh Sonnet agent with no context, playing a new student who writes in Turkish, did the full setup and the checkup: 7 of 7 found, plus the bonus bug. The test also showed where the repo was weak (the reply language, the cost of blind review, the setup order); those are fixed.
+**What we measured (28 Nov 2026), one run each.**
+- With the playbook: a fresh Sonnet agent with no context, playing a new student who writes in Turkish, did the full setup and the checkup. It found 7 of 7 plus the bonus bug. The run also showed where the repo was weak (reply language, the cost of blind review, setup order); those are fixed.
+- Without the playbook: the same model with no instructions at all, asked only "check my project", also found 7 of 7 plus the bonus bug.
+
+So this project is too easy to show what the checkup adds: a capable model spots these problems on its own. What the playbook changed in that run was the rest: the setup in the user's language, the rules and handoff files it wrote, and the habits it set up (the blind-review offer, testing that a test can fail). A harder project, with problems that only show up over weeks of drift, is the next eval.

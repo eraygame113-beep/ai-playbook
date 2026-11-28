@@ -4,7 +4,7 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **1. Grading your own work**
 - Before: our agents rated a night of their own output 7–8.5 out of 10. The person who would use it rejected almost all of the 32 rounds.
-- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [14](../lessons/14-saying-what-you-want.md))*
+- After: the bar is a set of examples the person actually saved, and the writer never grades its own work. Effect not measured as a number. *(ours; lessons [2](../lessons/02-blind-review.md), [14](../lessons/13-saying-what-you-want.md))*
 
 **2. The rules file**
 - Before: our CLAUDE.md grew after every mistake until the model followed about half of it.
@@ -24,7 +24,7 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **6. 449 subagents cut off by a quota window**
 - Before: a usage-limit window stopped 449 subagents mid-task across six sessions; 438 were redone from scratch.
-- After: read the exact reset time, write a handoff at 90% of the limit, resume after the reset, not before. *([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380); [lesson 12](../lessons/12-orchestration.md))*
+- After: read the exact reset time, write a handoff at 90% of the limit, resume after the reset, not before. *([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380); [lesson 8](../lessons/08-many-agents.md))*
 
 **7. "Fixed" that wasn't**
 - Before: an agent called a page fixed on proxy checks, claimed a review it never ran and deployed three times in an hour; the page was broken in the user's browser, and the user stopped trusting its reports.
@@ -32,4 +32,4 @@ Real cases: what happened, what changed, and how we know. Ours come from our own
 
 **8. A full disk**
 - Before: 166 leftover worktrees at about 2.7 GB each filled the disk.
-- After: merged worktrees are deleted the same day. *(ours; [lesson 8](../lessons/08-parallel-work.md))*
+- After: merged worktrees are deleted the same day. *(ours; [lesson 8](../lessons/08-many-agents.md))*

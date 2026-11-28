@@ -1,4 +1,4 @@
-# Orchestration: when many agents, when one
+# Many agents: when to split, and working in parallel
 
 Running ten agents at once feels productive. Most of the time one session does the same job cheaper and with fewer mistakes. Anthropic measured its own multi-agent research system at roughly 15 times the tokens of a chat ([2025](https://www.anthropic.com/engineering/multi-agent-research-system)).
 
@@ -37,6 +37,13 @@ Running ten agents at once feels productive. Most of the time one session does t
 - **The orchestrator trusts its own scores.** One night our agents rated 32 rounds of work 7–8.5/10; the human rejected almost all of them. The measure is the person who uses the result, with examples, not adjectives.
 - **Quota windows kill subagents mid-task.** One developer counted 449 subagents cut off by a usage-limit window across six sessions; 438 had to be redone from scratch ([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380)). Write progress to a file as you go, and resume after the reset, not before.
 - **A bad result means a bad brief.** Add one line to the next brief instead of switching to a bigger model.
+
+**Working in parallel**
+- **One writer per folder.** Two agents in the same working tree overwrite each other. `git stash` is shared between worktrees; we lost work to it.
+- **List which files each agent may touch** before starting parallel work.
+- **"Merged" is not "live".** A change on the main branch is not yet in front of users. A request is closed when it is deployed, not when it lands on main.
+- **Worktrees cost disk.** Each took about 2.7 GB; 166 of them filled ours. Delete merged ones the same day.
+- **Commit only your own files.** With several sessions in one repository, a plain `git commit` takes whatever another session left staged. Name the files: `git commit -- file1 file2`. It happened to us while writing this guide.
 
 **Trains: many branches, one landing line**
 When several branches finish around the same time, landing them is the bottleneck, not writing them. A train lands them one by one through a single script: rebase onto the tip of main, run the full checks once, fast-forward, next. For us one landing took about 13 minutes, so twelve branches took three hours.

@@ -17,7 +17,7 @@ The promise is that the agent works while you sleep. The usual reality is that i
 
 **When the run is longer than one context**
 - **Repeated compaction blurs things.** An orchestrator left alone for a night or a weekend fills its context and summarises itself again and again. In our experience, after many rounds of that the details go soft: decisions get vaguer, the agent re-checks what it already settled. Nobody is there to clear it.
-- **Hand off instead of compacting.** At a threshold (for example when the context is mostly full), the orchestrator updates the [handoff file](17-handoff.md), writes STOPPED with the reason, and ends. Then a fresh session starts with one line: "Read HANDOFF.md and continue." It gets one clean page instead of a twentieth summary.
+- **Hand off instead of compacting.** At a threshold (for example when the context is mostly full), the orchestrator updates the [handoff file](04-context.md), writes STOPPED with the reason, and ends. Then a fresh session starts with one line: "Read HANDOFF.md and continue." It gets one clean page instead of a twentieth summary.
 - **Let something small press the button.** That fresh start can be automated: a tiny watcher (a cheap model on the lowest effort, or a few lines of script) that notices the STOPPED marker and starts a new headless session, for example `claude -p "Read HANDOFF.md and continue"`. It needs no judgement, so it should cost almost nothing.
 - **Only works if the handoff is good.** If the next session asks questions the handoff should have answered, fix the handoff template, not the agent.
 

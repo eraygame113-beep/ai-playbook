@@ -6,7 +6,7 @@ The promise is that the agent works while you sleep. The usual reality is that i
 - **Trigger every permission once.** Run each tool and command the job needs while you are still there (a test run, a browser step, a file write in the target folder) and approve it permanently for this project, so it lands in the project's permission allowlist. Allow the narrow command (your test command), not "everything". One unapproved prompt blocks the whole night: one person found their run stuck for six hours on a single command confirmation from 1 a.m. ([Nov 2026](https://note.com/bazuritai8/n/n8bf64f4e5a83)).
 - **Keep the computer awake.** Sleep, a lid close or an update restart ends the session. Turn off sleep for the night and plug in the charger.
 - **Write the job down, not in the chat.** A short task file: the goal, what "done" means, what not to touch, the budget. If the session summarises or restarts, the file is still there.
-- **Set the limits in numbers.** How much it may spend, how many attempts per idea, when to stop. "Be careful with cost" is not a limit.
+- **Set the limits in numbers.** How much it may spend, how many attempts per idea, when to stop. "Be careful with cost" is not a limit. For headless runs Claude Code has `--max-turns` and `--max-budget-usd`; Anthropic's pre-flight list is: what "done" means, how it checks, what it may touch, the caps, and who signs off at the end ([best practices](https://code.claude.com/docs/en/best-practices)).
 
 **While it runs**
 - **A status file, updated as it goes.** What it finished, what it is on, what is left. If it dies, the next session starts from that file instead of from zero.

@@ -1,0 +1,7 @@
+# Cost: tokens are money and quota
+
+- **Pick the model per task.** Mechanical work goes to Haiku with a strict brief, writing code to Sonnet, judgement to Opus. Our writers on the top model burned 280–390k tokens each for results the mid model matched.
+- **Subagents are not free.** A multi-agent setup can cost many times a single agent. Use them for large, independent, parallel work; a few tool calls stay in the main session.
+- **Start with low effort.** Run the same task at two effort levels; if the output is the same, keep the lower one.
+- **Watch the weekly limit.** Near the cap, only small chosen tasks. At the edge, stop at a safe point and write the handoff. Don't let agents die mid-task.
+- **Fix the brief, not the model.** When a cheap agent fails, add one line to the next agent's brief. A better brief fixes the problem more cheaply than a bigger model.

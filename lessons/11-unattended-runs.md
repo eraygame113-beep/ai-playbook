@@ -1,0 +1,20 @@
+# Leaving it running: nights and long sessions
+
+The promise is that the agent works while you sleep. The usual reality is that it stopped at 00:14 on a permission prompt and waited seven hours. Most of what goes wrong overnight is boring and preventable.
+
+**Before you leave**
+- **Trigger every permission once.** Run each tool and command the job needs while you are still there (a test run, a browser step, a file write in the target folder) and approve it. One unapproved prompt blocks the whole night.
+- **Keep the computer awake.** Sleep, a lid close or an update restart ends the session. Turn off sleep for the night and plug in the charger.
+- **Write the job down, not in the chat.** A short task file: the goal, what "done" means, what not to touch, the budget. If the session summarises or restarts, the file is still there.
+- **Set the limits in numbers.** How much it may spend, how many attempts per idea, when to stop. "Be careful with cost" is not a limit.
+
+**While it runs**
+- **A status file, updated as it goes.** What it finished, what it is on, what is left. If it dies, the next session starts from that file instead of from zero.
+- **A clear stop marker.** When it stops for any reason, it writes STOPPED and the reason at the top of the status file. Silence is the worst outcome: you can't tell "finished" from "crashed".
+- **Don't stop and wait for an answer.** It takes the most reasonable option, marks it changeable, and collects questions for the morning. Only money, publishing and irreversible steps wait for you.
+- **Stop safely near the quota** (see [lesson 7](07-cost.md)): finish the current small step, save, update the handoff, stop.
+- **Stop on any bot or verification warning.** If a website shows an "are you a robot" check, a rate-limit page or an unusual-activity warning, the run stops there. Retrying gets the account flagged; the human decides in the morning.
+
+**In the morning**
+- **One-line summary first,** then details only if you ask: what got done, what failed, what needs your decision.
+- **Check the claims.** "Done" overnight is still a claim (see [lesson 1](01-done-is-a-claim.md)). Rerun the one check that matters before you build on it.

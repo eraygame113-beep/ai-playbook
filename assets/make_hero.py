@@ -14,21 +14,27 @@ a('''<defs>
 <pattern id="brick" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 13.5H24M12 0V7M0 7H24M0 7V14" stroke="#1c1420" stroke-opacity=".45" stroke-width="1" fill="none"/></pattern>
 <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfb6cf"/></linearGradient>
 <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2413f"/><stop offset="1" stop-color="#6e1f2a"/></linearGradient>
+<radialGradient id="haze" cx="1250" cy="700" r="700" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 700) scale(1 .28) translate(0 -700)"><stop offset="0" stop-color="#ffc27e" stop-opacity=".7"/><stop offset=".5" stop-color="#e98d64" stop-opacity=".28"/><stop offset="1" stop-color="#e98d64" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd38a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8" stop-opacity=".5"/><stop offset=".4" stop-color="#ffd9a0" stop-opacity=".18"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="moonhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#efe4ff" stop-opacity=".22"/><stop offset="1" stop-color="#efe4ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#05030a" stop-opacity="0"/><stop offset="1" stop-color="#05030a" stop-opacity=".6"/></radialGradient>
 <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
 ''')
 # creature symbols: three light levels x two poses (arms out, arms up)
 tones=[("#f6a27c","#d9714f","#a9503a"),("#d98263","#b65e45","#83402f"),("#9b5a4d","#7c4439","#57302a")]
 for ti,(hi,mid,lo) in enumerate(tones):
     a(f'<linearGradient id="g{ti}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{hi}"/><stop offset=".55" stop-color="{mid}"/><stop offset="1" stop-color="{lo}"/></linearGradient>')
-    for pose in (0,1):
+    for pose,rim in ((0,0),(1,0),(0,1),(1,1)):
         arms = ('<rect x="-25" y="-6" width="6" height="8" rx="3"/><rect x="19" y="-6" width="6" height="8" rx="3"/>' if pose==0
                 else '<rect x="-23" y="-22" width="6" height="14" rx="3"/><rect x="17" y="-22" width="6" height="14" rx="3"/>')
-        a(f'''<g id="c{ti}{pose}">
+        a(f'''<g id="c{ti}{pose}{rim}">
  <ellipse cx="0" cy="17" rx="20" ry="3" fill="#000" opacity=".25"/>
  <g fill="url(#g{ti})" stroke="#20121a" stroke-width="2" stroke-linejoin="round">{arms}
   <rect x="-15" y="6" width="5" height="9" rx="2.5"/><rect x="-6" y="6" width="5" height="9" rx="2.5"/><rect x="1" y="6" width="5" height="9" rx="2.5"/><rect x="10" y="6" width="5" height="9" rx="2.5"/>
   <rect x="-20" y="-14" width="40" height="24" rx="8"/></g>
  <rect x="-17" y="-12" width="34" height="4" rx="2" fill="#fff" opacity=".18"/>
+ {'<rect x="13" y="-13" width="6" height="22" rx="3" fill="#ffcf8a" opacity=".75"/><rect x="-19" y="8" width="38" height="2" rx="1" fill="#ffcf8a" opacity=".25"/>' if rim else ''}
  <rect x="-10" y="-8" width="5" height="10" rx="2.5" fill="#140c14"/><rect x="5" y="-8" width="5" height="10" rx="2.5" fill="#140c14"/>
  <rect x="-9" y="-7" width="2" height="2" fill="#fff" opacity=".7"/><rect x="6" y="-7" width="2" height="2" fill="#fff" opacity=".7"/>
 </g>''')
@@ -37,6 +43,7 @@ a(f'<rect width="{W}" height="{GY}" fill="url(#sky)"/><rect width="{W}" height="
 for _ in range(220):
     x=random.uniform(0,W); y=random.uniform(0,GY*0.55); r=random.choice([.6,.9,1.3,1.8])
     a(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#f4ecff" opacity="{random.uniform(.25,.9):.2f}"/>')
+a('<circle cx="1325" cy="140" r="120" fill="url(#moonhalo)"/>')
 a(f'<circle cx="1330" cy="140" r="34" fill="#f7efe0" opacity=".9"/><circle cx="1318" cy="132" r="34" fill="#2a1d3f" opacity=".85"/>')
 a(f'<rect y="{GY}" width="{W}" height="{H-GY}" fill="url(#gnd)"/>')
 # tower
@@ -48,6 +55,7 @@ a(f'<rect x="{tx-16}" y="{tt-14}" width="{tw+32}" height="16" fill="#5d4866"/>')
 for i in range(6): a(f'<rect x="{tx-16+i*23}" y="{tt-34}" width="14" height="22" fill="#5d4866"/>')
 # person
 px_,py=tx+44,tt-14
+a(f'<circle cx="{px_+6}" cy="{py-50}" r="130" fill="url(#halo)"/>')
 a(f'''<g transform="translate({px_},{py})">
  <path d="M-6 -62 C-30 -50 -44 -20 -52 6 L-4 0 Z" fill="url(#cape)"/>
  <rect x="-5" y="-22" width="7" height="24" fill="#3e3550"/><rect x="5" y="-22" width="7" height="24" fill="#4a4060"/>
@@ -64,7 +72,7 @@ bx,by=px_+70,py-190
 a(f'''<g filter="url(#glow)" opacity=".35"><rect x="{bx-4}" y="{by-4}" width="388" height="84" rx="40" fill="#ffe2b4"/></g>
 <rect x="{bx}" y="{by}" width="380" height="76" rx="38" fill="#fff8ee"/>
 <path d="M{bx+40} {by+70} L{bx-18} {by+112} L{bx+78} {by+74} Z" fill="#fff8ee"/>
-<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">Did you run the tests?</text>''')
+<text x="{bx+190}" y="{by+49}" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2a1a2e">I said ONE subagent.</text>''')
 # creatures: placement
 items=[]
 peak=(tx+tw-6,tt+4); base_r=tx+tw+640
@@ -79,10 +87,11 @@ for gy in range(int(peak[1]),GY+14,int(step*0.62)):
         x=gx+random.uniform(-7,7); y=gy+random.uniform(-5,5)
         if inside_pile(x,y):
             t=(y-peak[1])/(GY-peak[1])
-            items.append((y,x,0.62+0.12*random.random(),random.uniform(-28,28),random.choice([0,1,1]) ,0 if random.random()<0.5 else 1))
+            shade = x<tx+10
+            items.append((y,x,0.62+0.12*random.random(),random.uniform(-28,28),random.choice([0,1,1]), (1 if random.random()<0.6 else 2) if shade else (0 if random.random()<0.5 else 1), 0 if shade else 1))
 # climbers on the tower wall
 for y in range(tt+30,GY-20,34):
-    items.append((y,tx+tw-10+random.uniform(-4,4),0.6,random.uniform(-80,-60),1,0))
+    items.append((y,tx+tw-10+random.uniform(-4,4),0.6,random.uniform(-80,-60),1,0,1))
 # the sea to the horizon and the foreground
 y=GY-8.0; row=0
 while y<H+30:
@@ -91,11 +100,15 @@ while y<H+30:
         xx=x+random.uniform(-10,10)
         if not inside_pile(xx,y):
             tone=2 if row<4 else (1 if row<10 else 0)
-            items.append((y+random.uniform(-2,2),xx,sc,random.uniform(-10,10),random.choice([0,0,1]),tone))
+            items.append((y+random.uniform(-2,2),xx,sc,random.uniform(-10,10),random.choice([0,0,1]),tone,1 if row<14 else 0))
     y+=max(6.5,sc*20); row+=1
-for y,x,s,rot,pose,tone in sorted(items,key=lambda i:i[0]):
-    a(f'<use xlink:href="#c{tone}{pose}" transform="translate({x:.1f},{y:.1f}) rotate({rot:.0f}) scale({s:.2f})"/>')
+for y,x,s,rot,pose,tone,rim in sorted(items,key=lambda i:i[0]):
+    a(f'<use xlink:href="#c{tone}{pose}{rim}" transform="translate({x:.1f},{y:.1f}) rotate({rot:.0f}) scale({s:.2f})"/>')
+a(f'<rect width="{W}" height="{H}" fill="url(#haze)"/>')
+for y in range(tt+50,GY-40,85):
+    a(f'<circle cx="{tx+48}" cy="{y+13}" r="70" fill="url(#warm)"/>')
 a(f'<rect y="{H-120}" width="{W}" height="120" fill="#0b0710" opacity=".25"/>')
+a(f'<rect width="{W}" height="{H}" fill="url(#vig)"/>')
 a('</svg>')
 open('assets/hero.svg','w').write(''.join(out))
 print(len(items))

@@ -19,6 +19,8 @@
    ```
 3. Say **"set me up"**. The agent asks a few questions, sets up your rules files, explains blind review, and checks your project.
 
+**Where to start reading:** new to AI agents → lessons 15, 1, 14. Using them every day → 5, 7, 13. Building something people will see → 16.
+
 ## Lessons
 
 | | Lesson | The one line to remember |

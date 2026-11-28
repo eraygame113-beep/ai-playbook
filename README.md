@@ -54,4 +54,4 @@ No commands to learn; `/checkup` is an optional shortcut. After setup the agent 
 
 ---
 
-<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. Draft, November 2026. Model names and limits change monthly; dated facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>
+<sub>As agents improve, some of these lessons will stop being needed; the habits (a handoff file, saying what you want, checking claims) stay. November 2026. Every outside source was reopened at its address and checked before it went in; model names and limits change monthly, so facts carry their date. No product or company recommendations: ask a model for those. Not affiliated with Anthropic; the orange creatures are a fan tribute to Claude's mascot. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>

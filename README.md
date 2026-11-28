@@ -2,6 +2,8 @@
   <img src="assets/hero.png" alt="A person on a tower calls out while a sea of small orange Claude creatures piles up to reach them" width="100%">
 </p>
 
+<p align="center"><img src="assets/logo.png" alt="ai-playbook logo" width="88"></p>
+
 <h1 align="center">ai-playbook</h1>
 
 <p align="center">

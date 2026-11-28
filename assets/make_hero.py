@@ -1,78 +1,97 @@
-# Draws assets/hero.svg: a person on a tower, a sea of small orange creatures piling up to reach them.
-import random
-random.seed(5)
-P=4; W,H=400,225
-r=[]
-def px(x,y,w,h,c,op=None):
-    o=f' opacity="{op}"' if op else ''
-    r.append(f'<rect x="{x*P}" y="{y*P}" width="{w*P}" height="{h*P}" fill="{c}"{o}/>')
-def lerp(a,b,t): t=max(0,min(1,t)); return tuple(round(a[i]+(b[i]-a[i])*t) for i in range(3))
-def hx(c): return '#%02x%02x%02x'%c
-GY=170
-top=(16,13,34); mid=(70,44,84); low=(232,160,102)
-for y in range(GY):
-    t=y/GY
-    px(0,y,W,1,hx(lerp(top,mid,t/0.5) if t<0.5 else lerp(mid,low,(t-0.5)/0.5)))
-# sun glow on horizon
-for y in range(GY-40,GY):
-    t=(y-(GY-40))/40
-    px(0,y,W,1,"#ffcf8a",str(round(0.18*t*t,3)))
-for _ in range(140):
-    px(random.randrange(W),random.randrange(0,85),1,1,"#f3e9ff",random.choice(["0.25","0.5","0.85"]))
-for y in range(GY,H):
-    px(0,y,W,1,hx(lerp((60,40,58),(22,16,28),(y-GY)/(H-GY))))
+# Draws assets/hero.svg: a person on a tower calls out while a sea of orange creatures piles up to reach them.
+import random, math
+random.seed(3)
+W,H=1600,900; GY=690
+out=[]
+def a(s): out.append(s)
+a(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
+a('''<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#0f0c22"/><stop offset=".45" stop-color="#3b2552"/><stop offset=".78" stop-color="#a65a5e"/><stop offset="1" stop-color="#f0a865"/></linearGradient>
+<radialGradient id="sun" cx=".78" cy="1" r=".45"><stop offset="0" stop-color="#ffd59a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2838"/><stop offset="1" stop-color="#120c16"/></linearGradient>
+<linearGradient id="twr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a4562"/><stop offset=".35" stop-color="#43334b"/><stop offset="1" stop-color="#241a2a"/></linearGradient>
+<pattern id="brick" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 13.5H24M12 0V7M0 7H24M0 7V14" stroke="#1c1420" stroke-opacity=".45" stroke-width="1" fill="none"/></pattern>
+<linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfb6cf"/></linearGradient>
+<linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2413f"/><stop offset="1" stop-color="#6e1f2a"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+''')
+# creature symbols: three light levels x two poses (arms out, arms up)
+tones=[("#f6a27c","#d9714f","#a9503a"),("#d98263","#b65e45","#83402f"),("#9b5a4d","#7c4439","#57302a")]
+for ti,(hi,mid,lo) in enumerate(tones):
+    a(f'<linearGradient id="g{ti}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{hi}"/><stop offset=".55" stop-color="{mid}"/><stop offset="1" stop-color="{lo}"/></linearGradient>')
+    for pose in (0,1):
+        arms = ('<rect x="-25" y="-6" width="6" height="8" rx="1"/><rect x="19" y="-6" width="6" height="8" rx="1"/>' if pose==0
+                else '<rect x="-23" y="-22" width="6" height="14" rx="1"/><rect x="17" y="-22" width="6" height="14" rx="1"/>')
+        a(f'''<g id="c{ti}{pose}">
+ <ellipse cx="0" cy="17" rx="20" ry="3" fill="#000" opacity=".25"/>
+ <g fill="url(#g{ti})" stroke="#20121a" stroke-width="2" stroke-linejoin="round">{arms}
+  <rect x="-15" y="8" width="5" height="7"/><rect x="-6" y="8" width="5" height="7"/><rect x="1" y="8" width="5" height="7"/><rect x="10" y="8" width="5" height="7"/>
+  <rect x="-20" y="-14" width="40" height="24" rx="3"/></g>
+ <rect x="-17" y="-12" width="34" height="4" rx="2" fill="#fff" opacity=".18"/>
+ <rect x="-10" y="-8" width="5" height="10" rx="1" fill="#140c14"/><rect x="5" y="-8" width="5" height="10" rx="1" fill="#140c14"/>
+ <rect x="-9" y="-7" width="2" height="2" fill="#fff" opacity=".7"/><rect x="6" y="-7" width="2" height="2" fill="#fff" opacity=".7"/>
+</g>''')
+a('</defs>')
+a(f'<rect width="{W}" height="{GY}" fill="url(#sky)"/><rect width="{W}" height="{GY}" fill="url(#sun)"/>')
+for _ in range(220):
+    x=random.uniform(0,W); y=random.uniform(0,GY*0.55); r=random.choice([.6,.9,1.3,1.8])
+    a(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#f4ecff" opacity="{random.uniform(.25,.9):.2f}"/>')
+a(f'<circle cx="1330" cy="140" r="34" fill="#f7efe0" opacity=".9"/><circle cx="1318" cy="132" r="34" fill="#2a1d3f" opacity=".85"/>')
+a(f'<rect y="{GY}" width="{W}" height="{H-GY}" fill="url(#gnd)"/>')
 # tower
-tx,tw,tt=58,22,52
-px(tx,tt,tw,GY-tt,"#3b2d42"); px(tx,tt,3,GY-tt,"#56435f"); px(tx+tw-3,tt,3,GY-tt,"#2a2030")
-for y in range(tt+6,GY,5): px(tx,y,tw,1,"#33273a","0.6")
-for y in range(tt+10,GY-8,16): px(tx+9,y,4,6,"#f5c76e","0.9")
-px(tx-4,tt-4,tw+8,4,"#56435f")
-for i in range(0,tw+8,5): px(tx-4+i,tt-8,3,4,"#56435f")
-# person: hair, face, coat, raised arm, cape
-hx0,hy0=tx+8,tt-30
-SK="#f1c9a5"; HR="#2b1d1a"; CT="#e9e3f1"; CS="#c9c0d8"; PN="#5b5070"; BT="#2a2233"; CP="#a33c3c"
-px(hx0-2,hy0+6,3,14,CP); px(hx0-3,hy0+12,1,9,CP)          # cape behind
-px(hx0,hy0,5,2,HR); px(hx0,hy0+2,1,2,HR)                   # hair
-px(hx0+1,hy0+2,4,4,SK); px(hx0+4,hy0+3,1,1,"#3a2a2a")      # face + eye
-px(hx0+2,hy0+6,2,1,SK)                                      # neck
-px(hx0,hy0+7,6,8,CT); px(hx0,hy0+7,1,8,CS)                 # coat
-px(hx0+6,hy0+5,2,2,CT); px(hx0+7,hy0+2,2,3,CT); px(hx0+8,hy0,2,2,SK)  # raised arm + hand
-px(hx0-1,hy0+8,1,5,CT); px(hx0-1,hy0+13,1,1,SK)            # other arm
-px(hx0+1,hy0+15,2,7,PN); px(hx0+3,hy0+15,2,7,PN)           # legs
-px(hx0+1,hy0+21,2,1,BT); px(hx0+3,hy0+21,3,1,BT)           # boots
-# voice arcs
-cx,cy=hx0+11,hy0+1
-for k,rad in enumerate([5,10,15,20]):
-    for dy in range(-rad,rad+1,2):
-        x=cx+rad-round(dy*dy/(2*rad))
-        px(x,cy+dy,1,1,"#ffe0b0",str(round(0.75-k*0.16,2)))
-# creatures
-def clawd(x,y,s,shade,outline=True):
-    O=hx(lerp((217,119,87),(120,62,58),shade)); D=hx(lerp((182,95,67),(90,46,46),shade)); E="#160f1c"
-    if outline: px(x-s-1,y-1,10*s+2,6*s+2,"#24151f","0.55")
-    px(x,y,8*s,5*s,O); px(x,y+4*s,8*s,s,D); px(x,y,8*s,s,hx(lerp((240,150,112),(150,80,70),shade)))
-    px(x-s,y+2*s,s,2*s,O); px(x+8*s,y+2*s,s,2*s,O)
-    for lx in (1,3,4,6): px(x+lx*s,y+5*s,s,s,D)
-    px(x+2*s,y+s,s,2*s,E); px(x+5*s,y+s,s,2*s,E)
+tx,tw,tt=230,96,220
+a(f'<rect x="{tx}" y="{tt}" width="{tw}" height="{GY-tt+4}" fill="url(#twr)"/><rect x="{tx}" y="{tt}" width="{tw}" height="{GY-tt+4}" fill="url(#brick)"/>')
+for y in range(tt+50,GY-40,85):
+    a(f'<rect x="{tx+40}" y="{y}" width="16" height="26" rx="8" fill="#ffcf7a" filter="url(#glow)" opacity=".8"/><rect x="{tx+42}" y="{y+2}" width="12" height="22" rx="6" fill="#ffe2a0"/>')
+a(f'<rect x="{tx-16}" y="{tt-14}" width="{tw+32}" height="16" fill="#5d4866"/>')
+for i in range(6): a(f'<rect x="{tx-16+i*23}" y="{tt-34}" width="14" height="22" fill="#5d4866"/>')
+# person
+px_,py=tx+44,tt-14
+a(f'''<g transform="translate({px_},{py})">
+ <path d="M-6 -62 C-30 -50 -44 -20 -52 6 L-4 0 Z" fill="url(#cape)"/>
+ <rect x="-5" y="-22" width="7" height="24" fill="#3e3550"/><rect x="5" y="-22" width="7" height="24" fill="#4a4060"/>
+ <rect x="-7" y="-2" width="10" height="4" rx="1" fill="#1d1724"/><rect x="4" y="-2" width="11" height="4" rx="1" fill="#1d1724"/>
+ <path d="M-9 -64 L15 -64 L17 -20 L-11 -20 Z" fill="url(#coat)"/>
+ <path d="M13 -60 L30 -86 L36 -82 L19 -56 Z" fill="url(#coat)"/><circle cx="34" cy="-88" r="4.5" fill="#efc39e"/>
+ <path d="M-9 -60 L-16 -34 L-11 -33 L-4 -56 Z" fill="#d9d2e4"/>
+ <rect x="-1" y="-70" width="8" height="7" fill="#e2b48f"/>
+ <rect x="-6" y="-88" width="18" height="19" rx="6" fill="#efc39e"/>
+ <path d="M-7 -82 C-8 -94 12 -96 13 -84 L13 -86 C8 -90 0 -88 -3 -80 Z" fill="#2a1c18"/>
+ <rect x="8" y="-81" width="2" height="3" fill="#2a1c18"/>
+</g>''')
+for k,rad in enumerate([26,46,66,86]):
+    a(f'<path d="M{px_+44} {py-88-rad*0.8} A{rad} {rad} 0 0 1 {px_+44} {py-88+rad*0.8}" transform="translate({rad*0.35:.0f},0)" fill="none" stroke="#ffe2b4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity="{0.8-k*0.17:.2f}"/>')
+# creatures: placement
 items=[]
-# far sea to the horizon (small, dim), then nearer rows
-for _ in range(420):
-    y=random.uniform(GY-2,H-4); x=random.uniform(84,W-4)
-    items.append((y,int(x),1,0.6-0.6*(y-GY)/(H-GY)+0.15*random.random()))
-# the pile: a mound against the tower, peaking just under the person
-peak_y=tt+2; base_x=tx+tw+130
-for _ in range(480):
-    y=random.uniform(peak_y,GY+6)
-    t=(y-peak_y)/(GY+6-peak_y)          # 0 at peak, 1 at base
-    xmax=tx+tw+(base_x-(tx+tw))*(t**1.4)
-    x=random.uniform(tx+tw-2,xmax+4)
-    items.append((y,int(x),1,0.25*t+0.15*random.random()))
+peak=(tx+tw-6,tt+4); base_r=tx+tw+640
+def inside_pile(x,y):
+    if y<peak[1] or y>GY+10: return False
+    t=(y-peak[1])/(GY+10-peak[1])
+    return tx+tw-12 < x < tx+tw+(base_r-tx-tw)*(t**1.25)+20
+step=27
+for gy in range(int(peak[1]),GY+14,int(step*0.62)):
+    for gx in range(tx+tw-14,base_r+40,int(step*0.92)):
+        x=gx+random.uniform(-7,7); y=gy+random.uniform(-5,5)
+        if inside_pile(x,y):
+            t=(y-peak[1])/(GY-peak[1])
+            items.append((y,x,0.62+0.12*random.random(),random.uniform(-28,28),random.choice([0,1,1]) ,0 if random.random()<0.5 else 1))
 # climbers on the tower wall
-for y in range(tt+8,GY-6,9):
-    items.append((y,tx+tw-4+random.randrange(-2,2),1,0.2))
-# big front row
-for x in range(96,W-10,24): items.append((H-14+random.randrange(-3,3),x+random.randrange(-7,7),2,0.0))
-for y,x,s,sh in sorted(items,key=lambda i:(i[2],i[0])):
-    clawd(int(x),int(y)-6*s,s,max(0,min(1,sh)))
-svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*P} {H*P}" width="{W*P}" height="{H*P}" shape-rendering="crispEdges">'+''.join(r)+'</svg>'
-open('assets/hero.svg','w').write(svg)
+for y in range(tt+30,GY-20,34):
+    items.append((y,tx+tw-10+random.uniform(-4,4),0.6,random.uniform(-80,-60),1,0))
+# the sea to the horizon and the foreground
+y=GY-8.0; row=0
+while y<H+30:
+    sc=0.32+(max(0,y-GY)/(H-GY))**1.3*1.0
+    for x in range(int(base_r-160 if row<5 else tx+tw-20),W+40,int(44*sc*1.05)):
+        xx=x+random.uniform(-10,10)
+        if not inside_pile(xx,y):
+            tone=2 if row<4 else (1 if row<10 else 0)
+            items.append((y+random.uniform(-2,2),xx,sc,random.uniform(-10,10),random.choice([0,0,1]),tone))
+    y+=max(6.5,sc*20); row+=1
+for y,x,s,rot,pose,tone in sorted(items,key=lambda i:i[0]):
+    a(f'<use xlink:href="#c{tone}{pose}" transform="translate({x:.1f},{y:.1f}) rotate({rot:.0f}) scale({s:.2f})"/>')
+a(f'<rect y="{H-120}" width="{W}" height="120" fill="#0b0710" opacity=".25"/>')
+a('</svg>')
+open('assets/hero.svg','w').write(''.join(out))
+print(len(items))

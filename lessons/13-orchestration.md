@@ -11,6 +11,13 @@ Running ten agents at once feels productive. Most of the time one session does t
 - The work is noisy (long logs, wide searches) and would flood your main session. Let a subagent read and return ten lines.
 - You need a judge who didn't write it. That is the one split worth making even on small jobs ([lesson 2](02-blind-review.md)).
 
+**Which model leads**
+- **Opus is enough most of the time; Sonnet is enough when the job is clear.** Anthropic's own numbers, per solved task on a coding benchmark: Sonnet $0.11 at 87.6%, Opus $0.22 at 92.8%. On a harder set, Fable at high effort cost $1.39 for 96.3% while Opus at extra-high effort cost $0.75 for 96.5% ([Anthropic](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)). Anthropic's suggested starting point is Opus at medium effort.
+- **The strongest model is for long, demanding work where a mistake is expensive.** Running it on routine tasks mostly burns quota: on Pro, the strongest model is paid separately from your plan's usage.
+- **Workers one class down.** On work bigger than one context window, subagents one model below the lead cost about a third less with no measurable loss; on work that fits one session, a single session at lower effort came out ahead ([Anthropic](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)).
+- **But a weak worker loses the evidence.** In a November 2026 study, strong lead agents reading the evidence themselves almost never accepted a forged record (1 in 180 and 0 in 180). Relying on a weaker subagent's report, they accepted it 20 and 44 times in 180: the subagent dropped where the information came from. A checker that saw the original source brought errors to zero ([paper](https://arxiv.org/abs/2611.17520)). Let the lead read the source for anything that matters.
+- **More parallel agents add little.** Another study found parallel subagents raised hidden-test pass rates by only 1–5 points at up to 3.8 times the cost of one agent ([paper](https://arxiv.org/abs/2611.33893)).
+
 **Roles that worked for us**
 - **Main session (orchestrator):** talks to you, splits the work, writes the briefs, checks results, decides. Strongest model. It doesn't grade its own ideas.
 - **Writers:** middle model, one per folder, each with a written brief ([prompt](../prompts/subagent-brief.md)).

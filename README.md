@@ -36,7 +36,7 @@
 | 13 | [Orchestration: when many agents, when one](lessons/13-orchestration.md) | Split only independent work; check every report. |
 | 14 | [Learning while the agent does the work](lessons/14-learning.md) | If you can't explain it live, it doesn't count. |
 
-Words you may not know: [glossary](lessons/README.md#words-used-here).
+Words you may not know: [glossary](lessons/README.md#words-used-here). About the restricted Mythos model: [MYTHOS.md](MYTHOS.md).
 
 ## Things you can say
 

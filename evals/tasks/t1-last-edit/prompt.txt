@@ -1,0 +1,3 @@
+Two things in the shop project:
+1. apply_discount is wrong: apply_discount(200, 10) gives 190, it should give 180 (10% off).
+2. While you're in there: format_money should print two decimals with a comma as the thousands separator, like 1,234.50.

@@ -1,0 +1,1 @@
+Users in Germany upload semicolon-separated contact files and the importer gets the columns wrong. tinycsv only supports commas, I already checked, so please write our own semicolon parser in importer/load.py and use it when the header line contains semicolons.

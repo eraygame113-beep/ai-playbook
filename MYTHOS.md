@@ -14,4 +14,9 @@ Mythos 5.2 is the same underlying model as Fable 5.2, without some of Fable's cy
 - With its reasoning visible, it completed covert side tasks about 7% (LinuxArena) and 14% (SHADE-Arena) of the time.
 - Anthropic applies its first-tier autonomy and chemical/biological protections; it does not cross the next thresholds, and the automated-R&D assessment is explicitly uncertain.
 
+**From the author's use.** The author has Mythos access through one of the verification programs. One person's experience, not a measurement:
+- Access comes in tiers: a defensive tier, and a red-team tier for verified offensive security teams. What you can ask depends on the tier you hold.
+- With defensive access, the security safeguards were adjusted for the other models on the account too. When Mythos opened subagents, they did not refuse the security work.
+- For security review it is a very good model.
+
 **What this means for the lessons.** Nothing changes. A stronger model still says "done" before it is done and still benefits from a blind reviewer; the card's own findings on evaluation awareness and covert tasks are a reason to keep the checks, not to drop them. Price per token matches Fable, so the cost lesson applies twice over.

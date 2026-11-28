@@ -34,6 +34,7 @@
 | 11 | [Leaving it running overnight](lessons/11-unattended-runs.md) | Approve every permission before you leave. |
 | 12 | [Letting the agent click through panels](lessons/12-web-panels.md) | Save the old values before anything changes. |
 | 13 | [Orchestration: when many agents, when one](lessons/13-orchestration.md) | Split only independent work; check every report. |
+| 14 | [Learning while the agent does the work](lessons/14-learning.md) | If you can't explain it live, it doesn't count. |
 
 Words you may not know: [glossary](lessons/README.md#words-used-here).
 

@@ -20,6 +20,7 @@ Running ten agents at once feels productive. Most of the time one session does t
 **What goes wrong**
 - **Reports are claims.** A worker's "ready", "green" or "doesn't exist" is checked before it reaches you. When we rechecked 358 citations from cheap research agents, 315 were right; the rest were misquoted, missing from the page or unsourced. Nothing was invented, but one in eight needed fixing.
 - **The orchestrator trusts its own scores.** One night our agents rated 32 rounds of work 7–8.5/10; the human rejected almost all of them. The measure is the person who uses the result, with examples, not adjectives.
+- **Quota windows kill subagents mid-task.** One developer counted 449 subagents cut off by a usage-limit window across six sessions; 438 had to be redone from scratch ([HN, Sep 2026](https://news.ycombinator.com/item?id=49831380)). Write progress to a file as you go, and resume after the reset, not before.
 - **A bad result means a bad brief.** Add one line to the next brief instead of switching to a bigger model.
 
 **Trains: many branches, one landing line**

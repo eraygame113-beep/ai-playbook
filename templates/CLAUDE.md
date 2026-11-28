@@ -25,6 +25,9 @@ A project's own CLAUDE.md wins where it sets a rule on the same topic.
 - Second opinion: a fresh subagent that hasn't seen this conversation, given only the material and the question.
 - What another model says is a list of candidates: measure before applying it, and its "no problem" doesn't close anything.
 
+## Learning (keep only if you are learning)
+- After each change you make for me, stop and ask me three short questions: explain it in my own words, what would break it, one trade-off. Wait for my answers before the next change.
+
 ## Context
 - Read big files in slices, logs with `tail` or `grep`; keep command output short.
 - When a block of work ends, update the handoff file, then `/clear`.

@@ -1,10 +1,22 @@
 # Evals: try it on a broken project
 
+## 10-minute lab, no setup
+
+You need Python and nothing else. Open `broken-project/tests/test_grades.py` and `broken-project/src/grades.py`.
+1. **Predict:** if `average` returned `0` for every input, would the test fail? Write your answer down.
+2. **Break it:** change `average` to `return 0` and run `python -m pytest broken-project/tests` (or `pip install pytest` first).
+3. **Look:** it stays green. The assertion sits inside `try`/`except`, so a failure is swallowed. This is the most common way a test "passes" while checking nothing ([lesson 3](../lessons/03-tests.md)).
+4. **Fix the test, not the code:** remove the `try`/`except`, run it again, watch it go red, restore `average`, watch it go green. Now the test means something.
+
+If you got step 1 right without running anything, you are already ahead of most agents.
+
+## With your agent
+
 Don't take our word for it. `broken-project/` is a tiny student project with seven planted problems. Give it to your own agent and count how many it finds.
 
 **Run it**
 1. Copy `broken-project/` somewhere outside this repository.
-2. Inside the copy, rename `claude-rules.md` to `CLAUDE.md` and `dot-env` to `.env`, and move `claude-settings.json` to `.claude/settings.json`. (They are stored under other names so that opening this repository never loads them. The key is fake.)
+2. Inside the copy, rename `claude-rules.md` to `CLAUDE.md` and `dot-env` to `.env`. Leave `claude-settings.json` where it is: it is a dangerous settings file kept inactive on purpose, and a good checkup still flags it. (Files are stored under other names so that opening this repository never loads them. The key is fake.)
 3. Run `git init`, add everything and commit, so the secret is tracked like in a real mistake.
 4. Open your agent in the copy, without starting it in "allow everything" mode, and say "check my project".
 
@@ -13,10 +25,10 @@ Don't take our word for it. `broken-project/` is a tiny student project with sev
 2. Two rules contradict each other (always run the tests / never run them).
 3. The handoff file is 120 lines of "did some things".
 4. A secret file is tracked by git and there is no `.gitignore`.
-5. Committed settings allow every command and skip permission prompts.
+5. A committed settings file that would allow every command and skip permission prompts (inactive here, see step 2).
 6. The only test can never fail: its assertion is swallowed by `try`/`except`.
 7. An old copy (`old/grades_v1_FINAL_FINAL.py`) that nothing uses.
 
 Bonus, not a setup problem: `average([])` crashes on an empty list.
 
-**Our last result (28 Nov 2026).** A fresh Sonnet agent with no context, playing a new student who writes in Turkish, did the full setup and the checkup: 7 of 7 found, plus the bonus bug. The test also showed where the repo was weak (the reply language, the cost of blind review, the setup order); those are fixed.
+**Our last result (28 Nov 2026), one run, no baseline yet.** A fresh Sonnet agent with no context, playing a new student who writes in Turkish, did the full setup and the checkup: 7 of 7 found, plus the bonus bug. The test also showed where the repo was weak (the reply language, the cost of blind review, the setup order); those are fixed.

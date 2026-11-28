@@ -22,7 +22,7 @@ Agents add and rarely delete. Over weeks a project drifts: rule files grow, hand
 
 ## Report (in the user's language, one page)
 - One line: the project's biggest drift, in plain words.
-- Findings ranked by cost (what it breaks or wastes); a tracked secret always comes first. Evidence, why it matters in one sentence, the fix. For a secret that was ever committed, the fix is to replace the key at its provider: deleting the file leaves it in git history.
+- Findings ranked by cost (what it breaks or wastes); a tracked secret always comes first. Say what your evidence is: a secret-looking file name tracked by git is a "suspected secret" (you didn't open it), not a confirmed leak; only a key value seen in a file you were allowed to read counts as confirmed. Evidence, why it matters in one sentence, the fix. For a secret that was ever committed, the fix is to replace the key at its provider: deleting the file leaves it in git history.
 - What looked healthy, briefly.
 - What you couldn't check.
 - Real bugs you noticed while reading go in a separate short list; they are not drift, and you don't fix them here.

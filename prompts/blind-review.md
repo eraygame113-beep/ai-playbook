@@ -9,8 +9,8 @@ Answer briefly:
 1. What does this change do, in two sentences?
 2. What happens in the default or empty case?
 3. If it touches money, access, deletion or personal data: what could go wrong?
-4. Do the tests actually fail when the code is broken, or would they pass anyway?
-5. Does the same pattern exist elsewhere and need the same fix?
+4. Does the diff add or change a test that would fail on the old code? If not, say so. (Whether it really goes red is checked by running it, not by reading.)
+5. Does the change look like a pattern that probably exists elsewhere too? Name what to search for.
 6. Is there a simpler way?
 
 Only report problems you can point to in the diff. If you are unsure, say "unsure".

@@ -1,5 +1,7 @@
 # Learning while the agent does the work
 
+**Do this, not just read it.** On your next homework change: (1) write down what you expect the fix to be, (2) let the agent do it, (3) explain the diff out loud in your own words, (4) make one similar change yourself without the agent. If step 3 or 4 fails, you haven't learned it yet; ask the agent to quiz you until you can.
+
 For a student the danger isn't that the agent is wrong. It's that the agent is right and you learn nothing. These are stories from the last few months, all from 2026.
 
 - **When the tokens ran out, productivity was zero.** A developer who let agents write his code for two years shipped 50+ projects and "could not explain any of them" ([HN, Aug](https://news.ycombinator.com/item?id=49348116)). The rule afterwards: make the agent justify every line until you could write it yourself.

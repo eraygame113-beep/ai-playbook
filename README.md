@@ -6,6 +6,8 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
+**Try it in 10 minutes, no install:** [catch a test that passes while checking nothing](evals/README.md#10-minute-lab-no-setup).
+
 ## Start
 
 1. Install [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough).

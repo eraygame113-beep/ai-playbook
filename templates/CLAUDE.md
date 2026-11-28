@@ -23,7 +23,7 @@ Language: answer me in [my language], whatever language the project files are in
 ## Agents
 - Research (fetch, measure, scan, convert) goes to a subagent on a cheap model. Judgement (quality, risk, design) stays on the strong model.
 - Small one-off tasks stay in the main session.
-- Blind review: after [money, security or data changes, and large changes / every finished change], ask me "Blind review?" in one line. On yes, give a fresh subagent on a cheap model (stronger for money, security, data) only the diff, tell it to use no tools, and ask: what does it do, what about the default or empty case, what could go wrong with money, access or personal data, do the tests fail when the code is broken, does the same pattern live elsewhere, is there a simpler way; end with one verdict line. Its findings are candidates: check before fixing.
+- Blind review: after [money, security or data changes, and large changes / every finished change], ask me "Blind review?" in one line. On yes, give a fresh subagent on a cheap model (stronger for money, security, data) only the diff, tell it to use no tools, and ask: what does it do, what about the default or empty case, what could go wrong with money, access or personal data, does the diff include a test that would fail on the old code, what to search for in case the same pattern lives elsewhere, is there a simpler way; end with one verdict line. Its findings are candidates: check before fixing.
 - Second opinion: a fresh subagent that hasn't seen this conversation, given only the material and the question.
 - What another model says is a list of candidates: measure before applying it, and its "no problem" doesn't close anything.
 

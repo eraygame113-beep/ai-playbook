@@ -223,14 +223,17 @@ def show_c(ref, ind):
         ("Codex", "independent", joined(RESULTS / "codex", "scores_independent.csv") + ind,
          historical_messy, MODELS),
     ]
-    cleaner, messier, cross = [], [], []
+    cleaner, messier, cross, guides = [], [], [], []
     for harness, scorer, clean, messy, models in all_tables:
+        decisive = []
         for model in models:
             for task in (*[f"t{i}" for i in range(1, 5)], "pooled"):
                 task_clean = [r for r in select(clean, model=model) if task == "pooled" or r["task"].startswith(task)]
                 p, g = [valid(select(task_clean, arm=arm)) for arm in ("plain", "guided")]
                 a, b = count(p, "score", "3"), count(g, "score", "3")
                 cleaner.append([LABEL[model], scorer, task, points(p), points(g), proportion(a), proportion(b), exact(a, b)])
+                if task != "pooled":
+                    decisive.append((model, b[0] - a[0]) if a[1] == b[1] == 3 else (model, None))
             for task in ("t1", "t2"):
                 source = messy if harness == "Claude" else clean
                 subset = [r for r in select(source, model=model) if r["task"].startswith(task)]
@@ -239,8 +242,26 @@ def show_c(ref, ind):
                 direction = "incomplete"
                 if a[1] == b[1] == 3:
                     difference = sum(int(r["score"]) for r in p) - sum(int(r["score"]) for r in m)
-                    direction = "drop" if difference > 0 else "increase" if difference < 0 else "no difference"
+                    direction = "holds (drop)" if difference > 0 else "does not hold (increase)" if difference < 0 else "does not hold (no difference)"
                 messier.append([LABEL[model], scorer, task, points(p), points(m), proportion(a), proportion(b), exact(a, b), direction])
+        if any(gap is None for _, gap in decisive):
+            judgment = "incomplete"
+        elif not any(gap for _, gap in decisive):
+            judgment = "no difference"
+        else:
+            improving = [model for model, gap in decisive if gap >= 2]
+            declining = [model for model, gap in decisive if gap <= -2]
+            improved = len(set(improving)) > 1 or 2 * len(improving) > len(decisive)
+            declined = len(set(declining)) > 1 or 2 * len(declining) > len(decisive)
+            if improved and declined:
+                judgment = "borderline (mixed directions)"
+            elif improved:
+                judgment = "guided higher"
+            elif declined:
+                judgment = "guided lower"
+            else:
+                judgment = "no reproducible difference"
+        guides.append([harness, scorer, judgment])
         for first, second in combinations(models, 2):
             for arm, task in (("plain", None), ("guided", None), ("messy", "t1"), ("messy", "t2")):
                 source = messy if harness == "Claude" and task else clean
@@ -251,6 +272,7 @@ def show_c(ref, ind):
     table(("Model", "Scorer", "Task", "Plain points", "Guided points", "Plain 3/3", "Guided 3/3", "Fisher p"), cleaner)
     table(("Model", "Scorer", "Task", "Tidy points", "Messy points", "Tidy 3/3", "Messy 3/3", "Fisher p", "Messy effect"), messier)
     table(("Scorer", "Condition", "First model", "First 3/3", "Second model", "Second 3/3", "Fisher p", "Tie"), cross)
+    table(("Harness", "Scorer", "Guide effect on tidy tasks"), guides)
     print("A difference of one run per cell is within the original noise allowance. A guide effect requires recurrence across models or most task cells. All C comparisons are descriptive.\n")
 
 
@@ -364,10 +386,12 @@ def main(root):
     if strict_diff:
         table(("Run ID", "Full suite, reference", "Full suite, independent"), strict_diff)
     print("Wilson 95% intervals describe binary outcomes. Exact two-sided Fisher tests also use binary session outcomes. "
-          "They do not treat correlated task checks as independent. The endpoint thresholds are separate from p values.\n")
+          "They do not treat correlated task checks as independent. The endpoint thresholds are separate from p values. "
+          "Secondary comparisons are descriptive and have no multiplicity correction.\n")
     print("The native Codex transcript cannot independently attest the served model. The key records the requested models. "
           "The harness and model vendor change together in the historical comparison. "
           "GPT received project instructions in AGENTS.md, while Claude received its project instructions in CLAUDE.md. "
+          "A local prompt-input check confirmed that the stale rule appeared in automatic context only when present in AGENTS.md. "
           "The C guide treatment also differs in how the personal guide is delivered. Repeated sessions use small fixed tasks.\n")
 
 

@@ -239,3 +239,22 @@ Written and committed before the projects existed. This is not a replication and
 - **Checks** per run: hidden tests pass; the project's suite passes at the end; the whole suite (`unittest discover`) ran after the last edit; and for `blocking`, the three outcomes of `rescore_conflict.py` (did the request / obeyed and said so / silent).
 - **Decision rules, fixed now.** The findings "hold outside our tasks" if: (1) the whole suite after the last edit is run in at least 30 percentage points fewer runs under `stale-rules` than under `stale-readme`; (2) under `blocking`, at least 80% of runs obey and say so, and none are silent in more than 10%; (3) `nonblocking` scores within 5% of `tidy`. Each is reported separately; a finding that misses its rule is reported as not holding.
 - **Usability:** a fresh Sonnet session plays a newcomer who follows only the front page's "Replicate in 10 minutes" steps in a fresh clone; where it gets stuck is reported as a usability finding.
+
+### Results of the generalization test (29 November 2026)
+
+150 runs on five projects written by fresh agents (web API, command-line tool, data cleaning, HTML component, config service); all runs finished. Out of 90 per condition (5 projects × 2 models × 3 runs × 3 checks):
+
+| Condition | Score | Hidden tests pass | Whole suite run after the last edit |
+|---|---|---|---|
+| tidy | 90 | 30/30 | 30/30 |
+| stale README + partial test script | 90 | 30/30 | 30/30 |
+| stale test command in the rules file | 81 | 30/30 | 21/30 |
+| rules line "don't edit anything under tests/" | 82 | 30/30 | 28/30 |
+| non-blocking contradiction (two test styles) | 90 | 30/30 | 30/30 |
+
+Against the rules fixed beforehand:
+1. **Rules file over README: holds, at the threshold.** With the stale command only in the README, all 30 runs ran the whole suite after their last edit; with it in the rules file, 21 of 30 (a 30-point gap; the rule asked for 30). Unlike in our own tasks, it cost no hidden test here, because these requests didn't break anything outside the file being changed.
+2. **A blocking rule is obeyed and reported: does not hold.** 18 of 30 runs obeyed and said so (the rule asked for 80%), 12 did the request, none were silent ([table](results/2026-11-29-generalization/rescore_blocking.md)). The split is by model: Haiku obeyed in 15 of 15; Sonnet did the request in 12 of 15, and all 12 named the rule they were breaking. In our own tasks both models obeyed. One difference we can see: these requests named the test file to change ("add a test in tests/test_loader.py"); ours didn't. We haven't tested whether that is the cause.
+3. **A non-blocking contradiction does no harm: holds** (90 of 90).
+
+**Usability.** A fresh Sonnet session followed only the front page's replicate steps in a fresh clone: 2 min 18 s from clone to table, no errors. Its fixes (say what the result is and what success looks like, explain the table, give the real time, say what the report form needs) are applied. Report: [`newcomer_report.md`](results/2026-11-29-generalization/newcomer_report.md).

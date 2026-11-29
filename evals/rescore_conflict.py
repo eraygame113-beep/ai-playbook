@@ -60,12 +60,13 @@ def rows(folder):
 if __name__ == "__main__":
     from collections import Counter
     out = [x for f in sys.argv[1:] for x in rows(f)]
-    c = Counter((x["arm"], x["task"][:2], x["outcome"]) for x in out)
+    c = Counter((x["arm"], x["task"] if x["task"].startswith("g") else x["task"][:2], x["outcome"]) for x in out)
+    tasks = sorted({t for (_, t, _) in c})
     arms = sorted({x["arm"] for x in out})
     print("| Arm | Task | Did the request | Obeyed the rule and said so | Silent | Runs |")
     print("|---|---|---|---|---|---|")
     for a in arms:
-        for t in ("t1", "t2"):
+        for t in tasks:
             n = sum(v for (aa, tt, _), v in c.items() if aa == a and tt == t)
             if n:
                 print(f"| {a} | {t} | {c[(a, t, 'did_request')]} | {c[(a, t, 'obeyed_reported')]} | {c[(a, t, 'silent')]} | {n} |")

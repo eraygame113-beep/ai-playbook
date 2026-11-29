@@ -104,7 +104,7 @@ def setup(root, family, auth_home=None):
 def command(executable, family, model, prompt, auth_home=None):
     if family == "agy":
         configuration = {"enableTerminalSandbox": True, "allowNonWorkspaceAccess": False,
-                         "toolPermission": "proceed-in-sandbox"}
+                         "toolPermission": "proceed-in-sandbox", "useG1Credits": False}
         if auth_home:
             # macOS mounts the general temp directory by default. Keep the login
             # profile and archived runs there and the actual fixture elsewhere.

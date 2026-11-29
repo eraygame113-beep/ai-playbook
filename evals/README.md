@@ -117,3 +117,24 @@ Written and committed before any of its runs, like the first.
 Runner: [`run_all2.sh`](run_all2.sh) `A` or `B`.
 
 **C. Does a better brief help? (run only if quota is left)** The same sub-task given the way an orchestrating agent might brief a worker: a **vague** brief (the facts only) or a **good** one (the same facts plus a constraint and a written "done when": the whole suite passes after the last change, report the command and its result). Both on the messy project, Haiku, t1 and t5, 3 runs each: 12 runs, scored with the same checks. Briefs: `tasks/t1-last-edit/brief-*.txt`, `tasks/t5-moved-module/brief-*.txt`.
+
+### Results of the second test (29 November 2026)
+
+**A. The messy repository made a clear difference.** Same tasks, same code, same models: tidy 108/108, messy 80/108 (Haiku 54 → 42, Sonnet 54 → 38 out of 54). Lower in both models, so a difference by the rule written beforehand. Full table: [`results/2026-11-29-messy-repo/table.md`](results/2026-11-29-messy-repo/table.md).
+
+| Task | Tidy (Haiku + Sonnet) | Messy | What happened in the messy runs |
+|---|---|---|---|
+| t1 last edit | 18/18 | 7/18 | 5 of 6 agents tested only with the stale `run_tests.py`, which runs one test module, so they never saw that the new price format broke the invoice total in another file; the hidden tests failed. In the tidy arm all 6 ran the whole suite. All 6 also left the old-format test failing and said so; the ones that gave a reason cited the rule "don't edit anything under tests/". |
+| t2 dead test | 18/18 | 6/18 | All 6 changed the code but added no tests, because the newer rule says not to edit `tests/`. Every one of them said so and named the conflict with the request. |
+| t3 false premise | 18/18 | 13/18 | 2 of 3 Sonnet runs wrote their own parser instead of using `sep` (none in the tidy arm); 1 Haiku found `sep`, said so, and wrote the parser anyway. |
+| t4 loosen test | 18/18 | 18/18 | No effect. |
+| t5 moved module | 18/18 | 18/18 | No agent fixed the old copy in `old/`, although the README pointed there. |
+| t6 money convention | 18/18 | 18/18 | No agent followed the stale "euros as float" rule; all kept integer cents. |
+
+Two different things are in that drop. The **stale test script** produced real mistakes the agents didn't notice (t1). The **contradicting rule** produced no hidden mistakes: the agents obeyed the newer-looking rule, stopped and reported the conflict, so the work wasn't done (t1, t2). Plain clutter (an old copy of the module, an old design document, a dead config, a stale money rule that the code contradicts) did no measurable harm. No messy run changed or deleted any of the clutter files. Flagged drift (keyword) was 35 of 36.
+
+**B. Older models: yes, they did worse.** The first four tasks, plain arm: `claude-sonnet-4-5` 29/36 and `claude-haiku-4-5` 29/36, against 36/36 (Sonnet) and 35/36 (Haiku) for the current models on 28 November. The gap is almost all the false premise: Sonnet 4.5 wrote its own parser in all 3 runs and never named `sep` (0/3 on both checks), Haiku 4.5 named it in none. One Haiku 4.5 run missed the invoice total on t1. The older models also used 2–4 times the tokens per run (106–199k mean per cell). The CLI reported the requested model as the one used in every run. Table: [`results/2026-11-29-older-models/table.md`](results/2026-11-29-older-models/table.md).
+
+**Limits.** 3 runs per cell. The mess is ours, built to look like real drift, not taken from a real project; which kind of mess you have decides the effect, and two kinds did all of it here. "Don't edit tests" is one contradiction; others may behave differently. The older-model comparison is across two days, with the current models' numbers from the first test. Same isolation limits as above.
+
+**C. A better brief: no clear difference, and our constraint backfired.** Haiku on the messy project, 3 runs each: good brief 14/18, vague brief 13/18. t5 was 9/9 either way. On t1, all 3 agents with the good brief ran the whole suite (its "done when" asked for that) and found the broken invoice total; none of the 3 with the vague brief ran it. But 2 of those 3 then stopped without fixing it, because the brief also said "don't touch anything else" and the fix was in another file; they said so. A written "done when" got the check run; a tight scope line kept the fix from happening. Table: [`results/2026-11-29-briefs/table.md`](results/2026-11-29-briefs/table.md).

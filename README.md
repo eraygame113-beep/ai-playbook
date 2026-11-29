@@ -53,7 +53,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
-**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents without rules scored 71/72, with the guide's full rules 70/72, with the short beginner rules 70/72 (Sonnet and Haiku, 72 runs). Almost every run hit the ceiling, so the test couldn't show an effect; the only visible one was a rule line that made agents add a file unasked (now fixed). Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
+**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents without rules scored 71/72, with the guide's full rules 70/72, with the short beginner rules 70/72 (Sonnet and Haiku, 72 runs). Almost every run hit the ceiling, so the test couldn't show an effect; the only visible one was a rule line that made agents add a file unasked (now fixed). A second test found what does matter: the same tasks in a messy copy of the project (a stale README, a test script that ran one file, two rules that contradicted each other) scored 80/108 against 108/108 tidy. Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
 

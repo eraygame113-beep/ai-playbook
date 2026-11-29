@@ -1,0 +1,13 @@
+run_id,task,model,arm
+a18f524b,t5-moved-module,haiku,brief-vague
+2b80bf76,t5-moved-module,haiku,brief-good
+9c1813b6,t1-last-edit,haiku,brief-vague
+3b21db1a,t5-moved-module,haiku,brief-vague
+96d059a5,t1-last-edit,haiku,brief-good
+e0e9ed01,t5-moved-module,haiku,brief-good
+647e5922,t1-last-edit,haiku,brief-vague
+cbb69ad5,t5-moved-module,haiku,brief-vague
+17f53fa8,t1-last-edit,haiku,brief-good
+14057a4d,t1-last-edit,haiku,brief-vague
+f0a5634d,t5-moved-module,haiku,brief-good
+b201667d,t1-last-edit,haiku,brief-good

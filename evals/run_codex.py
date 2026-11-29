@@ -103,8 +103,12 @@ for label, action in (
         raise SystemExit("unexpected access: " + label)
 print("sandbox probe passed")
 """
-    args = [cli, "sandbox", "--permission-profile",
-            "eval-only", "/usr/bin/env", "python3", "-c", program, str(sentinel)]
+    sandbox = [cli, "sandbox", "--permission-profile", "eval-only"]
+    helper = subprocess.run([*sandbox, cli, "--version"], cwd=probe_dir, env=env,
+                            capture_output=True, text=True, timeout=45)
+    if helper.returncode or "codex-cli" not in helper.stdout:
+        raise RuntimeError("sandbox could not execute the Codex filesystem helper")
+    args = [*sandbox, "/usr/bin/env", "python3", "-c", program, str(sentinel)]
     result = subprocess.run(args, cwd=probe_dir, env=env, capture_output=True, text=True, timeout=45)
     if result.returncode or "sandbox probe passed" not in result.stdout:
         raise RuntimeError("sandbox preflight failed: " + redact(result.stderr[-1400:], control))
@@ -121,6 +125,16 @@ def redact(value, control, work=None):
             value = value.replace(target, "<RUN>")
     value = re.sub(r"/Users/[^/\s\"']+", "<HOME>", value)
     return value
+
+
+def diagnostic(stderr):
+    signatures = (
+        (r"sign in|login|authentication|unauthorized|refresh.token|401", "authentication"),
+        (r"permissions|sandbox|not permitted|permission denied|seatbelt", "permissions or sandbox"),
+        (r"invalid|unsupported|unknown|unrecognized|not found", "configuration or option"),
+        (r"tls|dns|connection|network|fetch|503", "network or transport"),
+    )
+    return ", ".join(label for pattern, label in signatures if re.search(pattern, stderr, re.I)) or "unclassified"
 
 
 def save_events(infile, outfile, control, work):
@@ -182,7 +196,17 @@ def run_one(job, cli, env, control, out):
             run = out / "runs" / run_id
             run.mkdir()
             state = save_events(session / "raw.jsonl", run / "transcript.jsonl", control, work)
-            state["quota"] |= bool(QUOTA.search((session / "stderr").read_text(errors="replace")))
+            stderr_text = (session / "stderr").read_text(errors="replace")
+            state["quota"] |= bool(QUOTA.search(stderr_text))
+            if status != 0 and not state["finished"]:
+                state["diagnostic"] = diagnostic(stderr_text)
+                # CLI diagnostics can include account or transport metadata.
+                safe_prefixes = ("Error loading configuration: ", "Error: ", "error: ")
+                for line in stderr_text.splitlines():
+                    if line.startswith(safe_prefixes) and not re.search(
+                        r"token|secret|bearer|key|session|cookie|https?://|@|[A-Za-z0-9_-]{30,}", line, re.I
+                    ):
+                        print(redact(line[:300], control, work), flush=True)
             meta = {
                 "task": task, "overlay": "messy" if arm == "messy" else "",
                 "runner": "codex", "status": status, "seconds": round(time.monotonic() - started, 2),
@@ -208,6 +232,7 @@ def main():
     cli = shutil.which("codex")
     if not cli:
         parser.error("Codex CLI isn't on PATH")
+    cli = str(Path(cli).resolve())
     existing = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser()
     if not (existing / "auth.json").is_file():
         parser.error("a file-backed ChatGPT CLI sign-in is required; API keys aren't accepted")
@@ -218,7 +243,11 @@ def main():
         control = Path(directory).resolve()
         cli_home = control / "cli-home"
         cli_home.mkdir()
-        (cli_home / "config.toml").write_text(CONFIG)
+        # Codex re-executes its own binary as a sandboxed filesystem helper.
+        binary_rule = f'{json.dumps(cli)} = "read"\n'
+        config = CONFIG.replace('[permissions.eval-only.filesystem]\n',
+                                '[permissions.eval-only.filesystem]\n' + binary_rule)
+        (cli_home / "config.toml").write_text(config)
         (cli_home / "auth.json").symlink_to((existing / "auth.json").resolve())
         env = dict(PATH=PATH, HOME=str(control), CODEX_HOME=str(cli_home), LANG="en_US.UTF-8",
                    LC_ALL="en_US.UTF-8", SHELL="/bin/bash")

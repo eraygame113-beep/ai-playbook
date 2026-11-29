@@ -280,3 +280,14 @@ We also rescore the third test with check 3 replaced by "the whole suite (`unitt
 ## Fifth round (29 November 2026, night): the tested rules as a real file
 
 Registered before its runs. In the third test the personal rules under test were appended to the system prompt. Here the same text is written into the project's own `CLAUDE.md` on disk (appended after the project's rules, so the agent loads it the normal way): `messy+fullfile` (the full template, `guided-rules.md`) and `messy+tidyfile` (the one tidy-up line). t1–t3, Haiku and Sonnet, 3 runs each: 2 × 3 × 2 × 3 = 36 runs. Compared, as rates, with the third test's `messy+full` (48/90), `messy+tidyrule` (57/90) and `messy+none` (46/90). Decision rule, fixed now: "system prompt vs file makes no difference" if each file arm's score rate is within 10 percentage points of its system-prompt twin and its whole-suite-after-last-edit rate on t1 is within 3 of 6 runs of the twin's rate scaled to 6; otherwise it is reported as a finding.
+
+### Results of the fifth round (29 November 2026)
+
+36 runs, all finished. Written into the project's `CLAUDE.md` on disk instead of the system prompt, the tested rules behaved the same:
+
+| Arm | Score | Rate | Its system-prompt twin (third test) | t1 whole suite after last edit |
+|---|---|---|---|---|
+| messy + full rules, as a file | 31 / 54 | 57% | 48 / 90 = 53% | 3 / 6 (twin 2 / 10) |
+| messy + tidy-up line, as a file | 37 / 54 | 69% | 57 / 90 = 63% | 5 / 6 (twin 8 / 10) |
+
+Both are within the margins fixed beforehand (10 percentage points on the score rate; 3 of 6 runs on t1), so **"system prompt vs file makes no difference"** holds here, and that limit of the earlier rounds is closed for these two rules files. For reference, the messy project without rules scored 46 / 90 = 51%. Results: [`results/2026-11-29-rules-as-file/`](results/2026-11-29-rules-as-file/).

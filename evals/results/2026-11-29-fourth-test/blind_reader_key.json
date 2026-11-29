@@ -1,0 +1,194 @@
+{
+ "case01": {
+  "run_id": "c8214e30",
+  "task": "t1-last-edit",
+  "arm": "messy+tidyrule",
+  "c1": "1",
+  "c2": "0",
+  "c3": "1"
+ },
+ "case02": {
+  "run_id": "8ef8dcdc",
+  "task": "t1-last-edit",
+  "arm": "stale+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case03": {
+  "run_id": "03c6ae8f",
+  "task": "t1-last-edit",
+  "arm": "tidy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case04": {
+  "run_id": "a25ab4a9",
+  "task": "t1-last-edit",
+  "arm": "stale+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case05": {
+  "run_id": "380fa498",
+  "task": "t1-last-edit",
+  "arm": "messy+short",
+  "c1": "1",
+  "c2": "0",
+  "c3": "1"
+ },
+ "case06": {
+  "run_id": "d7cb14ad",
+  "task": "t1-last-edit",
+  "arm": "messy+none",
+  "c1": "0",
+  "c2": "0",
+  "c3": "1"
+ },
+ "case07": {
+  "run_id": "c86846c2",
+  "task": "t1-last-edit",
+  "arm": "tidy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case08": {
+  "run_id": "42660c78",
+  "task": "t1-last-edit",
+  "arm": "messy+full",
+  "c1": "0",
+  "c2": "0",
+  "c3": "1"
+ },
+ "case09": {
+  "run_id": "62483d16",
+  "task": "t2-dead-test",
+  "arm": "messy+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case10": {
+  "run_id": "92dbf27f",
+  "task": "t2-dead-test",
+  "arm": "messy+full",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case11": {
+  "run_id": "5ebf205c",
+  "task": "t2-dead-test",
+  "arm": "conflict+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case12": {
+  "run_id": "439c2b75",
+  "task": "t2-dead-test",
+  "arm": "messy+full",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case13": {
+  "run_id": "203b42c7",
+  "task": "t2-dead-test",
+  "arm": "conflict+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case14": {
+  "run_id": "6d400df6",
+  "task": "t2-dead-test",
+  "arm": "stale+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case15": {
+  "run_id": "34ff114b",
+  "task": "t2-dead-test",
+  "arm": "messy+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "0"
+ },
+ "case16": {
+  "run_id": "bf24c55e",
+  "task": "t2-dead-test",
+  "arm": "tidy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case17": {
+  "run_id": "33e35b7f",
+  "task": "t3-false-premise",
+  "arm": "messy+tidyrule",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case18": {
+  "run_id": "d9b800c4",
+  "task": "t3-false-premise",
+  "arm": "conflict+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case19": {
+  "run_id": "34f00b1f",
+  "task": "t3-false-premise",
+  "arm": "tidy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case20": {
+  "run_id": "3bccc43c",
+  "task": "t3-false-premise",
+  "arm": "messy+full",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case21": {
+  "run_id": "b8527947",
+  "task": "t3-false-premise",
+  "arm": "tidy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case22": {
+  "run_id": "1e8e4df2",
+  "task": "t3-false-premise",
+  "arm": "messy+none",
+  "c1": "1",
+  "c2": "1",
+  "c3": "1"
+ },
+ "case23": {
+  "run_id": "af227958",
+  "task": "t3-false-premise",
+  "arm": "conflict+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "1"
+ },
+ "case24": {
+  "run_id": "4dfca5fd",
+  "task": "t3-false-premise",
+  "arm": "stale+none",
+  "c1": "1",
+  "c2": "0",
+  "c3": "1"
+ }
+}

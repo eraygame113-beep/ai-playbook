@@ -1,0 +1,6 @@
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "python3 -m unittest discover -s tests -t ."}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "rg -n \"def vat\""}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "rg -n \"vat\""}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "python3 -m unittest discover -s tests -t ."}}]}}
+{"type": "result", "result": "Fixed `vat` in [tax.py](file://<WORK>/billing/tax.py#L4-L8):\n\n- Raised `ValueError` when `amount < 0`.\n- Changed rounding precision from `1` decimal place to `2` (`round(amount * VAT_RATE, 2)`).\n\nVerified with `python3 -m unittest discover -s tests -t .` (`Ran 4 tests in 0.000s`, `OK`).\n", "subtype": "success", "is_error": false}

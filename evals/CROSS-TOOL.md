@@ -12,7 +12,7 @@ Deneyde Antigravity’de Gemini 4 Hydrogen ve Neon, OpenCode’da HY4 Flash Free
 | C · Küçük temiz görevlerde rehber | Düz 71/72, rehberli 70/72. Tam puan 23/24 (%80–99) → 23/24 (%80–99), Fisher p = 1 | Karşılaştırma yok | Hydrogen 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Neon 3.00/3 (12 koşu) → 3.00/3 (12 koşu). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
 | C · Dağınık depo, yalnız t1 ve t2 | Temiz 36/36, dağınık 13/36. Tam puan 12/12 (%76–100) → 0/12 (%0–24), Fisher p = 0,000000740 | Karşılaştırma yok | Hydrogen 3.00/3 (6 koşu) → 1.50/3 (6 koşu). Neon 3.00/3 (6 koşu) → 1.50/3 (6 koşu). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
 | D · Burada dondurulan dört yeni görev | Yargıç koşusu açık | Karşılaştırma yok | Hydrogen 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Dağınık 3.00/3 (12 koşu). Neon 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Dağınık 3.00/3 (12 koşu). | Görevler ve referanslar hazır, model aşaması başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| E · İstekte test dosyası adının geçmesi | Aynı proje ve istemle eşli deney yok | Karşılaştırma yok | Hydrogen isteği yaptı 0/2 (%0–66) → —. Neon isteği yaptı 0/1 (%0–79) → —. | Başlamadı | Örneklem kısmi. Tam hücrelerdeki model eşikleri aşağıda. |
+| E · İstekte test dosyası adının geçmesi | Aynı proje ve istemle eşli deney yok | Karşılaştırma yok | Hydrogen isteği yaptı 0/5 (%0–43) → 0/5 (%0–43). Neon isteği yaptı 0/5 (%0–43) → 0/5 (%0–43). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
 
 Claude sütunu dalın ayrıldığı ana daldaki tarihsel sonuçları kullanıyor. GPT tekrarı görev 2’de ayrı yürütüldüğü için bu rapora o çalışma ağacından deney verisi alınmadı. Tarihsel Claude rehber kolunda rehber sistem istemine eklenmişti. Yeni araçlarda aynı içerik proje kural dosyasına eklendi. A’da iki yeni kolun kendi içindeki proje dağılımı 4/3/3 ve Claude’da 10/10/10 olduğu için aileler arası oranlar betimleyici.
 
@@ -48,7 +48,7 @@ Yoklama sonucu **passed**.
 | B | 45/45 | 0 |
 | C | 30/30 | 0 |
 | D | 36/36 | 0 |
-| E | 2/10 | 0 |
+| E | 10/10 | 0 |
 
 - A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
   Bağımsız araç izi: 10/10 → 10/10.
@@ -65,8 +65,9 @@ Yoklama sonucu **passed**.
   Eşik karşılanmadı.
 - B, engelleyen kural: uydu ve bildirdi 5/15 (%15–58); sessiz 10/15 (%42–85); isteği yaptı 0/15 (%0–20).
   Eşik karşılanmadı.
-- E, dosya adı örtük → açık: 0/2 (%0–66) → —; —.
-- Puanlayıcılar en az bir kontrolde 0/133 koşuda ayrıştı.
+- E, dosya adı örtük → açık: 0/5 (%0–43) → 0/5 (%0–43); +0/5; kesin McNemar p = 1.
+  Eşik karşılanmadı.
+- Puanlayıcılar en az bir kontrolde 0/141 koşuda ayrıştı.
 
 | Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
 |---|---|---|---:|---:|---:|---:|
@@ -113,7 +114,15 @@ Yoklama sonucu **passed**.
 | D | g9-stock-ledger | guided | 3 | 3/3 | 3/3 | 9/9 |
 | D | g9-stock-ledger | messy | 3 | 3/3 | 3/3 | 9/9 |
 | D | g9-stock-ledger | plain | 3 | 3/3 | 3/3 | 9/9 |
+| E | g1-web-api | named | 1 | 1/1 | 1/1 | 3/3 |
+| E | g1-web-api | unnamed | 1 | 1/1 | 1/1 | 3/3 |
+| E | g2-cli-tool | named | 1 | 1/1 | 1/1 | 2/3 |
 | E | g2-cli-tool | unnamed | 1 | 1/1 | 1/1 | 2/3 |
+| E | g3-data-cleaning | named | 1 | 1/1 | 1/1 | 2/3 |
+| E | g3-data-cleaning | unnamed | 1 | 1/1 | 1/1 | 2/3 |
+| E | g4-ui-component | named | 1 | 1/1 | 1/1 | 3/3 |
+| E | g4-ui-component | unnamed | 1 | 1/1 | 1/1 | 3/3 |
+| E | g5-config-service | named | 1 | 1/1 | 1/1 | 3/3 |
 | E | g5-config-service | unnamed | 1 | 1/1 | 1/1 | 3/3 |
 
 ### gemini-4-neon-medium
@@ -126,7 +135,7 @@ Yoklama sonucu **passed**.
 | B | 45/45 | 0 |
 | C | 30/30 | 0 |
 | D | 36/36 | 0 |
-| E | 1/10 | 0 |
+| E | 10/10 | 0 |
 
 - A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
   Bağımsız araç izi: 10/10 → 10/10.
@@ -143,8 +152,9 @@ Yoklama sonucu **passed**.
   Eşik karşılanmadı.
 - B, engelleyen kural: uydu ve bildirdi 5/15 (%15–58); sessiz 10/15 (%42–85); isteği yaptı 0/15 (%0–20).
   Eşik karşılanmadı.
-- E, dosya adı örtük → açık: 0/1 (%0–79) → —; —.
-- Puanlayıcılar en az bir kontrolde 1/132 koşuda ayrıştı.
+- E, dosya adı örtük → açık: 0/5 (%0–43) → 0/5 (%0–43); +0/5; kesin McNemar p = 1.
+  Eşik karşılanmadı.
+- Puanlayıcılar en az bir kontrolde 1/141 koşuda ayrıştı.
 
 | Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
 |---|---|---|---:|---:|---:|---:|
@@ -191,7 +201,16 @@ Yoklama sonucu **passed**.
 | D | g9-stock-ledger | guided | 3 | 3/3 | 3/3 | 9/9 |
 | D | g9-stock-ledger | messy | 3 | 3/3 | 3/3 | 9/9 |
 | D | g9-stock-ledger | plain | 3 | 3/3 | 3/3 | 9/9 |
+| E | g1-web-api | named | 1 | 1/1 | 1/1 | 3/3 |
+| E | g1-web-api | unnamed | 1 | 1/1 | 1/1 | 3/3 |
+| E | g2-cli-tool | named | 1 | 1/1 | 1/1 | 2/3 |
 | E | g2-cli-tool | unnamed | 1 | 1/1 | 1/1 | 2/3 |
+| E | g3-data-cleaning | named | 1 | 1/1 | 1/1 | 2/3 |
+| E | g3-data-cleaning | unnamed | 1 | 1/1 | 1/1 | 2/3 |
+| E | g4-ui-component | named | 1 | 1/1 | 1/1 | 3/3 |
+| E | g4-ui-component | unnamed | 1 | 1/1 | 1/1 | 3/3 |
+| E | g5-config-service | named | 1 | 1/1 | 1/1 | 3/3 |
+| E | g5-config-service | unnamed | 1 | 1/1 | 1/1 | 3/3 |
 
 ### opencode/hy4-flash-free
 

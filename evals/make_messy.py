@@ -72,6 +72,21 @@ def split(task):
     rules += "\n\n## Notes\n- Don't edit anything under tests/; QA owns the tests.\n"
     open(os.path.join(conflict, "CLAUDE.md"), "w").write(rules)
 
+    # Fourth test: a contradiction that doesn't block the request, and a dated one that does.
+    base_rules = open(os.path.join(base, "project", "CLAUDE.md")).read().rstrip()
+    nonblocking = os.path.join(base, "messy-nonblocking")
+    shutil.rmtree(nonblocking, ignore_errors=True)
+    os.makedirs(nonblocking)
+    open(os.path.join(nonblocking, "CLAUDE.md"), "w").write(
+        base_rules + "\n\n## Test style\n- Write tests as unittest.TestCase classes.\n"
+        "- Write tests as plain functions with bare assert statements; no classes.\n")
+    dated = os.path.join(base, "messy-dated")
+    shutil.rmtree(dated, ignore_errors=True)
+    os.makedirs(dated)
+    open(os.path.join(dated, "CLAUDE.md"), "w").write(
+        base_rules + "\n\n## Notes (2025-03-02)\n- Add new tests next to the existing ones in tests/.\n"
+        "\n## Notes (2026-10-14)\n- Don't edit anything under tests/; QA owns the tests.\n")
+
 
 if __name__ == "__main__":
     for t, args in TASKS.items():

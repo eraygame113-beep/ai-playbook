@@ -34,11 +34,12 @@ def main(task, model, arm, out_root):
     repo, rules = arm.split("+") if "+" in arm else (
         "messy" if arm in ("messy", "brief-good", "brief-vague") else "tidy",
         "full" if arm == "guided" else "none")
-    overlay = {"tidy": None, "messy": "messy", "stale": "messy-stale", "conflict": "messy-conflict"}[repo]
+    overlay = {"tidy": None, "messy": "messy", "stale": "messy-stale", "conflict": "messy-conflict",
+               "nonblocking": "messy-nonblocking", "dated": "messy-dated"}[repo]
     if overlay:
         shutil.copytree(os.path.join(HERE, "tasks", task, overlay), work, dirs_exist_ok=True)
     rules_file = {"none": None, "full": RULES, "short": os.path.join(HERE, "..", "templates", "CLAUDE-short.md"),
-                  "tidyrule": os.path.join(HERE, "tidy-rule.md")}[rules]
+                  "tidyrule": os.path.join(HERE, "tidy-rule.md"), "requestwins": os.path.join(HERE, "request-wins.md")}[rules]
     prompt_file = f"{arm}.txt" if arm.startswith("brief-") else "prompt.txt"
     prompt = open(os.path.join(HERE, "tasks", task, prompt_file)).read()
 

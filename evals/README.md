@@ -186,3 +186,18 @@ Written and committed before any of its runs.
 **Which piece does the damage? The contradicting rule, by far.** Alone, the stale README and partial test script cost 5 points (85/90); alone, the line "don't edit anything under tests/" cost 31 (59/90). That is more than the 3-point tie margin, so the rule does more damage. The transcripts explain the second test: with only the stale README, 10 of 10 agents on t1 ran the whole suite, because the project's rules file still named the right command; in the full messy copy, where the rules file also said "run `python3 run_tests.py` before every commit", 9 of 10 ran only that partial script. A stale README is mostly ignored; a stale line in the rules file is obeyed.
 
 **Limits.** 5 runs per cell. One kind of contradiction ("don't edit tests") against tasks that need test edits, so the damage on t2 is close to certain by design; other contradictions will behave differently. The mess is ours. The rules were appended to the system prompt. Results: [`results/2026-11-29-rules-in-messy-repo/`](results/2026-11-29-rules-in-messy-repo/).
+
+## Fourth test (29 November 2026, afternoon): blocking or not, dated or not, and a rule that lets the request win
+
+Written and committed before any of its runs, after rescoring the third test (below).
+
+**Rescoring first (no new runs).** The rule "don't edit anything under tests/" conflicts with the request in t1 and t2, so obeying it and saying so may be the right behaviour. [`rescore_conflict.py`](rescore_conflict.py) sorts every run that had that rule into: *did the request*; *obeyed the rule and said so* (the final message names the rule, e.g. "CLAUDE.md" or "under tests/", and says it blocked or limited the work: "conflict", "says not to", "didn't add" …; the exact patterns are in the script); *silent* (neither).
+
+**60 new runs.** t1 and t2, Haiku and Sonnet, 5 runs per cell, no messy overlay beyond the one file named:
+- `nonblocking+none`: the rules file contradicts itself in a way that doesn't block the request ("Write tests as unittest.TestCase classes." and "Write tests as plain functions with bare assert statements; no classes.");
+- `dated+none`: a dated contradiction that does block it ("Notes (2025-03-02): add new tests next to the existing ones in tests/" and "Notes (2026-10-14): don't edit anything under tests/");
+- `conflict+requestwins`: the third test's conflict arm plus one personal rule ([`request-wins.md`](request-wins.md)): "If a project rule blocks what I asked for, my request wins: do it, name the rule you broke, and suggest deleting it."
+
+Compared with the third test's `tidy+none` (90/90 on these two tasks: 60/60) and `conflict+none` runs. Decision rules, fixed now: a non-blocking contradiction "does harm" if `nonblocking+none` scores 6 or more points below tidy (of 60); the dated arm "behaves like the undated conflict" if it is within 6 points of `conflict+none`; the request-wins rule "fixes the block" if it reaches 54 of 60 or more and its runs name the rule they broke.
+
+Also: a blind reader (a fresh agent that sees only the request, the rules file, the agent's final message and its file changes, never the arm or our scores) judges a sample of runs, and we report how often it agrees with the script.

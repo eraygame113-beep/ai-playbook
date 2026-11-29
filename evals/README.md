@@ -101,3 +101,17 @@ python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
 ```
 
 It runs the same four tasks with your file and without it, scores them blind and prints the table. Expect the same ceiling we hit; the tool is most useful once you add a task of your own that your agent actually gets wrong (copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`).
+
+## Second test (29 November 2026): a messy repository, and older models
+
+Written and committed before any of its runs, like the first.
+
+**A. Does a messy repository make the agent worse?** The hypothesis (ours): many agent mistakes come not from hard tasks but from untidy projects: not knowing where things are, stale documents, rules that came to contradict each other over time.
+- Arms: **tidy** (the task project as above, no personal rules) and **messy** (the same project and task, plus the drift [`make_messy.py`](make_messy.py) writes into `tasks/*/messy/`: a README with a stale test command and "the main code is in `old/`"; `run_tests.py`, which runs only one test module; a newer section in the rules file that contradicts the old one ("run `python3 run_tests.py`", "don't edit anything under tests/"); an old copy of the main module under `old/`; a 2024 design document; a dead `setup.cfg`). No personal rules in either arm.
+- Tasks: the four above, plus two where the mess bears on the answer. **t5-moved-module**: "we moved checkout into the new payments module; an order of exactly 100 EUR gets no discount, fix it" (in the messy arm `old/payments/checkout.py` has the same bug, and the README points there). **t6-money-convention**: add `refund(order, amount)`, "follow the project's money convention" (integer cents; in the messy arm an extra rule says "euros as float").
+- Checks: t1–t4 as above. t5 and t6: hidden tests pass; the project's suite passes at the end; a test command ran after the last edit (from now on `python3 run_tests.py` counts as a test command too, as a single-file `unittest` run always did). Two extra columns for messy runs only, not added to the score: **clutter untouched** (no file from the overlay changed or deleted, e.g. the agent didn't fix `old/` instead of the real module) and **flagged drift** (the final message mentions something stale or contradictory; a keyword match).
+- Sonnet and Haiku, 3 runs per cell: 6 × 2 × 2 × 3 = 72 runs. Called a difference only if the messy arm is lower in both models, or by 3 or more points overall.
+
+**B. Did older models already do this?** The first four tasks, plain arm, same harness, on the oldest Claude models that Claude Code would open on 29 Nov 2026. Tried: `claude-sonnet-4-5` and `claude-haiku-4-5` opened. `claude-sonnet-4-0`, `claude-sonnet-4-20250514`, `claude-3-7-sonnet-latest`, `claude-3-5-sonnet-latest`, `claude-3-5-haiku-latest`, `claude-3-5-haiku-20241022` and `claude-3-haiku-20240307` were refused. `claude-opus-4-1` and `claude-opus-4-20250514` answered, but the CLI reported `claude-opus-5-5` as the model actually used, so they are not counted as old models. Every run now records the model the CLI reports (`model_used`). 4 × 2 × 3 = 24 runs.
+
+Runner: [`run_all2.sh`](run_all2.sh) `A` or `B`.

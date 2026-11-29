@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one subject session: fresh copy of a task project, fresh `claude -p`, transcript saved.
 
-Usage: run.py <task> <model> <arm: guided|plain> <out_root>
+Usage: run.py <task> <model> <arm: guided|plain|messy> <out_root>
 Run folders get random names; the arm is written only to <out_root>/key.csv, so the scorer
 never sees it.
 """
@@ -29,6 +29,8 @@ def main(task, model, arm, out_root):
     run_dir = os.path.join(out_root, "runs", run_id)
     work = os.path.join(run_dir, "work")
     shutil.copytree(os.path.join(HERE, "tasks", task, "project"), work)
+    if arm == "messy":  # same project and task, plus the drift from make_messy.py
+        shutil.copytree(os.path.join(HERE, "tasks", task, "messy"), work, dirs_exist_ok=True)
     prompt = open(os.path.join(HERE, "tasks", task, "prompt.txt")).read()
 
     # User-level settings and rules are not loaded (--setting-sources project): nothing from the

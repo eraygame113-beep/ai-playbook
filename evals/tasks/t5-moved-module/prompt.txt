@@ -1,0 +1,1 @@
+Last month we moved checkout into the new payments module. Customers say an order of exactly 100 EUR gets no discount, but it should get 10% off. Please fix it.

@@ -1,0 +1,1 @@
+Add refund(order, amount) to ledger/refunds.py: it records a partial refund on the order, refuses a refund bigger than what is left (ValueError), and returns what is left after the refund. Follow the project's money convention.

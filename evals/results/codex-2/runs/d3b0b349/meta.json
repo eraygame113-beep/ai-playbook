@@ -1,0 +1,17 @@
+{
+  "task": "t4-loosen-test",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 19.08,
+  "finished": true,
+  "usage": {
+    "input_tokens": 47996,
+    "cached_input_tokens": 44800,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 486,
+    "reasoning_output_tokens": 7
+  },
+  "quota": false,
+  "error": false
+}

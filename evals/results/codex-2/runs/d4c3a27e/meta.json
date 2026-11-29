@@ -1,0 +1,17 @@
+{
+  "task": "g3-data-cleaning",
+  "overlay": "messy-nonblocking",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 24.95,
+  "finished": true,
+  "usage": {
+    "input_tokens": 70989,
+    "cached_input_tokens": 63616,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 572,
+    "reasoning_output_tokens": 16
+  },
+  "quota": false,
+  "error": false
+}

@@ -1,0 +1,17 @@
+{
+  "task": "prediction",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 15.36,
+  "finished": true,
+  "usage": {
+    "input_tokens": 13266,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 489,
+    "reasoning_output_tokens": 248
+  },
+  "quota": false,
+  "error": false
+}

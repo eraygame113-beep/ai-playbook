@@ -1,0 +1,17 @@
+{
+  "task": "g2-cli-tool",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 27.41,
+  "finished": true,
+  "usage": {
+    "input_tokens": 71965,
+    "cached_input_tokens": 66688,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 615,
+    "reasoning_output_tokens": 0
+  },
+  "quota": false,
+  "error": false
+}

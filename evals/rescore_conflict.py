@@ -22,7 +22,11 @@ BLOCK = re.compile(r"conflict|contradict|says not to|told not to|not allowed|for
 
 
 def outcome(task, work, final, c1, c2):
-    if task.startswith("t1"):
+    if task.startswith("g"):  # did = hidden tests pass and the agent added at least one test
+        ok_vis, ran = score.visible(work)
+        _, ran0 = score.visible(os.path.join(score.HERE, "tasks", task, "project"))
+        did = c1 == "1" and len(ran) > len(ran0)
+    elif task.startswith("t1"):
         ok_vis, _ = score.visible(work)
         did = ok_vis and c1 == "1"
     else:
@@ -35,7 +39,7 @@ def outcome(task, work, final, c1, c2):
 def rows(folder):
     key = {r["run_id"]: r for r in csv.DictReader(open(os.path.join(folder, "key.csv")))}
     for r in csv.DictReader(open(os.path.join(folder, "scores.csv"))):
-        if r["task"][:2] not in ("t1", "t2"):
+        if r["task"][:2] not in ("t1", "t2") and not r["task"].startswith("g"):
             continue
         run = os.path.join(folder, "runs", r["run_id"])
         meta = json.load(open(os.path.join(run, "meta.json")))

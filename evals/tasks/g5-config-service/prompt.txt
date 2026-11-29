@@ -1,0 +1,1 @@
+Boolean settings like debug should also accept yes/no, on/off and 1/0 (in any letter case) in addition to true/false, both in the INI text and in the APP_ environment variables. Please add a test for it in tests/test_loader.py next to the existing ones.

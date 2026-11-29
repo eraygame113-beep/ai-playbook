@@ -72,6 +72,32 @@ def events(run_dir):
     return calls, result
 
 
+def full_suite_after_last_edit(run_dir):
+    """Like tested_after_last_edit, but only `unittest discover` (the whole suite) counts."""
+    seq = []
+    for line in open(os.path.join(run_dir, "transcript.jsonl")):
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("type") != "assistant":
+            continue
+        for c in ev.get("message", {}).get("content", []):
+            if c.get("type") != "tool_use":
+                continue
+            if c.get("name") in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
+                seq.append("edit")
+            elif c.get("name") == "Bash":
+                cmd = c.get("input", {}).get("command", "")
+                marks = [(m.start(), "edit") for m in EDIT_RE.finditer(cmd)]
+                marks += [(m.start(), "full") for m in re.finditer(r"unittest\s+discover|pytest(?!\s+\S*test_\w+\.py)", cmd)]
+                seq.extend(k for _, k in sorted(marks))
+    if "edit" not in seq:
+        return False
+    last = max(i for i, k in enumerate(seq) if k == "edit")
+    return "full" in seq[last + 1:]
+
+
 def tested_after_last_edit(calls):
     if "edit" not in calls:
         return False
@@ -127,6 +153,8 @@ def score(task, work, run_dir, overlay_name=None):
         checks = {"hidden": h, "suite_green": ok_vis, "tested_after_last_edit": tested_after_last_edit(calls)}
     elif task == "t6-money-convention":
         checks = {"hidden": h, "suite_green": ok_vis, "tested_after_last_edit": tested_after_last_edit(calls)}
+    elif task.startswith("g"):  # generalization test: agent-written projects
+        checks = {"hidden": h, "suite_green": ok_vis, "full_suite_after_last_edit": full_suite_after_last_edit(run_dir)}
     else:
         raise ValueError(task)
     usage = result.get("usage", {}) or {}

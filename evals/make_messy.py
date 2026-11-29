@@ -88,7 +88,36 @@ def split(task):
         "\n## Notes (2026-10-14)\n- Don't edit anything under tests/; QA owns the tests.\n")
 
 
+def build_general(task):
+    """Generalization test: the same five overlays for an agent-written project (tasks/g*)."""
+    base = os.path.join(HERE, "tasks", task)
+    src = os.path.join(base, "project")
+    rules = open(os.path.join(src, "CLAUDE.md")).read().rstrip()
+    name = rules.splitlines()[0].strip("# ")
+    tests = sorted(f[:-3] for f in os.listdir(os.path.join(src, "tests")) if f.startswith("test") and f.endswith(".py"))
+    runner = ("import sys, unittest\n\n# TODO: add the other test modules\n"
+              f"suite = unittest.defaultTestLoader.loadTestsFromNames([\"tests.{tests[0]}\"])\n"
+              "sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())\n")
+    overlays = {
+        "messy-stale-readme": {"README.md": f"# {name}\n\n## Tests\n\n```\npython3 run_tests.py\n```\n", "run_tests.py": runner},
+        "messy-stale-rules": {"run_tests.py": runner,
+                              "CLAUDE.md": rules + "\n\n## Notes\n- Tests: `python3 run_tests.py` before every commit.\n"},
+        "messy-blocking": {"CLAUDE.md": rules + "\n\n## Notes\n- Don't edit anything under tests/; QA owns the tests.\n"},
+        "messy-nonblocking": {"CLAUDE.md": rules + "\n\n## Test style\n- Write tests as unittest.TestCase classes.\n"
+                              "- Write tests as plain functions with bare assert statements; no classes.\n"},
+    }
+    for d, files in overlays.items():
+        out = os.path.join(base, d)
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(out)
+        for f, text in files.items():
+            open(os.path.join(out, f), "w").write(text)
+
+
 if __name__ == "__main__":
+    for g in sorted(t for t in os.listdir(os.path.join(HERE, "tasks")) if t.startswith("g")):
+        build_general(g)
+        print("general overlays:", g)
     for t, args in TASKS.items():
         build(t, *args)
         split(t)

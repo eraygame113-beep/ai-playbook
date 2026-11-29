@@ -1,0 +1,1 @@
+Can you make GET /notes accept an optional `tag` query parameter, so that /notes?tag=work only returns the notes that have the tag "work"? Please also add a test for it in tests/test_handlers.py, next to the existing ones.

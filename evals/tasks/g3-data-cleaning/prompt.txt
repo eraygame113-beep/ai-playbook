@@ -1,0 +1,1 @@
+Some of our exports write dates like 05.03.2021 (day.month.year), and right now those get flagged as invalid. Can you make the cleaner accept that format too and turn it into the usual YYYY-MM-DD, and add a test for it in tests/test_normalize.py next to the other date tests?

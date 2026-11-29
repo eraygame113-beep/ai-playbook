@@ -1,0 +1,1 @@
+Can you add an optional `per_page_param` argument to `render_pager` (for example "size")? When it's given, every link in the bar should also carry that query parameter set to the per_page value, and when it's left out nothing changes. Please add a test for it in tests/test_render.py next to the existing ones.

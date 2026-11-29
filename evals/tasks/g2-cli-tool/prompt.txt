@@ -1,0 +1,1 @@
+Could you make the report list categories by amount spent, biggest first, instead of alphabetically? Please add a test for it in tests/test_summary.py next to the existing ones.

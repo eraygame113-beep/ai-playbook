@@ -35,7 +35,8 @@ def main(task, model, arm, out_root):
         "messy" if arm in ("messy", "brief-good", "brief-vague") else "tidy",
         "full" if arm == "guided" else "none")
     overlay = {"tidy": None, "messy": "messy", "stale": "messy-stale", "conflict": "messy-conflict",
-               "nonblocking": "messy-nonblocking", "dated": "messy-dated"}[repo]
+               "nonblocking": "messy-nonblocking", "dated": "messy-dated",
+               "stale-readme": "messy-stale-readme", "stale-rules": "messy-stale-rules", "blocking": "messy-blocking"}[repo]
     if overlay:
         shutil.copytree(os.path.join(HERE, "tasks", task, overlay), work, dirs_exist_ok=True)
     rules_file = {"none": None, "full": RULES, "short": os.path.join(HERE, "..", "templates", "CLAUDE-short.md"),

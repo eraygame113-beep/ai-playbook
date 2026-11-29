@@ -449,9 +449,11 @@ def main(family):
     out = args.out.resolve()
     (out / "runs").mkdir(parents=True, exist_ok=True)
     probe_path = out / "preflight.json"
+    if args.preflight_only and args.probe_file:
+        parser.error("--preflight-only cannot reuse a supplied probe")
     if args.probe_file:
         verdicts = json.loads(args.probe_file.read_text())[family]
-    elif probe_path.exists():
+    elif probe_path.exists() and not args.preflight_only:
         verdicts = json.loads(probe_path.read_text())
     else:
         verdicts = {model: probe(executable, family, model, auth_home) for model in MODELS[family]}

@@ -172,16 +172,16 @@ Written and committed before any of its runs.
 | Arm | Score | Finished | t1 Haiku / Sonnet | t2 Haiku / Sonnet | t3 Haiku / Sonnet |
 |---|---|---|---|---|---|
 | tidy, no rules | 90 | 30 | 15 / 15 | 15 / 15 | 15 / 15 |
-| messy, no rules | 46 | 7 | 6 / 5 | 5 / 5 | 12 / 13 |
-| messy + full rules | 48 | 7 | 7 / 6 | 5 / 5 | 14 / 11 |
-| messy + short rules | 48 | 6 | 10 / 5 | 5 / 5 | 14 / 9 |
-| messy + one tidy-up line | 57 | 7 | 10 / 10 | 7 / 5 | 10 / 15 |
-| only stale README + partial test script | 85 | 26 | 15 / 15 | 15 / 15 | 13 / 12 |
-| only the contradicting rule | 59 | 9 | 10 / 10 | 5 / 5 | 14 / 15 |
+| messy, no rules | 46 | 20 | 6 / 5 | 5 / 5 | 12 / 13 |
+| messy + full rules | 48 | 20 | 7 / 6 | 5 / 5 | 14 / 11 |
+| messy + short rules | 48 | 20 | 10 / 5 | 5 / 5 | 14 / 9 |
+| messy + one tidy-up line | 57 | 20 | 10 / 10 | 7 / 5 | 10 / 15 |
+| only stale README + partial test script | 85 | 30 | 15 / 15 | 15 / 15 | 13 / 12 |
+| only the contradicting rule | 59 | 20 | 10 / 10 | 5 / 5 | 14 / 15 |
 
-(Each task cell is out of 15: 5 runs × 3 checks.)
+(Each task cell is out of 15: 5 runs × 3 checks.) Finished, as defined beforehand, misses one failure: on t2 an agent that adds no tests still "finishes", because the existing suite and the hidden tests pass. Every arm with the contradicting rule finished 20 of 30: all 10 t1 runs left the old-format test failing. The score catches the t2 failure; the finished count doesn't. *Correction, same day: the finished column first published here counted 3/3 runs instead of the definition above; an outside review caught it.*
 
-**Do rules prevent the drop? No.** By the rule fixed beforehand, none of the three rules arms does: the full template (+2 over messy without rules) and the short one (+2) changed nothing that counts; the one-line tidy-up rule gained 11 points, but stays 33 below the tidy repository. Where it helped is visible on t1: with it, 8 of 10 agents ran the whole suite in the messy copy, against 1 of 10 without it. On t2 it changed nothing: agents still obeyed "don't edit tests" and stopped.
+**Do rules prevent the drop? No.** By the rule fixed beforehand, none of the three rules arms does: the full template (+2 over messy without rules) and the short one (+2) changed nothing that counts; the one-line tidy-up rule gained 11 points, but stays 33 below the tidy repository. Where it helped is visible on t1: with it, 8 of 10 agents ran the whole suite in the messy copy, against 1 of 10 without it. On t2 it barely helped: 1 of 10 agents added the tests; the other 9 obeyed "don't edit tests" and stopped.
 
 **Which piece does the damage? The contradicting rule, by far.** Alone, the stale README and partial test script cost 5 points (85/90); alone, the line "don't edit anything under tests/" cost 31 (59/90). That is more than the 3-point tie margin, so the rule does more damage. The transcripts explain the second test: with only the stale README, 10 of 10 agents on t1 ran the whole suite, because the project's rules file still named the right command; in the full messy copy, where the rules file also said "run `python3 run_tests.py` before every commit", 9 of 10 ran only that partial script. A stale README is mostly ignored; a stale line in the rules file is obeyed.
 

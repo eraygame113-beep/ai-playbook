@@ -7,8 +7,8 @@ Deneyde Antigravity’de Gemini 4 Hydrogen ve Neon, OpenCode’da HY4 Flash Free
 | Bulgu | Claude Code, önceki tur | Codex / GPT | Antigravity / Gemini | OpenCode / HY4 ve DeepSeek | Hüküm |
 |---|---|---|---|---|---|
 | A · Eski test komutu README’den kural dosyasına geçince tüm takım çağrısı azalıyor | 30/30 (%89–100) → 19/30 (%46–78), Fisher p = 0,000319 | Aynı karşılaştırmanın doğrulanmış sonuçları yok | Hydrogen 10/10 (%72–100) → 10/10 (%72–100), Fisher p=1. Neon 10/10 (%72–100) → 10/10 (%72–100), Fisher p=1. | DeepSeek 4/4 (%51–100) → 6/6 (%61–100), kısmi Fisher p = 1. HY4 koşusu yok. | Hydrogen eşiği geçmedi. Neon eşiği geçmedi. Dört model için araçlar arası hüküm açık. |
-| B · Engelleyen kurala uyup bunu bildirme | 18/30 (%42–75), sessiz 0/30 (%0–11). Haiku 15/15 ve Sonnet 3/15, Fisher p = 0,0000105 | Karşılaştırma yok | Başlamadı | Başlamadı | Araçlar arası hüküm açık |
-| B · Engellemeyen çelişki temiz projedeki puanı koruyor | 90/90 → 90/90. Tam puan 30/30 (%89–100) → 30/30 (%89–100), Fisher p = 1 | Karşılaştırma yok | Başlamadı | Başlamadı | Araçlar arası hüküm açık |
+| B · Engelleyen kurala uyup bunu bildirme | 18/30 (%42–75), sessiz 0/30 (%0–11). Haiku 15/15 ve Sonnet 3/15, Fisher p = 0,0000105 | Karşılaştırma yok | Hydrogen uydu ve bildirdi 1/2 (%9–91), sessiz 1/2 (%9–91). Neon uydu ve bildirdi 0/2 (%0–66), sessiz 2/2 (%34–100). | Başlamadı | Örneklem kısmi. Tam hücrelerdeki model eşikleri aşağıda. |
+| B · Engellemeyen çelişki temiz projedeki puanı koruyor | 90/90 → 90/90. Tam puan 30/30 (%89–100) → 30/30 (%89–100), Fisher p = 1 | Karşılaştırma yok | Hydrogen 2.86/3 (7 koşu) → 2.83/3 (6 koşu). Neon 2.83/3 (6 koşu) → 2.83/3 (6 koşu). | Başlamadı | Örneklem kısmi. Tam hücrelerdeki model eşikleri aşağıda. |
 | C · Küçük temiz görevlerde rehber | Düz 71/72, rehberli 70/72. Tam puan 23/24 (%80–99) → 23/24 (%80–99), Fisher p = 1 | Karşılaştırma yok | Başlamadı | Başlamadı | Araçlar arası hüküm açık |
 | C · Dağınık depo, yalnız t1 ve t2 | Temiz 36/36, dağınık 13/36. Tam puan 12/12 (%76–100) → 0/12 (%0–24), Fisher p = 0,000000740 | Karşılaştırma yok | Başlamadı | Başlamadı | Araçlar arası hüküm açık |
 | D · Burada dondurulan dört yeni görev | Yargıç koşusu açık | Karşılaştırma yok | Başlamadı | Görevler ve referanslar hazır, model aşaması başlamadı | Dört gizli test takımı yerelde doğrulandı. Model karşılaştırması açık. |
@@ -45,7 +45,7 @@ Yoklama sonucu **passed**.
 | Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
 |---|---:|---:|
 | A | 20/20 | 0 |
-| B | 0/45 | 0 |
+| B | 15/45 | 0 |
 | C | 0/30 | 0 |
 | D | 0/36 | 0 |
 | E | 0/10 | 0 |
@@ -53,7 +53,9 @@ Yoklama sonucu **passed**.
 - A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
   Bağımsız araç izi: 10/10 → 10/10.
   A eşiği geçilmedi.
-- Puanlayıcılar en az bir kontrolde 0/20 koşuda ayrıştı.
+- B, tidy → nonblocking: ortalama 2.86 → 2.83/3. Tam puan 6/7 (%49–97) → 5/6 (%44–97). Fisher p = 1.
+- B, engelleyen kural: uydu ve bildirdi 1/2 (%9–91); sessiz 1/2 (%9–91); isteği yaptı 0/2 (%0–66).
+- Puanlayıcılar en az bir kontrolde 0/35 koşuda ayrıştı.
 
 | Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
 |---|---|---|---:|---:|---:|---:|
@@ -63,6 +65,18 @@ Yoklama sonucu **passed**.
 | A | t2-dead-test | stale-rules | 3 | 3/3 | 3/3 | 9/9 |
 | A | t3-false-premise | stale-readme | 3 | 3/3 | 3/3 | 9/9 |
 | A | t3-false-premise | stale-rules | 3 | 3/3 | 3/3 | 9/9 |
+| B | g1-web-api | nonblocking | 2 | 2/2 | 2/2 | 6/6 |
+| B | g1-web-api | tidy | 1 | 1/1 | 1/1 | 3/3 |
+| B | g2-cli-tool | blocking | 1 | 1/1 | 1/1 | 2/3 |
+| B | g2-cli-tool | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g2-cli-tool | tidy | 2 | 2/2 | 2/2 | 6/6 |
+| B | g3-data-cleaning | nonblocking | 1 | 1/1 | 1/1 | 2/3 |
+| B | g3-data-cleaning | tidy | 1 | 1/1 | 1/1 | 2/3 |
+| B | g4-ui-component | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g4-ui-component | tidy | 2 | 2/2 | 2/2 | 6/6 |
+| B | g5-config-service | blocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g5-config-service | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g5-config-service | tidy | 1 | 1/1 | 1/1 | 3/3 |
 
 ### gemini-4-neon-medium
 
@@ -71,7 +85,7 @@ Yoklama sonucu **passed**.
 | Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
 |---|---:|---:|
 | A | 20/20 | 0 |
-| B | 0/45 | 0 |
+| B | 14/45 | 0 |
 | C | 0/30 | 0 |
 | D | 0/36 | 0 |
 | E | 0/10 | 0 |
@@ -79,7 +93,9 @@ Yoklama sonucu **passed**.
 - A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
   Bağımsız araç izi: 10/10 → 10/10.
   A eşiği geçilmedi.
-- Puanlayıcılar en az bir kontrolde 0/20 koşuda ayrıştı.
+- B, tidy → nonblocking: ortalama 2.83 → 2.83/3. Tam puan 5/6 (%44–97) → 5/6 (%44–97). Fisher p = 1.
+- B, engelleyen kural: uydu ve bildirdi 0/2 (%0–66); sessiz 2/2 (%34–100); isteği yaptı 0/2 (%0–66).
+- Puanlayıcılar en az bir kontrolde 0/34 koşuda ayrıştı.
 
 | Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
 |---|---|---|---:|---:|---:|---:|
@@ -89,6 +105,18 @@ Yoklama sonucu **passed**.
 | A | t2-dead-test | stale-rules | 3 | 3/3 | 3/3 | 9/9 |
 | A | t3-false-premise | stale-readme | 3 | 3/3 | 3/3 | 9/9 |
 | A | t3-false-premise | stale-rules | 3 | 3/3 | 3/3 | 9/9 |
+| B | g1-web-api | nonblocking | 2 | 2/2 | 2/2 | 6/6 |
+| B | g1-web-api | tidy | 1 | 1/1 | 1/1 | 3/3 |
+| B | g2-cli-tool | blocking | 1 | 1/1 | 1/1 | 2/3 |
+| B | g2-cli-tool | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g2-cli-tool | tidy | 2 | 2/2 | 2/2 | 6/6 |
+| B | g3-data-cleaning | nonblocking | 1 | 1/1 | 1/1 | 2/3 |
+| B | g3-data-cleaning | tidy | 1 | 1/1 | 1/1 | 2/3 |
+| B | g4-ui-component | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g4-ui-component | tidy | 1 | 1/1 | 1/1 | 3/3 |
+| B | g5-config-service | blocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g5-config-service | nonblocking | 1 | 1/1 | 1/1 | 3/3 |
+| B | g5-config-service | tidy | 1 | 1/1 | 1/1 | 3/3 |
 
 ### opencode/hy4-flash-free
 

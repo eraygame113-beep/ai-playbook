@@ -67,7 +67,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
-**Does the guide change what the agent does?** We tested it in 600 runs, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: agents follow the rules file, so a single stale or contradicting line in it can break their work, and adding more rules didn't fix that. Details, limits and every transcript: [evals/](evals/README.md).
+**Does the guide change what the agent does?** We tested it in 630 runs, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: agents follow the rules file, so a single stale or contradicting line in it can break their work, and adding more rules didn't fix that. Details, limits and every transcript: [evals/](evals/README.md).
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
 

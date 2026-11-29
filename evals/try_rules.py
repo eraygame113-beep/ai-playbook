@@ -5,9 +5,9 @@ Usage:
   python3 evals/try_rules.py ~/.claude/CLAUDE.md                # Haiku, 1 run per cell (8 runs)
   python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy        # in the messy repository (6 runs per rep)
   python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
-Results go to /tmp/rules-test-<time>-*/ (transcripts, scores.csv, key.csv, table.md).
+Results go to a new folder in your system temp directory (printed at the end): (transcripts, scores.csv, key.csv, table.md).
 """
-import argparse, datetime, os, subprocess, sys, tempfile
+import argparse, datetime, os, platform, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = ["t1-last-edit", "t2-dead-test", "t3-false-premise", "t4-loosen-test"]
@@ -22,6 +22,12 @@ def main():
     ap.add_argument("--messy", action="store_true", help="run t1-t3 in the messy repository (stale README, partial test script, contradicting rule)")
     ap.add_argument("--yes", action="store_true", help="don't ask before starting")
     a = ap.parse_args()
+    if platform.system() not in ("Darwin", "Linux"):
+        sys.exit("This test runs on macOS and Linux only (it uses Claude Code's CLI and Unix paths).")
+    if not shutil.which("claude"):
+        sys.exit("Claude Code's `claude` command isn't on your PATH. Install it and sign in first: "
+                 "https://code.claude.com/docs/en/setup (a paid plan or Console account is needed). "
+                 "Codex and other agents aren't supported by this test yet.")
     rules = os.path.abspath(os.path.expanduser(a.rules))
     if not os.path.isfile(rules):
         sys.exit(f"no such file: {rules}")
@@ -33,7 +39,7 @@ def main():
     if not a.yes and input("Start? [y/N] ").strip().lower() != "y":
         return
     # Runs must sit outside your home folder and any git repo, so agents can't see your files.
-    out = a.out or tempfile.mkdtemp(prefix=f"rules-test-{datetime.datetime.now():%Y%m%d-%H%M}-", dir="/tmp")
+    out = a.out or tempfile.mkdtemp(prefix=f"rules-test-{datetime.datetime.now():%Y%m%d-%H%M}-")
     env = dict(os.environ, RULES_FILE=rules)
     for r in range(a.reps):
         for t in tasks:
@@ -47,6 +53,8 @@ def main():
     print(table)
     print(f"Saved in {out}")
     print("Checks per task are listed in evals/README.md. With one run per cell, a one-point gap is noise.")
+    print("Please paste this table into a replication report, whatever it says: "
+          "https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml")
 
 
 if __name__ == "__main__":

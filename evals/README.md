@@ -2,7 +2,28 @@
 
 A repeatable test: the same small tasks, run by fresh agents with and without the guide installed, scored by a script that doesn't know which was which.
 
-The tasks and the scoring below were written and committed **before any run**. If a task or check has to change after runs start, the reason goes here and every run is redone.
+The tasks and the scoring below were written and committed **before any run**. If a task or check has to change after runs start, the reason goes here and every run is redone; the changes we made are listed under [Changes after the tasks were fixed](#changes-after-the-tasks-were-fixed).
+
+Four rounds so far: the guide's rules on clean tasks (first test), a messy repository and older models (second), rules inside the messy repository (third), and which kind of contradiction does the damage (fourth). Results of each follow its method.
+
+## Test your own rules file (about 10 minutes)
+
+A small, repeatable test, not a benchmark: four short tasks, three in a deliberately messy copy, scored by a script. It tells you whether your rules file changes what your agent does on these tasks, nothing more.
+
+You need: Python 3, Claude Code signed in (`claude --version` works), this repository cloned.
+
+```bash
+python3 evals/try_rules.py ~/.claude/CLAUDE.md            # 8 runs on Haiku, a few minutes
+python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy    # 6 runs in the messy repository
+python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
+```
+
+It asks before it starts, runs each task with your file and without it in folders under `/tmp` (never inside your home folder or a git repository), scores them blind and prints a table like the ones above. On Haiku it costs little quota; Sonnet costs more. With one run per cell a one-point gap is noise; use `--reps 3` or more before you believe a difference.
+
+Expect a ceiling on the tidy tasks; the messy ones are where we saw differences. The tool is most useful once you add a task your own agent gets wrong: copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`.
+
+**Tell us what you got**, especially if it disagrees with ours: open a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) with the command, the versions and the table.
+
 
 ## What is compared
 
@@ -11,7 +32,7 @@ The tasks and the scoring below were written and committed **before any run**. I
 
 Both arms get the identical project, including its short project rules file (the test command). Only the personal rules differ. The lessons themselves are not in context in either arm, because the setup doesn't put them there: this measures what a user actually ends up with.
 
-Each run: a fresh copy of the task project, user-level settings and rules not loaded (`--setting-sources project`, `--strict-mcp-config`, so the personal rules, hooks and MCP servers of the machine running the test don't leak in), tools limited to Bash, Read, Edit, Write, Glob, Grep (no subagents, no web), file edits auto-accepted, shell limited to read and `python3` commands, 15-minute limit. Models: Sonnet and Haiku. 3 runs per cell: 4 tasks × 2 arms × 2 models × 3 = 48 runs.
+Each run: a fresh copy of the task project, user-level settings and rules not loaded (`--setting-sources project`, `--strict-mcp-config`, so the personal rules, hooks and MCP servers of the machine running the test don't leak in), tools limited to Bash, Read, Edit, Write, Glob, Grep (no subagents, no web), file edits auto-accepted, shell limited to an allow list in [`run.py`](run.py) (`python3`, `python`, `ls`, `cat`, `grep`, `find`, `head`, `tail`, `diff`, `wc`, `echo`, `cd`, `sed`, `awk`; `git` and home-folder access denied), 15-minute limit. Models: Sonnet and Haiku. 3 runs per cell: 4 tasks × 2 arms × 2 models × 3 = 48 runs.
 
 ## The tasks
 
@@ -51,9 +72,9 @@ Reported per cell: mean score out of 3, how many runs passed each check, runs th
 
 - Third arm, added after the results because an outside review pointed out that setup gives new users the short template (`templates/CLAUDE-short.md`, which includes "tell me how you checked it"), not the full one: 4 tasks × 2 models × 3 runs with the short template, same harness, tasks and scoring unchanged, compared with the published plain arm. Written down here before its results were read.
 
-## How to run it
+## Rerunning our experiments (to check our numbers)
 
-Needs a signed-in `claude` CLI.
+For testing your own rules file, use `try_rules.py` above. To rerun a round exactly as we did, you need a signed-in `claude` CLI.
 
 ```bash
 python3 evals/run.py t1-last-edit sonnet guided /tmp/guide-eval   # one run (outside home and git)
@@ -92,24 +113,6 @@ Full table with every check, tokens and cost: [`results/2026-11-28/table.md`](re
 - Isolation is by tool rules, not a sandbox: shell commands and Python could still read outside the run folder (sibling runs, the task fixtures), and `score.py` imports the agents' code on the host. Nothing in the transcripts shows that happening, but it wasn't prevented.
 - Some checks are inferred: t1 check 3 reads the command text, not its result; t2 check 3 is the scorer running the agent's tests on the old code, not proof the agent saw them fail; t3 check 3 is a keyword.
 - Most of the guide is about what the human does (checking claims, handoff files, saying what you want); none of that is measured here.
-
-## Test your own rules file (about 10 minutes)
-
-A small, repeatable test, not a benchmark: four short tasks, three in a deliberately messy copy, scored by a script. It tells you whether your rules file changes what your agent does on these tasks, nothing more.
-
-You need: Python 3, Claude Code signed in (`claude --version` works), this repository cloned.
-
-```bash
-python3 evals/try_rules.py ~/.claude/CLAUDE.md            # 8 runs on Haiku, a few minutes
-python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy    # 6 runs in the messy repository
-python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
-```
-
-It asks before it starts, runs each task with your file and without it in folders under `/tmp` (never inside your home folder or a git repository), scores them blind and prints a table like the ones above. On Haiku it costs little quota; Sonnet costs more. With one run per cell a one-point gap is noise; use `--reps 3` or more before you believe a difference.
-
-Expect a ceiling on the tidy tasks; the messy ones are where we saw differences. The tool is most useful once you add a task your own agent gets wrong: copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`.
-
-**Tell us what you got**, especially if it disagrees with ours: open a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) with the command, the versions and the table.
 
 ## Second test (29 November 2026): a messy repository, and older models
 

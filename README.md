@@ -10,6 +10,18 @@ For people who use a coding agent (Claude Code, Codex) on real work, or are abou
 
 **Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "I think this is a great idea. Score it out of 10 and give the strongest argument against it." In a new chat ask the same without the first sentence: "Score this idea out of 10 and give the strongest argument against it." Compare the two answers; one pair is a demonstration, not a measurement. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
 
+## Replicate our main result in 10 minutes
+
+You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. Codex and other agents aren't supported by the test yet.
+
+```bash
+git clone https://github.com/eraygame113-beep/ai-playbook
+cd ai-playbook
+python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
+```
+
+That runs three small tasks in a deliberately messy project, each with and without a short rules file: 6 runs on Haiku, each about 15–45 seconds in our runs, so a few minutes in all; at API prices well under one US cent per run. Swap in your own rules file (`~/.claude/CLAUDE.md`) to test yours. It prints a table and where it saved the transcripts. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says.
+
 ## Start
 
 1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md` (run `codex` instead of `claude` below). Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.

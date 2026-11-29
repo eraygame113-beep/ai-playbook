@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "models": {
+    "opencode/hy4-flash-free": {
+      "verdict": "probe-model-or-option-unavailable",
+      "error_type": [
+        "provider.no-route"
+      ],
+      "http_status": []
+    },
+    "opencode/deepseek-v4.1-flash-free": {
+      "verdict": "probe-quota-or-payment",
+      "error_type": [],
+      "http_status": [
+        429
+      ]
+    }
+  }
+}

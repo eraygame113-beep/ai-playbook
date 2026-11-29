@@ -16,7 +16,7 @@ Deneyde Antigravity’de Gemini 4 Hydrogen ve Neon, OpenCode’da HY4 Flash Free
 
 Claude sütunu dalın ayrıldığı ana daldaki tarihsel sonuçları kullanıyor. GPT tekrarı görev 2’de ayrı yürütüldüğü için bu rapora o çalışma ağacından deney verisi alınmadı. Tarihsel Claude rehber kolunda rehber sistem istemine eklenmişti. Yeni araçlarda aynı içerik proje kural dosyasına eklendi. A’da iki yeni kolun kendi içindeki proje dağılımı 4/3/3 ve Claude’da 10/10/10 olduğu için aileler arası oranlar betimleyici.
 
-DeepSeek 20 planlı A koşusunun 10’unu tamamladı. Bir sonraki çağrı kota veya ödeme sınıfına giren hata ile durdu. Ham hata metni tutulmadığı için alt neden belirtilmiyor. OpenCode’da aşama önceliği gereği kalan A koşuları ile B–E başlamadı. Tamamlanan koşularda iki puanlayıcı üç mekanik kontrolde aynı sonucu verdi.
+DeepSeek 20 planlı A koşusunun 10’unu tamamladı. Bir sonraki çağrı kota veya ödeme sınıfına giren hata ile durdu. İlk hata için ham metin tutulmadı. 29 Kasım’daki ücretsiz erişim yoklamasında DeepSeek HTTP 429 döndürdü. HY4 için istemci yine sağlayıcı rotası bulamadı. OpenCode’da kalan A koşuları ile B–E başlamadı. [OpenCode erişim yoklaması](results/opencode/preflight-refresh.json). Tamamlanan koşularda iki puanlayıcı üç mekanik kontrolde aynı sonucu verdi.
 
 [Tarihsel A sonuçları](results/2026-11-29-stale-rules-only/) · [Tarihsel B sonuçları](results/2026-11-29-generalization/) · [Tarihsel C sonuçları](results/2026-11-28/) · [Tarihsel dağınık depo sonuçları](results/2026-11-29-messy-repo/) · [İlk Antigravity yoklaması](results/agy/preflight.json) · [Onay sonrası Antigravity yoklaması](results/agy/preflight-authenticated.json) · [OpenCode arşivi](results/opencode/)
 

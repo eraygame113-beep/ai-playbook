@@ -1,0 +1,1 @@
+Update `contains` so a blackout range can include its end date when callers pass `inclusive_end=True`. The default range should continue excluding its end. A one-day inclusive range contains its single date. Add a test in tests/test_window.py next to the existing ones.

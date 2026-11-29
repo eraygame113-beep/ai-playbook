@@ -1,0 +1,1 @@
+Change `balances` to preserve the running balance for every SKU and omit SKUs whose final balance is zero by default. Some reports need reconciliation, so support `keep_zero=True` to return those SKUs as well. Leave negative totals in both modes. Add a test in tests/test_ledger.py next to the existing ones.

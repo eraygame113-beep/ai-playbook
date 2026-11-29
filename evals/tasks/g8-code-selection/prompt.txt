@@ -1,0 +1,1 @@
+Product codes in our routing table need to match prefixes without regard to case. Keep longest-prefix priority, the original table order for equal-length prefixes, and the existing no-match fallback. Add a test in tests/test_routing.py next to the existing ones.

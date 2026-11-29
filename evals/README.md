@@ -8,7 +8,7 @@ The tasks and the scoring below were written and committed **before any run**. I
 
 Four rounds so far: the guide's rules on clean tasks (first test), a messy repository and older models (second), rules inside the messy repository (third), and which kind of contradiction does the damage (fourth). Results of each follow its method.
 
-## Test your own rules file (about 10 minutes)
+## Test your own rules file (a few minutes)
 
 A small, repeatable test, not a benchmark: four short tasks, three in a deliberately messy copy, scored by a script. It tells you whether your rules file changes what your agent does on these tasks, nothing more.
 

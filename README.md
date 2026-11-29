@@ -10,7 +10,9 @@ For people who use a coding agent (Claude Code, Codex) on real work, or are abou
 
 **Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "I think this is a great idea. Score it out of 10 and give the strongest argument against it." In a new chat ask the same without the first sentence: "Score this idea out of 10 and give the strongest argument against it." Compare the two answers; one pair is a demonstration, not a measurement. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
 
-## Replicate our main result in 10 minutes
+## Replicate our main result in a few minutes
+
+**The result:** in a project with stale and contradicting instructions, agents score far below what they score in a tidy copy, and a short rules file doesn't fix it. You've reproduced it if both arms land well under 9 of 9.
 
 You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. Codex and other agents aren't supported by the test yet.
 
@@ -20,7 +22,7 @@ cd ai-playbook
 python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
 ```
 
-That runs three small tasks in a deliberately messy project, each with and without a short rules file: 6 runs on Haiku, each about 15–45 seconds in our runs, so a few minutes in all; at API prices well under one US cent per run. Swap in your own rules file (`~/.claude/CLAUDE.md`) to test yours. It prints a table and where it saved the transcripts. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says.
+That runs three small tasks in a deliberately messy project, each with and without a short rules file: 6 runs on Haiku, about 2–3 minutes in all (a newcomer we tested took 2 min 18 s including the clone); at API prices well under one US cent per run. It prints progress, a table with a plain verdict under it, and where it saved the transcripts. Once you have a rules file of your own (`~/.claude/CLAUDE.md`), pass that instead of the template. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says (it needs a GitHub account; the table holds only model names and scores, nothing from your machine).
 
 ## Start
 

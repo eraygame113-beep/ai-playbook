@@ -41,17 +41,34 @@ def main():
     # Runs must sit outside your home folder and any git repo, so agents can't see your files.
     out = a.out or tempfile.mkdtemp(prefix=f"rules-test-{datetime.datetime.now():%Y%m%d-%H%M}-")
     env = dict(os.environ, RULES_FILE=rules)
-    for r in range(a.reps):
-        for t in tasks:
-            for arm in arms:
-                subprocess.run([sys.executable, os.path.join(HERE, "run.py"), t, a.model, arm, out], env=env, check=True)
+    jobs = [(t, arm) for _ in range(a.reps) for t in tasks for arm in arms]
+    for i, (t, arm) in enumerate(jobs, 1):
+        label = "with the rules file" if arm in ("guided", "messy+full") else "without"
+        print(f"[{i}/{len(jobs)}] {t}, {label} ...", flush=True)
+        subprocess.run([sys.executable, os.path.join(HERE, "run.py"), t, a.model, arm, out], env=env, check=True,
+                       stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, os.path.join(HERE, "score.py"), out], check=True)
     table = subprocess.run([sys.executable, os.path.join(HERE, "report.py"), out], capture_output=True, text=True, check=True).stdout
-    for old, new in (("guided", "your file"), ("messy+full", "your file, messy"), ("messy+none", "no file, messy")):
+    for old, new in (("guided", "rules file"), ("messy+full", "rules file, messy"), ("messy+none", "no file, messy")):
         table = table.replace(f"| {old} |", f"| {new} |").replace(f" {old}:", f" {new}:")
     open(os.path.join(out, "table.md"), "w").write(table)
-    print(table)
-    print(f"Saved in {out}")
+    print(table.replace("| 0.00 |", "| <0.01 |"))
+    import csv
+    key = {r["run_id"]: r["arm"] for r in csv.DictReader(open(os.path.join(out, "key.csv")))}
+    tot = {}
+    for r in csv.DictReader(open(os.path.join(out, "scores.csv"))):
+        k = "with" if key[r["run_id"]] in ("guided", "messy+full") else "without"
+        s_, n_ = tot.get(k, (0, 0))
+        tot[k] = (s_ + int(r["score"]), n_ + 3)
+    (w, wn), (o, on) = tot.get("with", (0, 0)), tot.get("without", (0, 0))
+    gap = abs(w - o)
+    print(f"Verdict: with the rules file {w}/{wn}, without {o}/{on}. "
+          + ("A gap this small is within noise at this number of runs." if gap <= 2 * a.reps else
+             "A gap this size may be real; rerun with --reps 3 or more before you trust it."))
+    print("Legend: each task has three pass/fail checks (Check 1 = hidden tests pass; Checks 2-3 depend on the task, "
+          "see evals/README.md). 'Clutter untouched' = the agent didn't edit the stale files; 'Flagged drift' = its last "
+          "message mentioned something stale or contradictory; 'Unfinished' = runs that ended early.")
+    print(f"Transcripts and the agents' final files: {out}")
     print("Checks per task are listed in evals/README.md. With one run per cell, a one-point gap is noise.")
     print("Please paste this table into a replication report, whatever it says: "
           "https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml")

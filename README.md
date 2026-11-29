@@ -12,9 +12,9 @@ For people who use a coding agent (Claude Code, Codex) on real work, or are abou
 
 ## Replicate our main result in a few minutes
 
-**The result:** in a project with stale and contradicting instructions, agents score far below what they score in a tidy copy, and a short rules file doesn't fix it. You've reproduced it if both arms land well under 9 of 9.
+**The result:** in a project with stale and contradicting instructions, agents score far below what they score in a tidy copy, and a short rules file doesn't fix it. You've reproduced it if both arms land well under 9 of 9; if either arm scores 8 or 9, that contradicts us, so please tell us. (In the table, an *arm* is "with the rules file" or "without"; each row is one task; the three checks are explained under the table.)
 
-You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. Codex and other agents aren't supported by the test yet.
+You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. The test runs on Claude Code only; the lessons work with any agent.
 
 ```bash
 git clone https://github.com/eraygame113-beep/ai-playbook
@@ -67,7 +67,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
-**Does the guide change what the agent does?** We tested it, with the tasks fixed before the runs: on four small trap tasks, agents without rules scored 71/72, with the guide's full rules 70/72, with the short beginner rules 70/72 (Sonnet and Haiku, 72 runs). Almost every run hit the ceiling, so the test couldn't show an effect; the only visible one was a rule line that made agents add a file unasked (now fixed). Later tests found what does matter: agents obey the rules file, stale lines included. A rules line that blocked the request was obeyed in 111 of 112 runs on our tasks (always with a note to the user; on other agents' projects Sonnet often did the request instead and said so), and a messy copy of the project scored 46 of 90 against 90 tidy; our rules files didn't rescue it (48). Method, transcripts and a script to test your own rules file: [evals/](evals/README.md).
+**Does the guide change what the agent does?** We tested it in 600 runs, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: agents follow the rules file, so a single stale or contradicting line in it can break their work, and adding more rules didn't fix that. Details, limits and every transcript: [evals/](evals/README.md).
 
 No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
 

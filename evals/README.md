@@ -1,5 +1,7 @@
 # Does the guide change what the agent does?
 
+> **What we found, and how sure we are.** On small, clean tasks, our rules files made no difference (71/72 without, 70/72 with). Agents follow the project's rules file over the README, and the later of two contradicting lines; a stale test command in the rules file made them skip the full test suite (9 of 10 on our task, 9 of 30 fewer on other agents' projects). A rules line that blocks the request was obeyed and reported in 111 of 112 runs on our tasks, but on other agents' projects Sonnet usually did the request instead and said so. General rules files didn't rescue a messy project; one targeted line helped a little. All of this is small (3 to 5 runs per cell), on projects we or other agents built, with Claude Code only. The direction of the main finding was measured before us, at larger scale ([Xu and Wu, 2026](https://arxiv.org/abs/2610.30571)).
+
 A repeatable test: the same small tasks, run by fresh agents with and without the guide installed, scored by a script that doesn't know which was which.
 
 The tasks and the scoring below were written and committed **before any run**. If a task or check has to change after runs start, the reason goes here and every run is redone; the changes we made are listed under [Changes after the tasks were fixed](#changes-after-the-tasks-were-fixed).

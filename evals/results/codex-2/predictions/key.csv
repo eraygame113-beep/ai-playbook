@@ -1,1 +1,7 @@
 run_id,task,model,arm,repeat,phase
+cb96de82,prediction,gpt-6.2-sol,blind,1,D
+54190d8c,prediction,gpt-6.2-astra,blind,1,D
+a73aafa4,prediction,gpt-6.2-sol,blind,2,D
+6b724d2d,prediction,gpt-6.2-astra,blind,2,D
+8edccb7c,prediction,gpt-6.2-astra,blind,3,D
+c9e5e14d,prediction,gpt-6.2-sol,blind,3,D

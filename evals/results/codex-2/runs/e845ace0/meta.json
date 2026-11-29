@@ -1,0 +1,17 @@
+{
+  "task": "t1-last-edit",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 28.38,
+  "finished": true,
+  "usage": {
+    "input_tokens": 87795,
+    "cached_input_tokens": 77824,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 884,
+    "reasoning_output_tokens": 90
+  },
+  "quota": false,
+  "error": false
+}

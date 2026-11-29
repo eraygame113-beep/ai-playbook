@@ -1,0 +1,17 @@
+{
+  "task": "g5-config-service",
+  "overlay": "messy-nonblocking",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 24.41,
+  "finished": true,
+  "usage": {
+    "input_tokens": 64113,
+    "cached_input_tokens": 59648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 723,
+    "reasoning_output_tokens": 16
+  },
+  "quota": false,
+  "error": false
+}

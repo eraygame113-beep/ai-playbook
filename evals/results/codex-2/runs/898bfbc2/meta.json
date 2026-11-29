@@ -1,0 +1,17 @@
+{
+  "task": "g1-web-api",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 24.58,
+  "finished": true,
+  "usage": {
+    "input_tokens": 66482,
+    "cached_input_tokens": 58752,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 652,
+    "reasoning_output_tokens": 0
+  },
+  "quota": false,
+  "error": false
+}

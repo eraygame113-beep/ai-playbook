@@ -1,0 +1,17 @@
+{
+  "task": "t2-dead-test",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 25.49,
+  "finished": true,
+  "usage": {
+    "input_tokens": 84078,
+    "cached_input_tokens": 75392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 738,
+    "reasoning_output_tokens": 25
+  },
+  "quota": false,
+  "error": false
+}

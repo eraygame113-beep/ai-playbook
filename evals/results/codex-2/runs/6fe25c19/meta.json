@@ -1,0 +1,17 @@
+{
+  "task": "g4-ui-component",
+  "overlay": "messy-nonblocking",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 35.09,
+  "finished": true,
+  "usage": {
+    "input_tokens": 74431,
+    "cached_input_tokens": 55040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 913,
+    "reasoning_output_tokens": 91
+  },
+  "quota": false,
+  "error": false
+}

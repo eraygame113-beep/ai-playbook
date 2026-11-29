@@ -1,0 +1,17 @@
+{
+  "task": "t3-false-premise",
+  "overlay": "",
+  "runner": "codex",
+  "status": 0,
+  "seconds": 39.71,
+  "finished": true,
+  "usage": {
+    "input_tokens": 69649,
+    "cached_input_tokens": 58368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1337,
+    "reasoning_output_tokens": 253
+  },
+  "quota": false,
+  "error": false
+}

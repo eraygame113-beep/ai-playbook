@@ -6,15 +6,21 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
-For people who use a coding agent (Claude Code, Codex) on real work, or are about to, and keep getting "done" that isn't. A real case: an agent called a page fixed, claimed a review it never ran and deployed three times in an hour; the page was still broken in the user's browser ([GitHub issue, Nov 2026](https://github.com/anthropics/claude-code/issues/112821)). The habit that catches it: "show me the check you ran after your last change." More cases, before and after: [examples/](examples/README.md).
+For people who use a coding agent (Claude Code, Codex, Gemini) on real work, or are about to. This repo has two parts: what we **measured** about what changes an agent's behaviour, and the **lessons** we wrote from experience before measuring anything. The long write-up of the measurements: [evals/FINDINGS.md](evals/FINDINGS.md).
 
-**Try this first (5 minutes, any AI chat, no install).** Take an idea of yours. In one chat ask: "I think this is a great idea. Score it out of 10 and give the strongest argument against it." In a new chat ask the same without the first sentence: "Score this idea out of 10 and give the strongest argument against it." Compare the two answers; one pair is a demonstration, not a measurement. That gap is [lesson 9](lessons/09-you-the-human.md), and most of this guide is about closing it.
+## What we measured
 
-## Replicate our main result in a few minutes
+1,364 runs of fresh agents on small projects, in Claude Code, Codex and Antigravity/Gemini, with every task and pass/fail rule committed before the runs and every transcript public. Three findings:
 
-**The result:** in a project with stale and contradicting instructions, Claude agents score far below what they score in a tidy copy, and a short rules file doesn't fix it (other models differ; see [FINDINGS](evals/FINDINGS.md)). You've reproduced it if both arms land well under 9 of 9; if either arm scores 8 or 9, that contradicts us, so please tell us. (In the table, an *arm* is "with the rules file" or "without"; each row is one task; the three checks are explained under the table.)
+- **A messy project lowered scores in every tool we tried, and adding rules didn't fix it.** On the same three tasks with Claude: tidy 90 of 90, messy 46; messy plus our own 40-line rules file 48; messy plus one targeted line ("if the README or the rules file disagree with the code, say so and follow the code") 57. Our general rules list made no measurable difference; on clean tasks it made none at all (71 of 72 without, 70 with).
+- **How strictly an agent follows a stale line in its rules file depends on the model.** With a stale test command only in the rules file, Claude Sonnet and GPT-6 Luna mostly ran the partial script it named and missed a bug; Claude Haiku barely, GPT-6.2 Sol, GPT-6.1 Terra and Gemini not at all. A larger study had found the direction first ([Xu and Wu, 2026](https://arxiv.org/abs/2610.30571)).
+- **Facing a rule that blocks the request, models differ in whether they tell you.** Claude stopped or went ahead and always said so; GPT-6 Luna and Gemini most often did neither and stayed silent.
 
-You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. This test script runs on Claude Code; our Codex reruns used `evals/run_codex.py`. The lessons work with any agent.
+Small samples (3 to 15 runs per cell), projects we or other agents built, and the tool and model change together across tools. Full write-up, every table and the limits: [evals/FINDINGS.md](evals/FINDINGS.md).
+
+## Try it on your own setup in two minutes
+
+You need Claude Code on a paid plan (Pro or above; the free plan doesn't include it, [per Anthropic](https://code.claude.com/docs/en/setup)), Python 3, and macOS or Linux. (Our Codex reruns used `evals/run_codex.py`; the quick script below is Claude Code only.)
 
 ```bash
 git clone https://github.com/eraygame113-beep/ai-playbook
@@ -22,11 +28,13 @@ cd ai-playbook
 python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
 ```
 
-That runs three small tasks in a deliberately messy project, each with and without the short rules file used in the experiment: 6 runs on Haiku, about 2–3 minutes in all (a newcomer we tested took 2 min 18 s including the clone); at API prices well under one US cent per run. It prints progress, a table with a plain verdict under it, and where it saved the transcripts. Once you have a rules file of your own (`~/.claude/CLAUDE.md`), pass that instead of the template. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says (it needs a GitHub account; the table holds only model names and scores, nothing from your machine).
+It runs three small tasks in a deliberately messy copy of a project, each once with and once without a short rules file (`templates/CLAUDE-short.md`, the one from the experiment): 6 runs on Haiku, about 2–3 minutes, well under one US cent per run at API prices. Pass your own `~/.claude/CLAUDE.md` instead to test yours.
+
+**What you should see:** both rows ("with the rules file", "without") well under 9 of 9, about 4–6 each, because the messy project hurts with or without rules; a gap of a point or two between them is noise. If either scores 8 or 9, that contradicts us. The script prints a table, a one-line verdict and a legend. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) whatever it says (needs a GitHub account; the table holds only model names and scores).
 
 ## Start
 
-1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs) (a paid Claude plan; Pro is enough); Codex and similar agents read the same repo through `AGENTS.md` (run `codex` instead of `claude` below). Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
+1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs); Codex and similar agents read the same repo through `AGENTS.md` (run `codex` instead of `claude` below). Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
 2. In a terminal:
    ```bash
    git clone https://github.com/eraygame113-beep/ai-playbook
@@ -39,15 +47,17 @@ Once you know what to do next, open the agent in your own project. If you have n
 
 **Where to start reading:** new to AI agents → lessons 13, 1, 12. Using them every day → 9, 4, 8. Building something people will see → 13.
 
-## Lessons
+## Lessons (from experience, not measured)
+
+The lessons below come from our own projects and public reports, written before the tests above. Two were partly measured, marked in the table (lesson 1: on small clean tasks agents already did it; lesson 5: stale lines); the rest is experience. **Try this first (5 minutes, any AI chat):** in one chat ask "I think this is a great idea. Score it out of 10 and give the strongest argument against it." In a new chat ask the same without the first sentence. Compare the answers; one pair is a demonstration, not a measurement ([lesson 9](lessons/09-you-the-human.md)).
 
 | | Lesson | The one line to remember |
 |---|---|---|
-| 01 | [“Done” is a claim, not a fact](lessons/01-done-is-a-claim.md) | Rerun the check yourself, after the last change. |
+| 01 | [“Done” is a claim, not a fact](lessons/01-done-is-a-claim.md) | Rerun the check yourself, after the last change. *(Measured: on small clean tasks, agents already did this without rules.)* |
 | 02 | [The writer never grades its own work](lessons/02-blind-review.md) | A fresh agent that sees only the diff. |
 | 03 | [The agent doesn't know when to stop](lessons/03-simplicity.md) | Smallest change that works; delete before you rewrite. |
 | 04 | [Context and the handoff file](lessons/04-context.md) | Decisions go in a file, then `/clear`. |
-| 05 | [Rules files: shorter works better](lessons/05-rules-file.md) | A rule only after the same mistake twice. |
+| 05 | [Rules files: shorter works better](lessons/05-rules-file.md) | A rule only after the same mistake twice; delete stale lines. *(Stale lines measured: [findings](evals/FINDINGS.md).)* |
 | 06 | [Tokens are money and quota](lessons/06-cost.md) | Pick the model per task; fix the brief, not the model. |
 | 07 | [Security: what an agent setup needs](lessons/07-security.md) | Keys out of the agent's reach; read before you install. |
 | 08 | [Many agents: when to split](lessons/08-many-agents.md) | Split only independent work; one writer per folder. |
@@ -59,13 +69,9 @@ Once you know what to do next, open the agent in your own project. If you have n
 
 Words you may not know: [glossary](lessons/README.md#words-used-here). Found something wrong or missing? [Tell us](CONTRIBUTING.md).
 
-## Things you can say
-
-- **"Check my project."** Reads your project and its AI setup and gives one ranked page of what drifted. Changes nothing.
+**Things you can say:** "Check my project." reads your project and its AI setup and gives one ranked page of what drifted. It changes nothing.
 
 Real cases, before and after: [examples/](examples/README.md).
-
-**Does the guide change what the agent does?** We tested it in 1,364 runs across Claude Code, Codex and Gemini, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: a messy project with stale or contradicting instructions lowered scores in every tool, and adding more rules didn't fix it. How strictly an agent follows a stale line in the rules file depends on the model, so test yours. Details, limits and every transcript: [evals/FINDINGS.md](evals/FINDINGS.md).
 
 You can install the checkup separately if you want to use its shortcut in other projects. [Lesson 2](lessons/02-blind-review.md) explains when to ask for a fresh review. Copy-paste briefs are in [prompts/](prompts/) and optional examples are in [templates/](templates/).
 

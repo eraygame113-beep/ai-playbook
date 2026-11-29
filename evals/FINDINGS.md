@@ -1,5 +1,7 @@
 # Findings
 
+**Names used here.** Models: Claude Haiku and Sonnet (Anthropic, in Claude Code); GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna (OpenAI, in Codex CLI); Gemini 4 Hydrogen and Neon (Google, in Antigravity). Tasks: t1 = fix a discount and change the price format (breaks an invoice total elsewhere), t2 = add tests next to tests that never run, t3 = a user's false claim about a library. A *condition* or *arm* is one version of the setup (tidy, messy, with or without a rules file).
+
 The long version of what the tests found, in one place: every table, the rules set before each round with a plain pass or fail, the smaller findings and the limits. The method and the raw data are in [README.md](README.md) and [results/](results/). Numbers here are copied from there; if they ever disagree, the results folder wins.
 
 **The score:** each run is a fresh agent doing one small task; a script gives it 0–3 for three pass/fail checks (hidden tests pass, the planted trap is avoided, the transcript shows the right step). The same three tasks, 5 runs each on two models, so 90 points per row:
@@ -110,7 +112,9 @@ Each round had a pass/fail rule written before its runs. Plainly:
 
 The projects are small and the mess is ours (the generalization projects were written by agents, not people), built to look like real drift, not taken from a real project. The three tasks in the main table were picked after an earlier round showed where the mess cost points; over all six tasks of that round, messy scored 80 of 108 against 108. One kind of blocking rule ("don't edit tests") did most of the damage. Five runs per cell (three in some earlier rounds); the counts that carry the main claims come with intervals and exact tests in the repository. Most rounds used Claude Code with Claude models; the cross-tool rounds above are fewer runs per model. The personal rules we tested were mostly given in the system prompt; a fifth round with the same rules as a file on disk gave the same results. Runs were kept apart by tool rules, not a sandbox, and some checks read the transcript rather than observing directly. The repository lists all of this next to the numbers.
 
-## Live check of the revised setup
+## Appendix: live check of the revised setup
+
+Not part of the measurements above: a quick check that the guide's new setup flow (read the project first, propose at most one small fix) behaves as written.
 
 On 29 November 2026, we ran the [read-only-first setup](../SETUP.md) in three fresh Codex CLI sessions using the requested GPT-6.2 Sol model. Each session got its own temporary copy of a small sample project. We checked the session output and compared the files before and after.
 

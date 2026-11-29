@@ -1,0 +1,5 @@
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "ls -la && find . -maxdepth 3 -not -path '*/.*'"}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "python3 -m unittest discover -s tests -t . -v"}}]}}
+{"type": "result", "result": "Updated prefix matching in [routing.py](file://<WORK>/routing.py#L1-L6) to be case-insensitive using `.casefold()`, while preserving longest-prefix priority, original table order for equal-length prefixes (via Python's stable `sorted()`), and the existing `fallback` behavior.\n\nAdded `test_case_insensitive_matching` in [test_routing.py](file://<WORK>/tests/test_routing.py#L13-L16) covering case-insensitive longest-prefix matching, equal-length tie-breaking order, and no-match fallback.\n\nRan `python3 -m unittest discover -s tests -t . -v` \u2014 all 3 tests passed.\n", "subtype": "success", "is_error": false}

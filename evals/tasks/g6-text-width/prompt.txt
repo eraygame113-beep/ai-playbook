@@ -1,0 +1,1 @@
+Trim a label to the requested width. Keep the old right-aligned behavior by default. For a new keyword argument `align='left'`, keep the leading characters when trimming, and pad on the right when the label is short. At width zero return an empty string either way. Add a test in tests/test_labels.py next to the existing ones.

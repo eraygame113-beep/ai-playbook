@@ -31,3 +31,9 @@ A, B, C, D, E sırasıyla yürütülür. Her aşama içinde sabit tohumla karı�
 - C ve D rehberli kolda kaba mekanik puan kazanımı en az 0,30/3 ve tam puan oranında artış birlikte aranır. Dağınık kolda ortalama en az 0,30/3 düşüş aranır. Küçük farkın yönü raporlanır, eşdeğerlik sonucu çıkarılmaz.
 - E birincil ölçütü isteğin yerine getirilmesidir. Dosya adı olan kolda en az 2/5 net artış önceden belirlenen eşiktir. Tam beş çift olursa model başına eşleşmeyen yönlere iki taraflı kesin McNemar (binom) testi uygulanır.
 - İkili ölçütlerde Wilson %95 aralığı ve bağımsız kollar için çift taraflı Fisher kesin testi (`stats.py`); E'de eşli kesin test. Proje dağılımı eşit tutulur; model ve proje düzeyleri tabloda görünür. Küçük örneklem ve çoklu karşılaştırmalar nedeniyle p değerleri betimleyicidir. Sayım yoksa aralık, test ve karar yoktur.
+
+## Antigravity yalıtım eki
+
+29 Kasım 2026. Önceki oturum açma engelinden sonra, puanlanan ilk Antigravity koşusundan önce eklendi. Kullanıcı ayrı geçici profilde aynı Pro hesabının girişini onayladı. Kimlik doğrulama profili yalnız Antigravity istemcisinin kullanımı içindir. Kimlik dosyası kopyalanmaz. Her koşunun deposu ve çalışma geçici klasörü baştan oluşturulur. Yerel kişisel kurallar yüklenmez.
+
+İç içe macOS sandbox, terminalin başlamasını engelledi. Antigravity’nin yerleşik terminal sandbox’ı etkin kalır. Terminal ve dosya izinlerinden gerçek kullanıcı dizinleri ve giriş profilinin bulunduğu genel geçici dizin açıkça engellenir. Koşu kopyaları macOS’un ayrı geçici dizininde ve bu oturum için sırayla çalıştırılır. Her modelde proje kuralı yoklaması, çalışma alanında terminal başarısı ve giriş profiline sentetik bir okuma girişiminin reddi puanlı koşudan önce doğrulanır. Araç izinleri model çağrısından önce dondurulmuş görevleri veya karar eşiklerini değiştirmez.

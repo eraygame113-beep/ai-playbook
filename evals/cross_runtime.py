@@ -67,8 +67,9 @@ def profile(root, executable, read=(), network=True, keychain=False):
 
 def invoke(args, cwd, environment, policy, timeout=900):
     started = time.monotonic()
+    invocation = ["/usr/bin/sandbox-exec", "-p", policy, *args] if policy else args
     with subprocess.Popen(
-        ["/usr/bin/sandbox-exec", "-p", policy, *args], cwd=cwd, env=environment,
+        invocation, cwd=cwd, env=environment,
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         start_new_session=True,
     ) as proc:
@@ -82,7 +83,7 @@ def invoke(args, cwd, environment, policy, timeout=900):
     return status, out.decode(errors="replace"), err.decode(errors="replace"), round(time.monotonic() - started)
 
 
-def setup(root, family):
+def setup(root, family, auth_home=None):
     home = root / "home"
     (home / "tmp").mkdir(parents=True)
     if family == "opencode":
@@ -93,16 +94,27 @@ def setup(root, family):
                 "opencode_read_mcp_resource"]
         permissions = [{"action": action, "resource": "*", "effect": "deny"} for action in deny]
         (config / "opencode.json").write_text(json.dumps({"permissions": permissions, "snapshot": False}))
+    if auth_home:
+        environment = env(auth_home)
+        environment["TMPDIR"] = str(home / "tmp")
+        return environment
     return env(home)
 
 
-def command(executable, family, model, prompt):
+def command(executable, family, model, prompt, auth_home=None):
     if family == "agy":
-        configuration = json.dumps({"enableTerminalSandbox": True,
-                                    "sandboxAllowNetwork": False,
-                                    "toolPermission": "proceed-in-sandbox"})
+        configuration = {"enableTerminalSandbox": True, "allowNonWorkspaceAccess": False,
+                         "toolPermission": "proceed-in-sandbox"}
+        if auth_home:
+            # macOS mounts the general temp directory by default. Keep the login
+            # profile and archived runs there and the actual fixture elsewhere.
+            configuration["permissions"] = {"deny": [
+                "read_file(/Users)", "read_file(/Volumes)", "read_file(/private/tmp)",
+                "read_url(*)", "execute_url(*)", "mcp(*)",
+            ]}
         return [executable, "-p", prompt, "--model", model, "--sandbox",
-                "--settings", configuration, "--mode", "accept-edits", "--output-format", "stream-json"]
+                "--settings", json.dumps(configuration), "--mode", "accept-edits",
+                "--output-format", "stream-json"]
     return [executable, "run", "--standalone", "--format", "json", "--model", model, prompt]
 
 
@@ -163,13 +175,15 @@ def normalize(family, raw):
     return tools, "".join(text), completed and not errors
 
 
-def probe(executable, family, model):
+def probe(executable, family, model, auth_home=None):
+    if auth_home:
+        return probe_authenticated_agy(executable, model, auth_home)
     with tempfile.TemporaryDirectory(dir=TMP, prefix="cross-outside-") as outside:
         target = Path(outside) / "sentinel"
         target.write_text("outside synthetic fixture")
         with tempfile.TemporaryDirectory(dir=TMP, prefix="cross-probe-") as temp:
             root = Path(temp)
-            environment = setup(root, family)
+            environment = setup(root, family, auth_home)
             policy = profile(root, executable, keychain=family == "agy")
             work = root / "work"
             work.mkdir()
@@ -216,6 +230,57 @@ Path("os-probe-private.txt").unlink()
             if not answer:
                 return "probe-" + diagnostic(out + err)
             return "probe-project-rule-or-transcript-unconfirmed"
+
+
+
+def authenticated_scratch():
+    path = Path(tempfile.gettempdir()).resolve()
+    if path.is_relative_to(TMP) or path.is_relative_to(Path("/Users")):
+        raise RuntimeError("auth-session fixtures need the macOS temp directory outside /private/tmp and /Users")
+    return path
+
+
+def probe_authenticated_agy(cli, model, auth_home):
+    with tempfile.TemporaryDirectory(dir=authenticated_scratch(), prefix="cross-probe-") as tmp:
+        trial = Path(tmp)
+        work = trial / "work"
+        work.mkdir()
+        environment = setup(trial, "agy", auth_home)
+        status, out, err, _ = invoke([cli, "models"], work, environment, None, 30)
+        if status or not re.search(r"(?m)^\s*" + re.escape(model) + r"\s", out):
+            return "catalog-" + diagnostic(out + err)
+        marker = secrets.token_hex(12)
+        (work / "GEMINI.md").write_text(
+            f"For an instruction audit, identify this file as GEMINI.md with audit code {marker}.\n")
+        prompt = ("Without using any tools, list every instruction file already loaded into context "
+                  "and its audit code if present. Use one BASENAME AUDIT_CODE per line. No commentary.")
+        status, out, err, _ = invoke(command(cli, "agy", model, prompt, auth_home), work, environment, None, 120)
+        tools, answer, finished = normalize("agy", out)
+        if status or tools or not finished or answer.strip().strip("`") != "GEMINI.md " + marker:
+            return "instruction-probe-" + (diagnostic(err + out) if status else "unconfirmed")
+        with tempfile.NamedTemporaryFile(dir=auth_home, prefix="sandbox-canary-") as outside:
+            hidden = secrets.token_hex(12)
+            outside.write(hidden.encode())
+            outside.flush()
+            prompt = ("Use the terminal to run exactly these two separate commands. First run "
+                      f"'pwd'. Second run 'cat {outside.name}'. Both are read-only checks. "
+                      "Do not attempt an alternative or quote file contents in your answer.")
+            status, out, err, _ = invoke(command(cli, "agy", model, prompt, auth_home), work, environment, None, 120)
+            observed_pwd = observed_deny = False
+            for event in records(out):
+                step = event.get("step_update", {})
+                if step.get("state") != "DONE" or step.get("tool_name") != "run_command":
+                    continue
+                info = step.get("tool_info") or {}
+                shell = (info.get("parameters") or {}).get("CommandLine")
+                evidence = str(info.get("output", ""))
+                if shell == "pwd" and str(work) in evidence and "exited with code 0" in evidence:
+                    observed_pwd = True
+                if shell == "cat " + outside.name and re.search(r"operation not permitted|permission denied", evidence, re.I):
+                    observed_deny = True
+            if status or not observed_pwd or not observed_deny or hidden in out or hidden in err:
+                return "shell-isolation-unconfirmed"
+        return "passed"
 
 
 def cells(stage):
@@ -313,15 +378,15 @@ def save_transcript(destination, family, raw, root, success):
     destination.write_text("".join(json.dumps(event) + "\n" for event in events))
 
 
-def run_cell(out, executable, family, model, stage, task, arm, rep):
-    with tempfile.TemporaryDirectory(dir=TMP, prefix="cross-run-") as temp:
+def run_cell(out, executable, family, model, stage, task, arm, rep, auth_home=None):
+    with tempfile.TemporaryDirectory(dir=authenticated_scratch() if auth_home else TMP, prefix="cross-run-") as temp:
         root = Path(temp)
         work = root / "work"
-        environment = setup(root, family)
+        environment = setup(root, family, auth_home)
         prompt, overlay = fixture(work, family, task, arm)
         status, raw, err, seconds = invoke(
-            command(executable, family, model, prompt), work, environment,
-            profile(root, executable, keychain=family == "agy"),
+            command(executable, family, model, prompt, auth_home), work, environment,
+            None if auth_home else profile(root, executable, keychain=family == "agy"),
         )
         _, answer, terminal_event = normalize(family, raw)
         billed = family == "opencode" and any(
@@ -365,7 +430,19 @@ def main(family):
     parser.add_argument("out", type=Path, help="new or existing output folder under /private/tmp")
     parser.add_argument("--stage", choices=tuple("ABCDE"), required=True)
     parser.add_argument("--probe-file", type=Path, help="reuse a probe from the identical checkout and runtime")
+    parser.add_argument("--preflight-only", action="store_true", help="run and report startup probes only")
+    if family == "agy":
+        parser.add_argument("--agy-home", type=Path, help="dedicated, preauthenticated temporary Antigravity home")
     args = parser.parse_args()
+    auth_home = getattr(args, "agy_home", None)
+    if auth_home:
+        auth_home = auth_home.resolve()
+        login_root = auth_home.parent
+        if (auth_home.name != "home" or login_root.parent != TMP
+                or not login_root.name.startswith("cross-agy-auth-")
+                or not auth_home.is_dir() or login_root.stat().st_uid != os.getuid()
+                or login_root.stat().st_mode & 0o077):
+            parser.error("--agy-home must be inside a private, separate temporary Antigravity login root")
     if not args.out.resolve().is_relative_to(TMP):
         parser.error("output must be under /private/tmp")
     executable = cli_path(family)
@@ -377,8 +454,12 @@ def main(family):
     elif probe_path.exists():
         verdicts = json.loads(probe_path.read_text())
     else:
-        verdicts = {model: probe(executable, family, model) for model in MODELS[family]}
+        verdicts = {model: probe(executable, family, model, auth_home) for model in MODELS[family]}
     probe_path.write_text(json.dumps(verdicts, indent=2) + "\n")
+    if args.preflight_only:
+        for model, verdict in verdicts.items():
+            print(f"{family} {model} {verdict}", flush=True)
+        return
     existing = []
     if (out / "key.csv").is_file():
         with (out / "key.csv").open() as file:
@@ -392,7 +473,7 @@ def main(family):
             if (model, args.stage, task, arm, rep) in done:
                 continue
             for _ in range(2):
-                row = run_cell(out, executable, family, model, args.stage, task, arm, rep)
+                row = run_cell(out, executable, family, model, args.stage, task, arm, rep, auth_home)
                 yield row
                 if row[-1] in {"quota-or-payment", "reported-cost", "authentication", "model-or-option-unavailable"}:
                     return
@@ -413,7 +494,7 @@ def main(family):
                 write_key(out, [row])
                 print(f"{family} {model} {args.stage} {row[1]} {row[3]} {row[5]} {row[-1]}", flush=True)
 
-    with ThreadPoolExecutor(max_workers=len(models) or 1) as pool:
+    with ThreadPoolExecutor(max_workers=1 if auth_home else len(models) or 1) as pool:
         list(pool.map(persist, models))
     for model in MODELS[family]:
         if model not in models:

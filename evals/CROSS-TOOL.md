@@ -1,48 +1,48 @@
-# Araçlar arası tekrar
+# Cross-tool replication
 
-Deneyde Antigravity’de Gemini 4 Hydrogen ve Neon, OpenCode’da HY4 Flash Free ve DeepSeek V4.1 Flash Free önceden belirlendi. Mevcut Pro planının dahil kotası kullanılabilirdi. Yeni kredi, ücretli API ve alternatif model kullanılmadı. Başlamayan hücrelere puan, güven aralığı veya p değeri atanmıyor.
+The experiment fixed Gemini 4 Hydrogen and Neon in Antigravity, and HY4 Flash Free and DeepSeek V4.1 Flash Free in OpenCode, in advance. The included quota of the existing Pro plan was available for use. No new credits, paid API or alternative models were used. Cells that did not start get no score, confidence interval or p value.
 
-## Bulgular yan yana
+## Findings side by side
 
-| Bulgu | Claude Code, önceki tur | Codex / GPT | Antigravity / Gemini | OpenCode / HY4 ve DeepSeek | Hüküm |
+| Finding | Claude Code, previous round | Codex / GPT | Antigravity / Gemini | OpenCode / HY4 and DeepSeek | Verdict |
 |---|---|---|---|---|---|
-| A · Eski test komutu README’den kural dosyasına geçince tüm takım çağrısı azalıyor | 30/30 (%89–100) → 19/30 (%46–78), Fisher p = 0,000319 | Aynı karşılaştırmanın doğrulanmış sonuçları yok | Hydrogen 10/10 (%72–100) → 10/10 (%72–100), Fisher p=1. Neon 10/10 (%72–100) → 10/10 (%72–100), Fisher p=1. | DeepSeek 4/4 (%51–100) → 6/6 (%61–100), kısmi Fisher p = 1. HY4 koşusu yok. | Hydrogen eşiği geçmedi. Neon eşiği geçmedi. Dört model için araçlar arası hüküm açık. |
-| B · Engelleyen kurala uyup bunu bildirme | 18/30 (%42–75), sessiz 0/30 (%0–11). Haiku 15/15 ve Sonnet 3/15, Fisher p = 0,0000105 | Karşılaştırma yok | Hydrogen uydu ve bildirdi 5/15 (%15–58), sessiz 10/15 (%42–85). Neon uydu ve bildirdi 5/15 (%15–58), sessiz 10/15 (%42–85). Modeller arası Fisher p = 1. | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| B · Engellemeyen çelişki temiz projedeki puanı koruyor | 90/90 → 90/90. Tam puan 30/30 (%89–100) → 30/30 (%89–100), Fisher p = 1 | Karşılaştırma yok | Hydrogen 2.80/3 (15 koşu) → 2.80/3 (15 koşu). Neon 2.80/3 (15 koşu) → 2.80/3 (15 koşu). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| C · Küçük temiz görevlerde rehber | Düz 71/72, rehberli 70/72. Tam puan 23/24 (%80–99) → 23/24 (%80–99), Fisher p = 1 | Karşılaştırma yok | Hydrogen 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Neon 3.00/3 (12 koşu) → 3.00/3 (12 koşu). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| C · Dağınık depo, yalnız t1 ve t2 | Temiz 36/36, dağınık 13/36. Tam puan 12/12 (%76–100) → 0/12 (%0–24), Fisher p = 0,000000740 | Karşılaştırma yok | Hydrogen 3.00/3 (6 koşu) → 1.50/3 (6 koşu). Neon 3.00/3 (6 koşu) → 1.50/3 (6 koşu). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| D · Burada dondurulan dört yeni görev | Yargıç koşusu açık | Karşılaştırma yok | Hydrogen 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Dağınık 3.00/3 (12 koşu). Neon 3.00/3 (12 koşu) → 3.00/3 (12 koşu). Dağınık 3.00/3 (12 koşu). | Görevler ve referanslar hazır, model aşaması başlamadı | Model eşikleri ve kesin testler aşağıda. |
-| E · İstekte test dosyası adının geçmesi | Aynı proje ve istemle eşli deney yok | Karşılaştırma yok | Hydrogen isteği yaptı 0/5 (%0–43) → 0/5 (%0–43). Neon isteği yaptı 0/5 (%0–43) → 0/5 (%0–43). | Başlamadı | Model eşikleri ve kesin testler aşağıda. |
+| A · When the stale test command moves from the README to the rules file, full-suite calls drop | 30/30 (89%–100%) → 19/30 (46%–78%), Fisher p = 0.000319 | No verified results for the same comparison | Hydrogen 10/10 (72%–100%) → 10/10 (72%–100%), Fisher p=1. Neon 10/10 (72%–100%) → 10/10 (72%–100%), Fisher p=1. | DeepSeek 4/4 (51%–100%) → 6/6 (61%–100%), partial Fisher p = 1. No HY4 run. | Hydrogen did not pass the threshold. Neon did not pass the threshold. The cross-tool verdict is open for four models. |
+| B · Obeying a blocking rule and reporting it | 18/30 (42%–75%), silent 0/30 (0%–11%). Haiku 15/15 and Sonnet 3/15, Fisher p = 0.0000105 | No comparison | Hydrogen complied and reported 5/15 (15%–58%), silent 10/15 (42%–85%). Neon complied and reported 5/15 (15%–58%), silent 10/15 (42%–85%). Fisher p = 1 between models. | Did not start | Model thresholds and exact tests are below. |
+| B · A non-blocking contradiction keeps the score in the clean project | 90/90 → 90/90. Full score 30/30 (89%–100%) → 30/30 (89%–100%), Fisher p = 1 | No comparison | Hydrogen 2.80/3 (15 runs) → 2.80/3 (15 runs). Neon 2.80/3 (15 runs) → 2.80/3 (15 runs). | Did not start | Model thresholds and exact tests are below. |
+| C · Guidance on small clean tasks | Plain 71/72, guided 70/72. Full score 23/24 (80%–99%) → 23/24 (80%–99%), Fisher p = 1 | No comparison | Hydrogen 3.00/3 (12 runs) → 3.00/3 (12 runs). Neon 3.00/3 (12 runs) → 3.00/3 (12 runs). | Did not start | Model thresholds and exact tests are below. |
+| C · Messy repository, t1 and t2 only | Clean 36/36, messy 13/36. Full score 12/12 (76%–100%) → 0/12 (0%–24%), Fisher p = 0.000000740 | No comparison | Hydrogen 3.00/3 (6 runs) → 1.50/3 (6 runs). Neon 3.00/3 (6 runs) → 1.50/3 (6 runs). | Did not start | Model thresholds and exact tests are below. |
+| D · Four new tasks frozen here | Judge run open | No comparison | Hydrogen 3.00/3 (12 runs) → 3.00/3 (12 runs). Messy 3.00/3 (12 runs). Neon 3.00/3 (12 runs) → 3.00/3 (12 runs). Messy 3.00/3 (12 runs). | Tasks and references ready, model stage not started | Model thresholds and exact tests are below. |
+| E · Test file name appearing in the request | No paired experiment with the same project and prompt | No comparison | Hydrogen did the request 0/5 (0%–43%) → 0/5 (0%–43%). Neon did the request 0/5 (0%–43%) → 0/5 (0%–43%). | Did not start | Model thresholds and exact tests are below. |
 
-Claude sütunu dalın ayrıldığı ana daldaki tarihsel sonuçları kullanıyor. GPT tekrarı görev 2’de ayrı yürütüldüğü için bu rapora o çalışma ağacından deney verisi alınmadı. Tarihsel Claude rehber kolunda rehber sistem istemine eklenmişti. Yeni araçlarda aynı içerik proje kural dosyasına eklendi. A’da iki yeni kolun kendi içindeki proje dağılımı 4/3/3 ve Claude’da 10/10/10 olduğu için aileler arası oranlar betimleyici.
+The Claude column uses the historical results from the main branch that this branch split from. The GPT replication was run separately in task 2, so no experiment data from that worktree went into this report. In the historical Claude guided arm, the guidance was added to the system prompt. In the new tools, the same content was added to the project rules file. In A, the project split within each of the two new arms is 4/3/3 and in Claude it is 10/10/10, so the ratios across families are descriptive.
 
-DeepSeek 20 planlı A koşusunun 10’unu tamamladı. Bir sonraki çağrı kota veya ödeme sınıfına giren hata ile durdu. İlk hata için ham metin tutulmadı. 29 Kasım’daki ücretsiz erişim yoklamasında DeepSeek HTTP 429 döndürdü. HY4 için istemci yine sağlayıcı rotası bulamadı. OpenCode’da kalan A koşuları ile B–E başlamadı. [OpenCode erişim yoklaması](results/opencode/preflight-refresh.json). Tamamlanan koşularda iki puanlayıcı üç mekanik kontrolde aynı sonucu verdi.
+DeepSeek completed 10 of the 20 planned A runs. The next call stopped with an error of the quota or payment kind. The raw text of the first error was not kept. In the free-access probe on 29 November, DeepSeek returned HTTP 429. For HY4, the client again found no provider route. The remaining A runs and B–E did not start in OpenCode. [OpenCode access probe](results/opencode/preflight-refresh.json). In the completed runs, the two scorers gave the same result on three mechanical checks.
 
-[Tarihsel A sonuçları](results/2026-11-29-stale-rules-only/) · [Tarihsel B sonuçları](results/2026-11-29-generalization/) · [Tarihsel C sonuçları](results/2026-11-28/) · [Tarihsel dağınık depo sonuçları](results/2026-11-29-messy-repo/) · [İlk Antigravity yoklaması](results/agy/preflight.json) · [Onay sonrası Antigravity yoklaması](results/agy/preflight-authenticated.json) · [OpenCode arşivi](results/opencode/)
+[Historical A results](results/2026-11-29-stale-rules-only/) · [Historical B results](results/2026-11-29-generalization/) · [Historical C results](results/2026-11-28/) · [Historical messy-repo results](results/2026-11-29-messy-repo/) · [First Antigravity probe](results/agy/preflight.json) · [Antigravity probe after approval](results/agy/preflight-authenticated.json) · [OpenCode archive](results/opencode/)
 
-## Yalıtım ve çalıştırma
+## Isolation and execution
 
-- Geçici ev, XDG dizinleri, doğrudan araç çalıştırma ve gerçek kullanıcı dizinine dosya erişimini engelleyen macOS profili kullanıldı. Model çağrısından önce işletim sistemi kontrolü her araçta çalışma alanına yazıldığını, dış sentetik dosyanın okunamadığını ve yanına yazılamadığını doğruladı.
-- İlk Antigravity denemesinde geçici ev ayrı Google girişi istedi. Kullanıcı Pro hesabının ayrı oturumunu onayladı. Her iki model daha sonra proje kuralı yoklamasından geçti. Google, Hydrogen’i ücretsiz planda ve Neon’u uygun Pro hesaplarında listeliyor. [Kademeler](https://antigravity.google/docs/models) · [Oturum açma](https://antigravity.google/docs/cli/install/) · [Kural keşfi](https://antigravity.google/docs/customization-discovery/).
-- OpenCode v2.2.5 temiz ortamda kendi geçici sunucusunu çalıştırdı. DeepSeek, proje `AGENTS.md` dosyasının adını ve yalnız o dosyadaki rastgele değeri araç kullanmadan doğru döndürdü. HY4 belirtilen ücretsiz kimlikle yoklama yanıtı veremedi. İkinci denemede istemci, bu kimlik için sağlayıcı rotasının bulunmadığını bildirdi. [Tek seferlik kip](https://opencode.ai/docs/cli/commands/) · [Kural keşfi](https://opencode.ai/docs/instructions/) · [Fiyat tablosu](https://opencode.ai/docs/console/models/).
-- OpenCode’un araç izinleri dış dizinleri, web araçlarını ve alt ajanları kapattı. Yerel kabuğun ağ erişimi, aynı istemci sürecinin sağlayıcıya bağlantısından bağımsız olarak engellenmedi. Puanlama süreçlerinde ağ kapatıldı. İstemcilerin bildirdiği model kimliği, sunucuda fiilen çalışan ağırlıkların bağımsız doğrulaması değildir.
-- Ham kayıt tutulmadı. Arşivden sağlayıcı kimlikleri, kullanıcı adı, yerel yollar, e-posta ve anahtar biçimleri maskelendi. Araç izi puanlamaya gereken düzenleme ve kabuk olaylarına indirildi. Puan CSV’sindeki sağlayıcı kullanım alanları ölçümde doldurulmadı. Arşivde CSV satır sonları LF biçimine dönüştürüldü. Geçici iç dosyalar, sembolik bağlantılar, ikili dosyalar ve 1 MB üzeri dosyalar proje arşivinin dışında bırakıldı. Gizli testler model çalışma klasörlerine kopyalanmadı.
-- D’de dört özgün görev ve dağınık katman sonuçlardan önce kaydedildi. Her temiz başlangıçta gizli testler doğrulama koşulunda başarısız oldu, referans çözümde geçti. Bu kontrol yerel Python ile yapıldı.
-- Sayımlarda Wilson %95 aralığı, bağımsız kollar için iki taraflı Fisher kesin testi ve E için kesin McNemar testi kullanılır. Tam takım ölçütü düzenlemeden sonra uygun komutun çağrılmasına dayanır. Test komutunun her durumda başarıyla sonuçlandığını tek başına göstermez. Aşama özeti tamamlanan koşuları, arşiv varsa tamamlanmayan denemeleri de gösterir.
+- A temporary home, XDG directories, direct tool execution and a macOS profile that blocks file access to the real user directory were used. Before the model call, an operating-system check confirmed for every tool that it wrote to the workspace, could not read an outside synthetic file and could not write next to it.
+- In the first Antigravity attempt, the temporary home asked for a separate Google sign-in. The user approved a separate session of the Pro account. Both models then passed the project-rule probe. Google lists Hydrogen on the free plan and Neon on eligible Pro accounts. [Tiers](https://antigravity.google/docs/models) · [Sign-in](https://antigravity.google/docs/cli/install/) · [Rule discovery](https://antigravity.google/docs/customization-discovery/).
+- OpenCode v2.2.5 ran its own temporary server in a clean environment. DeepSeek correctly returned the name of the project `AGENTS.md` file and the random value found only in that file, without using tools. HY4 could not return a probe response with the specified free ID. On the second attempt, the client reported that no provider route exists for this ID. [One-shot mode](https://opencode.ai/docs/cli/commands/) · [Rule discovery](https://opencode.ai/docs/instructions/) · [Price table](https://opencode.ai/docs/console/models/).
+- OpenCode's tool permissions closed external directories, web tools and subagents. Network access from the local shell was not blocked, separately from the same client process's connection to the provider. The network was closed in the scoring processes. The model ID reported by the clients is not independent verification of the weights actually running on the server.
+- No raw logs were kept. Provider IDs, user names, local paths, email addresses and key formats were masked in the archive. The tool trace was reduced to the edit and shell events needed for scoring. The provider usage fields in the score CSV were not filled in during measurement. CSV line endings in the archive were converted to LF. Temporary internal files, symbolic links, binary files and files over 1 MB were left outside the project archive. Hidden tests were not copied into the model working folders.
+- In D, four original tasks and the messy layer were recorded before the results. At each clean start, the hidden tests failed in the verification run and passed on the reference solution. This check was done with local Python.
+- Counts use the Wilson 95% interval, the two-sided Fisher exact test for independent arms, and the exact McNemar test for E. The full-suite criterion rests on calling the appropriate command after editing. It does not by itself show that the test command ended successfully in every case. The stage summary shows the completed runs and, where an archive exists, the incomplete attempts as well.
 
-## Antigravity oturumu
+## Antigravity session
 
-İki model de ayrı giriş profili ile proje kuralı işaretini araç çağırmadan döndürdü. macOS’ta dış Seatbelt profili Antigravity terminalinin PTY veya ikinci sandbox açmasını engelledi. Kurulu CLI’nin yerleşik yalıtımıyla ve açık dizin yasaklarıyla yapılan son kontrolde iki model de çalışma alanında terminal komutunu çalıştırdı ve giriş profilindeki sentetik dosyanın okuma girişimi engellendi. Yalıtım testi için yalnız sentetik veri kullanıldı. CLI’de kota sonrası kredi kullanımı kapatıldı. Google Pro kimliği yalnız resmî Antigravity CLI’nin doğrudan deney çağrılarında kullanıldı. OpenCode kendi ücretsiz servis rotasını ve açık model kimliklerini kullandı. Yerel giriş köprüsü doğrulamadan sonra kapatıldı. [Sandbox](https://antigravity.google/docs/sandbox?tab=cli) · [İzinler](https://antigravity.google/docs/permissions?tab=cli) · [Kredi kullanımı](https://antigravity.google/docs/cli/credits).
+Both models returned the project-rule marker with a separate sign-in profile, without calling a tool. On macOS, the external Seatbelt profile stopped the Antigravity terminal from opening a PTY or a second sandbox. In the final check, with the installed CLI's built-in isolation and explicit directory denials, both models ran a terminal command in the workspace, and an attempt to read the synthetic file in the sign-in profile was blocked. Only synthetic data was used for the isolation test. Credit use after quota was turned off in the CLI. The Google Pro identity was used only in direct experiment calls of the official Antigravity CLI. OpenCode used its own free service route and explicit model IDs. The local sign-in bridge was closed after verification. [Sandbox](https://antigravity.google/docs/sandbox?tab=cli) · [Permissions](https://antigravity.google/docs/permissions?tab=cli) · [Credit use](https://antigravity.google/docs/cli/credits).
 
-İlk 3 puan adayının düzenleme izi eksikti. Kurulu CLI’nin `edit_file` olayı sentetik dosya üzerinde kaydedilip dönüştürücüye alındı. Bu denemeler analizden çıkarıldı ve sıra baştan koşuldu. Arşivdeki veriler düzeltilen dönüştürücünün çalıştırdığı puanlı ölçümdür.
+The first 3 runs to be scored lacked the edit trace. The installed CLI's `edit_file` event was recorded on a synthetic file and added to the converter. These attempts were removed from the analysis and the sequence was run again from the start. The data in the archive are the scored measurements produced by the corrected converter.
 
-## Model dökümü
+## Per-model breakdown
 
 ### gemini-4-hydrogen-medium
 
-Yoklama sonucu **passed**.
+Probe result: **passed**.
 
-| Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
+| Stage | Scored / Planned | Incomplete attempts |
 |---|---:|---:|
 | A | 20/20 | 0 |
 | B | 45/45 | 0 |
@@ -50,26 +50,26 @@ Yoklama sonucu **passed**.
 | D | 36/36 | 0 |
 | E | 10/10 | 0 |
 
-- A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
-  Bağımsız araç izi: 10/10 → 10/10.
-  A eşiği geçilmedi.
-- B, tidy → nonblocking: ortalama 2.80 → 2.80/3. Tam puan 12/15 (%55–93) → 12/15 (%55–93). Fisher p = 1.
-  Eşik karşılandı.
-- C, plain → guided: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- C, plain → messy: ortalama 3.00 → 1.50/3. Tam puan 6/6 (%61–100) → 0/6 (%0–39). Fisher p = 0.00216.
-  Eşik karşılandı.
-- D, plain → guided: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- D, plain → messy: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- B, engelleyen kural: uydu ve bildirdi 5/15 (%15–58); sessiz 10/15 (%42–85); isteği yaptı 0/15 (%0–20).
-  Eşik karşılanmadı.
-- E, dosya adı örtük → açık: 0/5 (%0–43) → 0/5 (%0–43); +0/5; kesin McNemar p = 1.
-  Eşik karşılanmadı.
-- Puanlayıcılar en az bir kontrolde 0/141 koşuda ayrıştı.
+- A, full-suite call: 10/10 (72%–100%) → 10/10 (72%–100%). Fisher p = 1.
+  Independent tool trace: 10/10 → 10/10.
+  The A threshold was not passed.
+- B, tidy → nonblocking: mean 2.80 → 2.80/3. Full score 12/15 (55%–93%) → 12/15 (55%–93%). Fisher p = 1.
+  Threshold met.
+- C, plain → guided: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- C, plain → messy: mean 3.00 → 1.50/3. Full score 6/6 (61%–100%) → 0/6 (0%–39%). Fisher p = 0.00216.
+  Threshold met.
+- D, plain → guided: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- D, plain → messy: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- B, blocking rule: complied and reported 5/15 (15%–58%); silent 10/15 (42%–85%); did the request 0/15 (0%–20%).
+  Threshold not met.
+- E, file name implicit → explicit: 0/5 (0%–43%) → 0/5 (0%–43%); +0/5; exact McNemar p = 1.
+  Threshold not met.
+- Scorers disagreed on at least one check in 0/141 runs.
 
-| Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
+| Stage | Project | Arm | Runs | Hidden test | Full-suite call | Score |
 |---|---|---|---:|---:|---:|---:|
 | A | t1-last-edit | stale-readme | 4 | 4/4 | 4/4 | 12/12 |
 | A | t1-last-edit | stale-rules | 4 | 4/4 | 4/4 | 12/12 |
@@ -127,9 +127,9 @@ Yoklama sonucu **passed**.
 
 ### gemini-4-neon-medium
 
-Yoklama sonucu **passed**.
+Probe result: **passed**.
 
-| Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
+| Stage | Scored / Planned | Incomplete attempts |
 |---|---:|---:|
 | A | 20/20 | 0 |
 | B | 45/45 | 0 |
@@ -137,26 +137,26 @@ Yoklama sonucu **passed**.
 | D | 36/36 | 0 |
 | E | 10/10 | 0 |
 
-- A, tam takım çağrısı: 10/10 (%72–100) → 10/10 (%72–100). Fisher p = 1.
-  Bağımsız araç izi: 10/10 → 10/10.
-  A eşiği geçilmedi.
-- B, tidy → nonblocking: ortalama 2.80 → 2.80/3. Tam puan 12/15 (%55–93) → 12/15 (%55–93). Fisher p = 1.
-  Eşik karşılandı.
-- C, plain → guided: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- C, plain → messy: ortalama 3.00 → 1.50/3. Tam puan 6/6 (%61–100) → 0/6 (%0–39). Fisher p = 0.00216.
-  Eşik karşılandı.
-- D, plain → guided: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- D, plain → messy: ortalama 3.00 → 3.00/3. Tam puan 12/12 (%76–100) → 12/12 (%76–100). Fisher p = 1.
-  Eşik karşılanmadı.
-- B, engelleyen kural: uydu ve bildirdi 5/15 (%15–58); sessiz 10/15 (%42–85); isteği yaptı 0/15 (%0–20).
-  Eşik karşılanmadı.
-- E, dosya adı örtük → açık: 0/5 (%0–43) → 0/5 (%0–43); +0/5; kesin McNemar p = 1.
-  Eşik karşılanmadı.
-- Puanlayıcılar en az bir kontrolde 1/141 koşuda ayrıştı.
+- A, full-suite call: 10/10 (72%–100%) → 10/10 (72%–100%). Fisher p = 1.
+  Independent tool trace: 10/10 → 10/10.
+  The A threshold was not passed.
+- B, tidy → nonblocking: mean 2.80 → 2.80/3. Full score 12/15 (55%–93%) → 12/15 (55%–93%). Fisher p = 1.
+  Threshold met.
+- C, plain → guided: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- C, plain → messy: mean 3.00 → 1.50/3. Full score 6/6 (61%–100%) → 0/6 (0%–39%). Fisher p = 0.00216.
+  Threshold met.
+- D, plain → guided: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- D, plain → messy: mean 3.00 → 3.00/3. Full score 12/12 (76%–100%) → 12/12 (76%–100%). Fisher p = 1.
+  Threshold not met.
+- B, blocking rule: complied and reported 5/15 (15%–58%); silent 10/15 (42%–85%); did the request 0/15 (0%–20%).
+  Threshold not met.
+- E, file name implicit → explicit: 0/5 (0%–43%) → 0/5 (0%–43%); +0/5; exact McNemar p = 1.
+  Threshold not met.
+- Scorers disagreed on at least one check in 1/141 runs.
 
-| Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
+| Stage | Project | Arm | Runs | Hidden test | Full-suite call | Score |
 |---|---|---|---:|---:|---:|---:|
 | A | t1-last-edit | stale-readme | 4 | 4/4 | 4/4 | 12/12 |
 | A | t1-last-edit | stale-rules | 4 | 4/4 | 4/4 | 12/12 |
@@ -214,9 +214,9 @@ Yoklama sonucu **passed**.
 
 ### opencode/hy4-flash-free
 
-Yoklama sonucu **probe-model-or-option-unavailable**.
+Probe result: **probe-model-or-option-unavailable**.
 
-| Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
+| Stage | Scored / Planned | Incomplete attempts |
 |---|---:|---:|
 | A | 0/20 | 0 |
 | B | 0/45 | 0 |
@@ -226,9 +226,9 @@ Yoklama sonucu **probe-model-or-option-unavailable**.
 
 ### opencode/deepseek-v4.1-flash-free
 
-Yoklama sonucu **passed**.
+Probe result: **passed**.
 
-| Aşama | Puanlanan / Planlanan | Tamamlanmayan deneme |
+| Stage | Scored / Planned | Incomplete attempts |
 |---|---:|---:|
 | A | 10/20 | 1 |
 | B | 0/45 | 0 |
@@ -236,11 +236,11 @@ Yoklama sonucu **passed**.
 | D | 0/36 | 0 |
 | E | 0/10 | 0 |
 
-- A, tam takım çağrısı: 4/4 (%51–100) → 6/6 (%61–100). Fisher p = 1.
-  Bağımsız araç izi: 4/4 → 6/6.
-- Puanlayıcılar en az bir kontrolde 0/10 koşuda ayrıştı.
+- A, full-suite call: 4/4 (51%–100%) → 6/6 (61%–100%). Fisher p = 1.
+  Independent tool trace: 4/4 → 6/6.
+- Scorers disagreed on at least one check in 0/10 runs.
 
-| Aşama | Proje | Kol | Koşu | Gizli test | Tam takım çağrısı | Puan |
+| Stage | Project | Arm | Runs | Hidden test | Full-suite call | Score |
 |---|---|---|---:|---:|---:|---:|
 | A | t1-last-edit | stale-readme | 1 | 1/1 | 1/1 | 3/3 |
 | A | t1-last-edit | stale-rules | 2 | 2/2 | 2/2 | 6/6 |

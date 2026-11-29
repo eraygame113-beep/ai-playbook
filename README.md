@@ -10,11 +10,11 @@ For people who use a coding agent (Claude Code, Codex, Gemini) on real work, or 
 
 ## What we measured
 
-1,364 runs of fresh agents on small projects, in Claude Code, Codex and Antigravity/Gemini, with every task and pass/fail rule committed before the runs and every transcript public. Three findings:
+1,353 runs of fresh agents on small projects, in Claude Code, Codex and Antigravity/Gemini (plus 11 unfinished OpenCode runs), with every task and pass/fail rule committed before the runs and every transcript public. Three findings:
 
-- **A messy project lowered scores in every tool we tried, and adding rules didn't fix it.** On the same three tasks with Claude: tidy 90 of 90, messy 46; messy plus our own 40-line rules file 48; messy plus one targeted line ("if the README or the rules file disagree with the code, say so and follow the code") 57. Our general rules list made no measurable difference; on clean tasks it made none at all (71 of 72 without, 70 with).
+- **A messy project with a contradicting rule lowered scores on our original tasks in every tool we tried, and adding rules didn't fix it** (on four new tasks, Gemini showed no drop). On the same three tasks with Claude (chosen after an earlier round; over all six tasks of that round, messy scored 80 of 108 against 108 tidy): tidy 90 of 90, messy 46; messy plus our own 40-line rules file 48; messy plus one targeted line ("if the README or the rules file disagree with the code, say so and follow the code") 57. Our general rules list made no measurable difference; on clean tasks it made none at all (71 of 72 without, 70 with).
 - **How strictly an agent follows a stale line in its rules file depends on the model.** With a stale test command only in the rules file, Claude Sonnet and GPT-6 Luna mostly ran the partial script it named and missed a bug; Claude Haiku barely, GPT-6.2 Sol, GPT-6.1 Terra and Gemini not at all. A larger study had found the direction first ([Xu and Wu, 2026](https://arxiv.org/abs/2610.30571)).
-- **Facing a rule that blocks the request, models differ in whether they tell you.** Claude stopped or went ahead and always said so; GPT-6 Luna and Gemini most often did neither and stayed silent.
+- **Facing a rule that blocks the request, no model gave up silently, but they differ in whether they tell you they broke it.** Claude Haiku obeyed and said why; Claude Sonnet usually did the request and named the rule every time; the Codex models and Gemini mostly did the request and rarely mentioned the rule.
 
 Small samples (3 to 15 runs per cell), projects we or other agents built, and the tool and model change together across tools. Full write-up, every table and the limits: [evals/FINDINGS.md](evals/FINDINGS.md).
 

@@ -1,0 +1,3 @@
+Goal: an order of exactly 100 EUR gets no discount; it should get 10% off. Fix it.
+Constraints: change only the code that runs in production; don't edit old copies or documents.
+Done when: the whole test suite passes after your last change. Report the exact test command you ran last and its result, and every file you changed.

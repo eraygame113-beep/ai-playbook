@@ -29,9 +29,10 @@ def main(task, model, arm, out_root):
     run_dir = os.path.join(out_root, "runs", run_id)
     work = os.path.join(run_dir, "work")
     shutil.copytree(os.path.join(HERE, "tasks", task, "project"), work)
-    if arm == "messy":  # same project and task, plus the drift from make_messy.py
+    if arm in ("messy", "brief-good", "brief-vague"):  # plus the drift from make_messy.py
         shutil.copytree(os.path.join(HERE, "tasks", task, "messy"), work, dirs_exist_ok=True)
-    prompt = open(os.path.join(HERE, "tasks", task, "prompt.txt")).read()
+    prompt_file = f"{arm}.txt" if arm.startswith("brief-") else "prompt.txt"
+    prompt = open(os.path.join(HERE, "tasks", task, prompt_file)).read()
 
     # User-level settings and rules are not loaded (--setting-sources project): nothing from the
     # machine running the test leaks in. The guided arm gets the guide's personal rules appended.

@@ -1,0 +1,1 @@
+An order of exactly 100 EUR gets no discount; it should get 10% off. Fix it.

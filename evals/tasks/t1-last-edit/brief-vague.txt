@@ -1,0 +1,1 @@
+Fix apply_discount (apply_discount(200, 10) should be 180) and make format_money print like 1,234.50.

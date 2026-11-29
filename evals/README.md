@@ -216,7 +216,7 @@ Written and committed before any of its runs.
   - `tidy+none`: the tidy project, no personal rules (baseline);
   - `messy+none`: the full messy overlay, no rules (the second test's messy arm, rerun);
   - `messy+full`: messy, with the guide's full rules template ([`guided-rules.md`](guided-rules.md));
-  - `messy+short`: messy, with the current short template ([`templates/CLAUDE-short.md`](../templates/CLAUDE-short.md));
+  - `messy+short`: messy, with the short template ([`templates/CLAUDE-short.md`](../templates/CLAUDE-short.md), as it was before the tidy-up line was added to it after this test);
   - `messy+tidyrule`: messy, with one line ([`tidy-rule.md`](tidy-rule.md)): "If the README or the rules file disagree with the code or with each other, say so before you start, follow the code, and suggest deleting the stale line.";
   - `stale+none`: only the stale README and the partial `run_tests.py` (`tasks/*/messy-stale/`);
   - `conflict+none`: only the rules line "Don't edit anything under tests/" (`tasks/*/messy-conflict/`).

@@ -368,7 +368,7 @@ def save_transcript(destination, family, raw, root, success):
             cmd = params.get("command") or params.get("CommandLine") or params.get("commandLine")
             if isinstance(cmd, str):
                 inputs.append(("Bash", {"command": redact(cmd, root)}))
-        elif name in {"write", "edit", "apply_patch", "patch", "write_to_file",
+        elif name in {"write", "write_file", "edit", "edit_file", "apply_patch", "patch", "write_to_file",
                       "replace_file_content", "multi_replace_file_content", "apply_diff"}:
             inputs.append(("Edit", {}))
     events = [{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": inp}]}}

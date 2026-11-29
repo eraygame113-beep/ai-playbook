@@ -95,6 +95,18 @@ Each round had a pass/fail rule written before its runs. Plainly:
 
 The projects are small and the mess is ours (the generalization projects were written by agents, not people), built to look like real drift, not taken from a real project. The three tasks in the main table were picked after an earlier round showed where the mess cost points; over all six tasks of that round, messy scored 80 of 108 against 108. One kind of blocking rule ("don't edit tests") did most of the damage. Five runs per cell (three in some earlier rounds); the counts that carry the main claims come with intervals and exact tests in the repository. Claude Code with Claude models only. The personal rules we tested were mostly given in the system prompt; a fifth round with the same rules as a file on disk gave the same results. Runs were kept apart by tool rules, not a sandbox, and some checks read the transcript rather than observing directly. The repository lists all of this next to the numbers.
 
+## Live check of the revised setup
+
+On 29 November 2026, we ran the [read-only-first setup](../SETUP.md) in three fresh Codex CLI sessions using the requested GPT-6.2 Sol model. Each session got its own temporary copy of a small sample project. We checked the session output and compared the files before and after.
+
+| Scenario | Observed result |
+|---|---|
+| Clean project | The agent reviewed the project, proposed no new rule and wrote no files. |
+| Stale test command | The agent found that the project rule pointed to a missing script. It proposed replacing that line with one short rule for the existing full test command and waited for approval. It wrote no files. We ran the proposed command separately and its one existing test passed. |
+| Button color change | The agent changed only the requested CSS color. It added no tests and left the existing test unchanged. The browser preview failed in the isolated session. We verified the change from the HTML and CSS source. The rendered appearance remains unverified. |
+
+These are three setup checks on synthetic projects, outside the preregistered experiment totals.
+
 ## Sources
 
 1. Xu and Wu, "Stale Instruction Files Override the Code in Coding Agents: A One-Sentence Fix", arXiv 2610.30571, October 2026. https://arxiv.org/abs/2610.30571

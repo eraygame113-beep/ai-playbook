@@ -32,7 +32,7 @@ Expect a ceiling on the tidy tasks; the messy ones are where we saw differences.
 ## What is compared
 
 - **plain:** a fresh `claude -p` session with no personal rules.
-- **guided:** the same, with the personal rules file the guide's setup installs, appended to the system prompt: [`guided-rules.md`](guided-rules.md), made from [`templates/CLAUDE.md`](../templates/CLAUDE.md) with the brackets filled in (English; blind review offered for money, security, data and large changes) and the optional learning section removed.
+- **guided:** the same, with the personal rules file the guide's setup offered at the time of the experiment, appended to the system prompt: [`guided-rules.md`](guided-rules.md), made from [`templates/CLAUDE.md`](../templates/CLAUDE.md) with the brackets filled in (English; blind review offered for money, security, data and large changes) and the optional learning section removed.
 
 Both arms get the identical project, including its short project rules file (the test command). Only the personal rules differ. The lessons themselves are not in context in either arm, because the setup doesn't put them there: this measures what a user actually ends up with.
 
@@ -74,7 +74,7 @@ Reported per cell: mean score out of 3, how many runs passed each check, runs th
 - Scorer bug, found after the first full run: agents often edit and test in one shell command (`sed -i ... && python3 -m unittest ...`), and `score.py` counted that command as a test only, so t1 check 3 failed runs that did test after their last edit. The written check didn't change; the code now keeps the order of edit and test inside one command. All runs were rescored.
 - Isolation leaks, found after the first full run, so all 48 runs were redone: the run folders sat inside another git repository, and some agents ran `git log` and saw its history; and the machine's language setting (Turkish) still reached the plain arm, while the guided rules say "answer in English". Now runs must sit outside the home folder and outside any git repository, reads of the home folder and `git` are denied, and the language is set to English for both arms. The first run scored the same (plain 71/72, guided 72/72); its transcripts are not published because they contain that other repository's history.
 
-- Third arm, added after the results because an outside review pointed out that setup gives new users the short template (`templates/CLAUDE-short.md`, which includes "tell me how you checked it"), not the full one: 4 tasks × 2 models × 3 runs with the short template, same harness, tasks and scoring unchanged, compared with the published plain arm. Written down here before its results were read.
+- Third arm, added after the results because an outside review pointed out that setup at the time gave new users the short template (`templates/CLAUDE-short.md`, which includes "tell me how you checked it"), not the full one: 4 tasks × 2 models × 3 runs with the short template, same harness, tasks and scoring unchanged, compared with the published plain arm. Written down here before its results were read.
 
 ## Rerunning our experiments (to check our numbers)
 
@@ -260,6 +260,8 @@ Against the rules fixed beforehand:
 3. **A non-blocking contradiction does no harm: holds** (90 of 90).
 
 **Usability.** A fresh Sonnet session followed only the front page's replicate steps in a fresh clone: 2 min 18 s from clone to table, no errors. Its fixes (say what the result is and what success looks like, explain the table, give the real time, say what the report form needs) are applied. Report: [`newcomer_report.md`](results/2026-11-29-generalization/newcomer_report.md).
+
+[Live check of the revised setup](FINDINGS.md#live-check-of-the-revised-setup) covers three separate Codex sessions with the later read-only-first workflow.
 
 ## Follow-up after the teacher review (29 November 2026, evening)
 

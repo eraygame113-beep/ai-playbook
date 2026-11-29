@@ -22,7 +22,7 @@ cd ai-playbook
 python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
 ```
 
-That runs three small tasks in a deliberately messy project, each with and without a short rules file: 6 runs on Haiku, about 2–3 minutes in all (a newcomer we tested took 2 min 18 s including the clone); at API prices well under one US cent per run. It prints progress, a table with a plain verdict under it, and where it saved the transcripts. Once you have a rules file of your own (`~/.claude/CLAUDE.md`), pass that instead of the template. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says (it needs a GitHub account; the table holds only model names and scores, nothing from your machine).
+That runs three small tasks in a deliberately messy project, each with and without the short rules file used in the experiment: 6 runs on Haiku, about 2–3 minutes in all (a newcomer we tested took 2 min 18 s including the clone); at API prices well under one US cent per run. It prints progress, a table with a plain verdict under it, and where it saved the transcripts. Once you have a rules file of your own (`~/.claude/CLAUDE.md`), pass that instead of the template. In our runs an arm averaged about 4–6 of 9 on these messy tasks, with or without rules, against 9 of 9 in the tidy project; with one run per cell a gap of a point or two is noise. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml), whatever it says (it needs a GitHub account; the table holds only model names and scores, nothing from your machine).
 
 ## Start
 
@@ -33,11 +33,9 @@ That runs three small tasks in a deliberately messy project, each with and witho
    cd ai-playbook
    claude
    ```
-3. Say **"set me up"**, here in this folder. The agent follows [SETUP.md](SETUP.md) (read it first if you like): it asks a few short questions, shows you a personal rules file and saves it as `~/.claude/CLAUDE.md` only after you approve, and, if you have a project, checks it by its path. Claude Code asks your permission before it reads or writes outside this folder. You're done when you have a rules file and know what to say next time; after that, you open the agent in your own project folder.
+3. Say **"set me up"** here. The agent follows [the setup guide](SETUP.md). With your permission, it first reads your project and reports what it found. For a concrete problem that a short rule can solve, it shows you the proposed change and writes it only after you approve.
 
-<img src="assets/demo.svg" alt="A real setup run, shortened: the agent asks three questions, then shows an eight-line rules file and asks before saving it" width="100%">
-
-You don't need to read the lessons first; the agent picks the two or three that fit you. Someone installed Claude Code for you? Skip step 1. Worried about cost: on a Pro plan, reaching the limit means waiting for it to reset; you pay extra only if you switched on extra usage in your Claude account. Worried about breaking something: the agent asks before it writes anywhere outside this folder.
+Once you know what to do next, open the agent in your own project. If you have no project yet, you can start with a lesson and a small exercise.
 
 **Where to start reading:** new to AI agents → lessons 13, 1, 12. Using them every day → 9, 4, 8. Building something people will see → 13.
 
@@ -69,7 +67,7 @@ Real cases, before and after: [examples/](examples/README.md).
 
 **Does the guide change what the agent does?** We tested it in 666 runs, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: agents follow the rules file, so a single stale or contradicting line in it can break their work, and adding more rules didn't fix that. Details, limits and every transcript: [evals/](evals/README.md).
 
-No commands to learn; `/checkup` is an optional shortcut. After setup the agent also offers a blind review on its own ("Blind review?") when a change is done. Copy-paste briefs are in [prompts/](prompts/), ready templates in [templates/](templates/): personal rules, project rules, handoff and architecture files, each with a target length.
+You can install the checkup separately if you want to use its shortcut in other projects. [Lesson 2](lessons/02-blind-review.md) explains when to ask for a fresh review. Copy-paste briefs are in [prompts/](prompts/) and optional examples are in [templates/](templates/).
 
 ---
 

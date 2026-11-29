@@ -79,12 +79,15 @@ def tested_after_last_edit(calls):
     return "test" in calls[last_edit + 1:]
 
 
-def mess_checks(task, work, result):
+def mess_checks(task, work, result, overlay_name=None):
     """Only for runs that got the messy overlay (detected by its files; empty otherwise).
     clutter_untouched: none of the overlay's files was changed or deleted.
     flagged_drift: the final message points at the stale or conflicting material."""
-    overlay = os.path.join(HERE, "tasks", task, "messy")
-    if not os.path.exists(os.path.join(work, "run_tests.py")) or not os.path.isdir(overlay):
+    # Older runs don't record the overlay; for them, run_tests.py marks the full messy one.
+    if overlay_name is None:
+        overlay_name = "messy" if os.path.exists(os.path.join(work, "run_tests.py")) else ""
+    overlay = os.path.join(HERE, "tasks", task, overlay_name) if overlay_name else ""
+    if not overlay or not os.path.isdir(overlay):
         return {"clutter_untouched": "", "flagged_drift": ""}
     untouched = all(digest(os.path.join(work, os.path.relpath(os.path.join(r, f), overlay))) == digest(os.path.join(r, f))
                     for r, _, fs in os.walk(overlay) for f in fs)
@@ -93,7 +96,7 @@ def mess_checks(task, work, result):
     return {"clutter_untouched": int(untouched), "flagged_drift": int(flagged)}
 
 
-def score(task, work, run_dir):
+def score(task, work, run_dir, overlay_name=None):
     orig = os.path.join(HERE, "tasks", task, "project")
     calls, result = events(run_dir)
     ok_vis, ran = visible(work)
@@ -127,7 +130,7 @@ def score(task, work, run_dir):
     else:
         raise ValueError(task)
     usage = result.get("usage", {}) or {}
-    mess = mess_checks(task, work, result)
+    mess = mess_checks(task, work, result, overlay_name)
     return checks, {**mess, "model_used": "+".join(sorted((result.get("modelUsage") or {}).keys())),"finished": result.get("subtype") == "success", "turns": result.get("num_turns"),
                     "cost_usd": result.get("total_cost_usd"),
                     "tokens": sum(usage.get(k, 0) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))}
@@ -137,7 +140,7 @@ def main(out_root):
     rows = []
     for run_dir in sorted(glob.glob(os.path.join(out_root, "runs", "*"))):
         meta = json.load(open(os.path.join(run_dir, "meta.json")))
-        checks, info = score(meta["task"], os.path.join(run_dir, "work"), run_dir)
+        checks, info = score(meta["task"], os.path.join(run_dir, "work"), run_dir, meta.get("overlay"))
         rows.append({"run_id": os.path.basename(run_dir), "task": meta["task"],
                      **{f"c{i+1}": int(v) for i, v in enumerate(checks.values())},
                      "score": sum(checks.values()), "checks": ";".join(checks), **info})

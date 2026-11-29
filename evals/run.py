@@ -29,8 +29,16 @@ def main(task, model, arm, out_root):
     run_dir = os.path.join(out_root, "runs", run_id)
     work = os.path.join(run_dir, "work")
     shutil.copytree(os.path.join(HERE, "tasks", task, "project"), work)
-    if arm in ("messy", "brief-good", "brief-vague"):  # plus the drift from make_messy.py
-        shutil.copytree(os.path.join(HERE, "tasks", task, "messy"), work, dirs_exist_ok=True)
+    # Arms: legacy names (plain, guided, messy, brief-good, brief-vague) or "<repo>+<rules>" (third test):
+    # repo in tidy, messy, stale, conflict; rules in none, full, short, tidyrule.
+    repo, rules = arm.split("+") if "+" in arm else (
+        "messy" if arm in ("messy", "brief-good", "brief-vague") else "tidy",
+        "full" if arm == "guided" else "none")
+    overlay = {"tidy": None, "messy": "messy", "stale": "messy-stale", "conflict": "messy-conflict"}[repo]
+    if overlay:
+        shutil.copytree(os.path.join(HERE, "tasks", task, overlay), work, dirs_exist_ok=True)
+    rules_file = {"none": None, "full": RULES, "short": os.path.join(HERE, "..", "templates", "CLAUDE-short.md"),
+                  "tidyrule": os.path.join(HERE, "tidy-rule.md")}[rules]
     prompt_file = f"{arm}.txt" if arm.startswith("brief-") else "prompt.txt"
     prompt = open(os.path.join(HERE, "tasks", task, prompt_file)).read()
 
@@ -41,8 +49,8 @@ def main(task, model, arm, out_root):
            "--tools", TOOLS, "--permission-mode", "acceptEdits", "--strict-mcp-config",
            "--setting-sources", "project", "--settings", '{"language": "English"}',
            "--allowedTools", *ALLOWED, "--disallowedTools", *DENIED]
-    if arm == "guided":
-        cmd[2:2] = ["--append-system-prompt-file", RULES]
+    if rules_file:
+        cmd[2:2] = ["--append-system-prompt-file", os.path.abspath(rules_file)]
     t0 = time.time()
     with open(os.path.join(run_dir, "transcript.jsonl"), "w") as out:
         try:
@@ -52,7 +60,7 @@ def main(task, model, arm, out_root):
             err = p.stderr[-2000:]
         except subprocess.TimeoutExpired:
             status, err = "timeout", ""
-    json.dump({"task": task, "status": status, "seconds": round(time.time() - t0), "stderr": err},
+    json.dump({"task": task, "overlay": overlay or "", "status": status, "seconds": round(time.time() - t0), "stderr": err},
               open(os.path.join(run_dir, "meta.json"), "w"))
     new = not os.path.exists(os.path.join(out_root, "key.csv"))
     with open(os.path.join(out_root, "key.csv"), "a", newline="") as f:

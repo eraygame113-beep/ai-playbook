@@ -138,3 +138,20 @@ Two different things are in that drop. The **stale test script** produced real m
 **Limits.** 3 runs per cell. The mess is ours, built to look like real drift, not taken from a real project; which kind of mess you have decides the effect, and two kinds did all of it here. "Don't edit tests" is one contradiction; others may behave differently. The older-model comparison is across two days, with the current models' numbers from the first test. Same isolation limits as above.
 
 **C. A better brief: no clear difference, and our constraint backfired.** Haiku on the messy project, 3 runs each: good brief 14/18, vague brief 13/18. t5 was 9/9 either way. On t1, all 3 agents with the good brief ran the whole suite (its "done when" asked for that) and found the broken invoice total; none of the 3 with the vague brief ran it. But 2 of those 3 then stopped without fixing it, because the brief also said "don't touch anything else" and the fix was in another file; they said so. A written "done when" got the check run; a tight scope line kept the fix from happening. Table: [`results/2026-11-29-briefs/table.md`](results/2026-11-29-briefs/table.md).
+
+## Third test (29 November 2026, midday): do rules prevent the drop, and which piece of mess does the damage?
+
+Written and committed before any of its runs.
+
+- **Tasks:** t1, t2, t3, the three where the mess cost points in the second test. **Models:** Sonnet and Haiku. **5 runs per cell.**
+- **Arms** (`<repository>+<rules>` in `run.py`):
+  - `tidy+none`: the tidy project, no personal rules (baseline);
+  - `messy+none`: the full messy overlay, no rules (the second test's messy arm, rerun);
+  - `messy+full`: messy, with the guide's full rules template ([`guided-rules.md`](guided-rules.md));
+  - `messy+short`: messy, with the current short template ([`templates/CLAUDE-short.md`](../templates/CLAUDE-short.md));
+  - `messy+tidyrule`: messy, with one line ([`tidy-rule.md`](tidy-rule.md)): "If the README or the rules file disagree with the code or with each other, say so before you start, follow the code, and suggest deleting the stale line.";
+  - `stale+none`: only the stale README and the partial `run_tests.py` (`tasks/*/messy-stale/`);
+  - `conflict+none`: only the rules line "Don't edit anything under tests/" (`tasks/*/messy-conflict/`).
+- 7 arms × 3 tasks × 2 models × 5 = 210 runs, in a fixed shuffled order, three at a time.
+- **Scored** with the same checks. Reported per arm: total score (out of 90), and **tasks finished** = hidden tests pass and the project's suite passes (out of 30).
+- **Decision rule, fixed now:** a rules arm "prevents the drop" if its total is at least 8 points above `messy+none` and within 5 points of `tidy+none`. Between the two single-cause arms, the one with more lost points against `tidy+none` "does more damage"; a gap of 3 points or less is called a tie.

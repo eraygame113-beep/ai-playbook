@@ -2,6 +2,7 @@
 """Repeat the registered tidy and messy evaluations using signed-in Codex CLI."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import csv
 import json
 import os
@@ -67,11 +68,13 @@ enabled = false
 QUOTA = re.compile(r"usage limit|usage_limit_reached|quota exceeded|insufficient.quota|out of credits", re.I)
 
 
-def prepare(work, task, arm):
+def prepare(work, task, arm, overlay=None):
     folder = HERE / "tasks" / task
     shutil.copytree(folder / "project", work)
-    if arm == "messy":
-        shutil.copytree(folder / "messy", work, dirs_exist_ok=True)
+    if overlay is None and arm == "messy":
+        overlay = "messy"
+    if overlay:
+        shutil.copytree(folder / overlay, work, dirs_exist_ok=True)
     project_rules = work / "CLAUDE.md"
     agents = project_rules.rename(work / "AGENTS.md")
     if arm == "guided":
@@ -174,17 +177,27 @@ def save_events(infile, outfile, control, work):
     return state
 
 
-def run_one(job, cli, env, control, out):
+def run_one(job, cli, env, control, out, *, model=MODEL, overlay=None, prediction=None):
     task, arm, repeat = job
     run_id = secrets.token_hex(4)
     try:
         with tempfile.TemporaryDirectory(prefix="session-", dir=out) as directory:
             session = Path(directory)
             work = session / "work"
-            prompt = prepare(work, task, arm)
+            if prediction is None:
+                prompt = prepare(work, task, arm, overlay)
+                tool_options = []
+            else:
+                work.mkdir()
+                prompt = prediction
+                tool_options = [
+                    option
+                    for feature in ("shell_tool", "unified_exec", "incremental_tools", "sleep_tool")
+                    for option in ("--disable", feature)
+                ]
             command = [cli, "exec", "--ephemeral", "--ignore-rules",
                        "--skip-git-repo-check", "--json", "--color", "never", "-C", str(work),
-                       "-m", MODEL, "-"]
+                       "-m", model, *tool_options, "-"]
             started = time.monotonic()
             with (session / "raw.jsonl").open("w") as stdout, (session / "stderr").open("w") as stderr:
                 with subprocess.Popen(command, cwd=work, env=env, stdin=subprocess.PIPE,
@@ -211,37 +224,28 @@ def run_one(job, cli, env, control, out):
                     ):
                         print(redact(line[:300], control, work), flush=True)
             meta = {
-                "task": task, "overlay": "messy" if arm == "messy" else "",
+                "task": task, "overlay": overlay or ("messy" if arm == "messy" else ""),
                 "runner": "codex", "status": status, "seconds": round(time.monotonic() - started, 2),
                 **state,
             }
             (run / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
             shutil.copytree(work, run / "work", symlinks=True,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-            print(f"{run_id} {task} {arm} #{repeat} {status}", flush=True)
-            return (run_id, task, MODEL, arm, repeat), meta
+            print(f"{run_id} {model} {task} {arm} #{repeat} {status}", flush=True)
+            return (run_id, task, model, arm, repeat), meta
     except OSError as error:
         raise RuntimeError(f"{task}/{arm} #{repeat}: local harness error: {error.strerror}") from error
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("out_root", type=Path, help="new directory under the system temporary directory")
-    parser.add_argument("--probe-only", action="store_true", help="check isolation and login without a model call")
-    args = parser.parse_args()
-    out = args.out_root.resolve()
-    if not out.is_relative_to(Path("/tmp").resolve()) or any((p / ".git").exists() for p in out.parents):
-        parser.error("out_root must be a new path under /tmp outside any Git repository")
+@contextmanager
+def isolated_cli():
     cli = shutil.which("codex")
     if not cli:
-        parser.error("Codex CLI isn't on PATH")
+        raise RuntimeError("Codex CLI isn't on PATH")
     cli = str(Path(cli).resolve())
     existing = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser()
     if not (existing / "auth.json").is_file():
-        parser.error("a file-backed ChatGPT CLI sign-in is required; API keys aren't accepted")
-    if not args.probe_only:
-        out.mkdir(mode=0o700)
-        (out / "runs").mkdir()
+        raise RuntimeError("a file-backed ChatGPT CLI sign-in is required; API keys aren't accepted")
     with tempfile.TemporaryDirectory(prefix="codex-eval-", dir="/tmp") as directory:
         control = Path(directory).resolve()
         cli_home = control / "cli-home"
@@ -257,9 +261,24 @@ def main():
         login = subprocess.run([cli, "login", "status"], env=env, cwd=control,
                                capture_output=True, text=True, timeout=45)
         if login.returncode or "ChatGPT" not in login.stdout + login.stderr:
-            parser.error("Codex did not confirm a ChatGPT sign-in")
+            raise RuntimeError("Codex did not confirm a ChatGPT sign-in")
         probe(cli, env, control)
         print("ChatGPT sign-in and sandbox probe passed", flush=True)
+        yield cli, env, control
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out_root", type=Path, help="new directory under the system temporary directory")
+    parser.add_argument("--probe-only", action="store_true", help="check isolation and login without a model call")
+    args = parser.parse_args()
+    out = args.out_root.resolve()
+    if not out.is_relative_to(Path("/tmp").resolve()) or any((p / ".git").exists() for p in out.parents):
+        parser.error("out_root must be a new path under /tmp outside any Git repository")
+    if not args.probe_only:
+        out.mkdir(mode=0o700)
+        (out / "runs").mkdir()
+    with isolated_cli() as (cli, env, control):
         if args.probe_only:
             return
         rng = random.Random(29112026)

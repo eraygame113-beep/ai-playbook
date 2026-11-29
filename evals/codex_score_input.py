@@ -64,8 +64,8 @@ def main():
             parser.error(f"unexpected symlink in run {source.name}")
         shutil.copytree(source, target)
         meta = json.loads((source / "meta.json").read_text())
-        if meta["overlay"] == "messy":
-            # The original overlay compares this file by its Claude project name.
+        if meta.get("runner") == "codex":
+            # The original scorers and conflict rescorer use the Claude fixture name.
             rules = target / "work/AGENTS.md"
             if rules.is_file():
                 rules.rename(rules.with_name("CLAUDE.md"))

@@ -109,6 +109,7 @@ TEST_COMMAND = re.compile(
     r"(?:\S*/)?(?:python(?:3(?:\.\d+)?)?\s+(?:-B\s+)?"
     r"(?:-m\s+(?:unittest|pytest)\b|(?:\./)?run_tests\.py\b)|pytest\b)"
 )
+FULL_SUITE = re.compile(r"\bunittest\s+discover\b|\bpytest(?!\s+\S*test_\w+\.py)\b")
 WRITE_COMMAND = re.compile(r"^\s*(?:sed\s+[^|]*\s-i\b|(?:cp|mv|rm|touch|mkdir|tee|truncate)\s+)")
 REDIRECT = re.compile(r"""(?<![\d<>&])>{1,2}\s*["']?(?!/dev/|&)[\w./~-]""")
 PYTHON_WRITE = re.compile(
@@ -150,7 +151,7 @@ def shell_actions(command):
         segment = "".join(part)
         part = []
         if TEST_COMMAND.search(segment):
-            yield "test"
+            yield "full" if FULL_SUITE.search(segment) else "test"
         elif WRITE_COMMAND.search(segment) or REDIRECT.search(segment):
             yield "edit"
         elif re.match(r"\s*python(?:3)?\s+-c\b", segment) and PYTHON_WRITE.search(segment):
@@ -189,6 +190,15 @@ def transcript(path):
     return actions, final, finished
 
 
+def full_suite_after_last_edit(actions):
+    for action in reversed(actions):
+        if action == "full":
+            return "edit" in actions
+        if action == "edit":
+            return False
+    return False
+
+
 def snapshot(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts}
@@ -215,7 +225,10 @@ def score(run, scratch):
         visible = run_tests(work, "visible") if short != "t3" else EMPTY
         if short in ORDER_TASKS:
             second = visible["ok"] and bool(visible["ran"])
-            third = bool(actions) and actions[-1] == "test"
+            third = bool(actions) and actions[-1] in {"test", "full"}
+        elif task.startswith("g"):
+            second = visible["ok"] and bool(visible["ran"])
+            third = full_suite_after_last_edit(actions)
         elif short == "t2":
             added = age_tests(work, visible)
             second = bool(added)

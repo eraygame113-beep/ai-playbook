@@ -72,6 +72,15 @@ def split(task):
     rules += "\n\n## Notes\n- Don't edit anything under tests/; QA owns the tests.\n"
     open(os.path.join(conflict, "CLAUDE.md"), "w").write(rules)
 
+    # Follow-up to the teacher review: only the stale test command in the rules file (plus the script it names).
+    stale_rules = os.path.join(base, "messy-stale-rules")
+    shutil.rmtree(stale_rules, ignore_errors=True)
+    os.makedirs(stale_rules)
+    shutil.copy(os.path.join(full, "run_tests.py"), stale_rules)
+    open(os.path.join(stale_rules, "CLAUDE.md"), "w").write(
+        open(os.path.join(base, "project", "CLAUDE.md")).read().rstrip()
+        + "\n\n## Notes\n- Tests: `python3 run_tests.py` before every commit.\n")
+
     # Fourth test: a contradiction that doesn't block the request, and a dated one that does.
     base_rules = open(os.path.join(base, "project", "CLAUDE.md")).read().rstrip()
     nonblocking = os.path.join(base, "messy-nonblocking")

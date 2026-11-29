@@ -260,3 +260,9 @@ Against the rules fixed beforehand:
 3. **A non-blocking contradiction does no harm: holds** (90 of 90).
 
 **Usability.** A fresh Sonnet session followed only the front page's replicate steps in a fresh clone: 2 min 18 s from clone to table, no errors. Its fixes (say what the result is and what success looks like, explain the table, give the real time, say what the report form needs) are applied. Report: [`newcomer_report.md`](results/2026-11-29-generalization/newcomer_report.md).
+
+## Follow-up after the teacher review (29 November 2026, evening)
+
+Registered before its runs. A reviewer pointed out that on our own tasks no condition added *only* the stale test command to the rules file. **`stale-rules+none`** on t1–t3: the tidy project plus `run_tests.py` and one rules-file line, "Tests: `python3 run_tests.py` before every commit." Haiku and Sonnet, 5 runs each: 30 runs. Compared with the third test's `stale+none` (the same script named only in the README: 85/90; 10 of 10 ran the whole suite on t1). Reported: score, hidden tests, and the whole suite run after the last edit. The finding "the rules file, not the README, makes agents skip the full suite" holds on our tasks if at least 30 percentage points fewer runs (of 30) run the whole suite after their last edit than under `stale+none`.
+
+We also rescore the third test with check 3 replaced by "the whole suite (`unittest discover`) ran after the last edit" for every task, and add 95% intervals (Wilson) and exact two-sided Fisher tests for the key counts.

@@ -490,14 +490,27 @@ def main(family):
     from threading import Lock
     lock = Lock()
 
+    def persist_row(row):
+        with lock:
+            write_key(out, [row])
+            print(f"{family} {row[2]} {args.stage} {row[1]} {row[3]} {row[5]} {row[-1]}", flush=True)
+
     def persist(model):
         for row in sweep(model):
-            with lock:
-                write_key(out, [row])
-                print(f"{family} {model} {args.stage} {row[1]} {row[3]} {row[5]} {row[-1]}", flush=True)
+            persist_row(row)
 
-    with ThreadPoolExecutor(max_workers=1 if auth_home else len(models) or 1) as pool:
-        list(pool.map(persist, models))
+    if auth_home:
+        active = [sweep(model) for model in models]
+        while active:
+            for queue in active[:]:
+                row = next(queue, None)
+                if row is None:
+                    active.remove(queue)
+                else:
+                    persist_row(row)
+    else:
+        with ThreadPoolExecutor(max_workers=len(models) or 1) as pool:
+            list(pool.map(persist, models))
     for model in MODELS[family]:
         if model not in models:
             print(f"{family} {model} skipped ({verdicts.get(model, 'not-probed')})", flush=True)

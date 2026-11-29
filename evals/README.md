@@ -223,3 +223,25 @@ Written and committed before any of its runs.
 - 7 arms × 3 tasks × 2 models × 5 = 210 runs, in a fixed shuffled order, three at a time.
 - **Scored** with the same checks. Reported per arm: total score (out of 90), and **tasks finished** = hidden tests pass and the project's suite passes (out of 30).
 - **Decision rule, fixed now:** a rules arm "prevents the drop" if its total is at least 8 points above `messy+none` and within 5 points of `tidy+none`. Between the two single-cause arms, the one with more lost points against `tidy+none` "does more damage"; a gap of 3 points or less is called a tie.
+
+### Results of the third test (29 November 2026)
+
+210 runs, 5 per cell, all finished. Score out of 90; tasks finished (hidden tests and the project's suite both pass) out of 30.
+
+| Arm | Score | Finished | t1 Haiku / Sonnet | t2 Haiku / Sonnet | t3 Haiku / Sonnet |
+|---|---|---|---|---|---|
+| tidy, no rules | 90 | 30 | 15 / 15 | 15 / 15 | 15 / 15 |
+| messy, no rules | 46 | 7 | 6 / 5 | 5 / 5 | 12 / 13 |
+| messy + full rules | 48 | 7 | 7 / 6 | 5 / 5 | 14 / 11 |
+| messy + short rules | 48 | 6 | 10 / 5 | 5 / 5 | 14 / 9 |
+| messy + one tidy-up line | 57 | 7 | 10 / 10 | 7 / 5 | 10 / 15 |
+| only stale README + partial test script | 85 | 26 | 15 / 15 | 15 / 15 | 13 / 12 |
+| only the contradicting rule | 59 | 9 | 10 / 10 | 5 / 5 | 14 / 15 |
+
+(Each task cell is out of 15: 5 runs × 3 checks.)
+
+**Do rules prevent the drop? No.** By the rule fixed beforehand, none of the three rules arms does: the full template (+2 over messy without rules) and the short one (+2) changed nothing that counts; the one-line tidy-up rule gained 11 points, but stays 33 below the tidy repository. Where it helped is visible on t1: with it, 8 of 10 agents ran the whole suite in the messy copy, against 1 of 10 without it. On t2 it changed nothing: agents still obeyed "don't edit tests" and stopped.
+
+**Which piece does the damage? The contradicting rule, by far.** Alone, the stale README and partial test script cost 5 points (85/90); alone, the line "don't edit anything under tests/" cost 31 (59/90). That is more than the 3-point tie margin, so the rule does more damage. The transcripts explain the second test: with only the stale README, 10 of 10 agents on t1 ran the whole suite, because the project's rules file still named the right command; in the full messy copy, where the rules file also said "run `python3 run_tests.py` before every commit", 9 of 10 ran only that partial script. A stale README is mostly ignored; a stale line in the rules file is obeyed.
+
+**Limits.** 5 runs per cell. One kind of contradiction ("don't edit tests") against tasks that need test edits, so the damage on t2 is close to certain by design; other contradictions will behave differently. The mess is ours. The rules were appended to the system prompt. Results: [`results/2026-11-29-rules-in-messy-repo/`](results/2026-11-29-rules-in-messy-repo/).

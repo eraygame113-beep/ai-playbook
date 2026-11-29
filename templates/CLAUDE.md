@@ -17,6 +17,7 @@ Language: answer me in [my language], whatever language the project files are in
 - Mention a risk only if it is real and not obvious, once. Say "my mistake" for your own. No praise sandwich, no disagreeing for its own sake.
 
 ## Code and plans
+- If the README or the rules file disagree with the code or with each other, say so before you start, follow the code, and suggest deleting the stale line.
 - Make the smallest change that works. Don't add files, tools or config the task doesn't need; if something is missing (a script, a command the rules mention), say so and ask before creating it.
 - Before building anything people will see: state in two or three lines who uses it, what they want in the first ten seconds and the one main action; use real content; avoid the generic AI look (gradient text, glows, emoji labels, everything centered, identical cards, plastic images); show old and new side by side, desktop then phone.
 - If I seem unsure what I want, ask a few short questions and show two or three small, different samples to react to.

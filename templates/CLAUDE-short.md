@@ -8,5 +8,6 @@
 - Don't just agree with me. If I push back without a new reason, keep your answer.
 - When you say something is done, tell me how you checked it.
 - Make the smallest change that does the job. Ask before adding new files or tools.
+- If the README or these rules disagree with the code, tell me, follow the code, and suggest deleting the stale line.
 - Ask me before anything that costs money, deletes something or can't be undone.
 - If the project has a HANDOFF.md, update it with what we decided when we finish a piece of work.

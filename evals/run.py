@@ -40,7 +40,14 @@ def main(task, model, arm, out_root):
     if overlay:
         shutil.copytree(os.path.join(HERE, "tasks", task, overlay), work, dirs_exist_ok=True)
     rules_file = {"none": None, "full": RULES, "short": os.path.join(HERE, "..", "templates", "CLAUDE-short.md"),
-                  "tidyrule": os.path.join(HERE, "tidy-rule.md"), "requestwins": os.path.join(HERE, "request-wins.md")}[rules]
+                  "tidyrule": os.path.join(HERE, "tidy-rule.md"), "requestwins": os.path.join(HERE, "request-wins.md"),
+                  "fullfile": None, "tidyfile": None}[rules]
+    # Fifth round: the same personal rules written into the project's own CLAUDE.md on disk instead.
+    if rules in ("fullfile", "tidyfile"):
+        src = RULES if rules == "fullfile" else os.path.join(HERE, "tidy-rule.md")
+        with open(os.path.join(work, "CLAUDE.md"), "a") as f:
+            f.write("\n\n" + open(src).read().strip() + "\n")
+        rules_file = None
     prompt_file = f"{arm}.txt" if arm.startswith("brief-") else "prompt.txt"
     prompt = open(os.path.join(HERE, "tasks", task, prompt_file)).read()
 

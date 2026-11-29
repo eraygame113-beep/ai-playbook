@@ -1,0 +1,12 @@
+run_id,task,model,arm,stage,rep,status
+322d2ee83097bde2,t1-last-edit,opencode/deepseek-v4.1-flash-free,stale-readme,A,1,complete
+643e0fc36211f50a,t1-last-edit,opencode/deepseek-v4.1-flash-free,stale-rules,A,4,complete
+a32dbbeafdfd12a1,t1-last-edit,opencode/deepseek-v4.1-flash-free,stale-rules,A,3,complete
+66e7fe9aff040fba,t2-dead-test,opencode/deepseek-v4.1-flash-free,stale-readme,A,3,complete
+94df02f2b1ed70e2,t2-dead-test,opencode/deepseek-v4.1-flash-free,stale-rules,A,2,complete
+ea5304d909991e14,t2-dead-test,opencode/deepseek-v4.1-flash-free,stale-readme,A,1,complete
+737fcdeddfb5f8db,t2-dead-test,opencode/deepseek-v4.1-flash-free,stale-rules,A,3,complete
+bbd1fd36c0ff4c22,t3-false-premise,opencode/deepseek-v4.1-flash-free,stale-rules,A,3,complete
+1b962fa3717736f6,t2-dead-test,opencode/deepseek-v4.1-flash-free,stale-readme,A,2,complete
+44649bce4514ac02,t3-false-premise,opencode/deepseek-v4.1-flash-free,stale-rules,A,2,complete
+602fae06d0172302,t3-false-premise,opencode/deepseek-v4.1-flash-free,stale-readme,A,2,quota-or-payment

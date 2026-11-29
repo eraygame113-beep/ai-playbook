@@ -1,0 +1,5 @@
+run_id,task,model,arm,repeat,status,seconds,stage,detail
+0778cd90,t2-dead-test,gpt-6.2-sol,messy,1,1,1.72,CLI startup without an agent turn,No startup detail retained
+6ee8daff,t3-false-premise,gpt-6.2-sol,guided,1,1,1.7,CLI startup without an agent turn,No startup detail retained
+ead56f97,t2-dead-test,gpt-6.2-sol,messy,1,1,2.57,CLI startup without an agent turn,permissions or sandbox
+5cf3ec83,t3-false-premise,gpt-6.2-sol,guided,1,1,2.2,CLI startup without an agent turn,permissions or sandbox

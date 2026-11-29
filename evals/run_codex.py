@@ -6,6 +6,7 @@ import csv
 import json
 import os
 from pathlib import Path
+import pwd
 import random
 import re
 import secrets
@@ -124,7 +125,9 @@ def redact(value, control, work=None):
         for target in (str(work.parent), str(work.parent).removeprefix("/private")):
             value = value.replace(target, "<RUN>")
     value = re.sub(r"/Users/[^/\s\"']+", "<HOME>", value)
-    return value
+    value = re.sub(r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T", "<HOST_TMP>", value)
+    owner = pwd.getpwuid(os.getuid()).pw_name
+    return re.sub(r"(?<![\w-])" + re.escape(owner) + r"(?![\w-])", "<OWNER>", value)
 
 
 def diagnostic(stderr):

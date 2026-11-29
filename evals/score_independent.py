@@ -32,9 +32,15 @@ class Result(unittest.TextTestResult):
         super().startTest(test)
         seen.append(test.id())
 
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is not None:
+            failed_parents.add(test.id())
+
 seen = []
+failed_parents = set()
 result = unittest.TextTestRunner(resultclass=Result).run(suite)
-bad = [test.id() for test, _ in [*result.failures, *result.errors]]
+bad = sorted(failed_parents | {test.id() for test, _ in [*result.failures, *result.errors]})
 unexpected = [test.id() for test in result.unexpectedSuccesses]
 print(json.dumps(dict(ok=result.wasSuccessful(), ran=seen, bad=bad + unexpected,
                      skipped=[test.id() for test, _ in result.skipped],

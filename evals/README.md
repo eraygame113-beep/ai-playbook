@@ -4,6 +4,8 @@ A repeatable test: the same small tasks, run by fresh agents with and without th
 
 The tasks and the scoring below were written and committed **before any run**. If a task or check has to change after runs start, the reason goes here and every run is redone; the changes we made are listed under [Changes after the tasks were fixed](#changes-after-the-tasks-were-fixed).
 
+**Earlier work.** The main direction here is not new: Xu and Wu found agents followed a stale instruction file over the code in 90.1% of choices, and that one precedence sentence fixed most of it ([arXiv 2610.30571](https://arxiv.org/abs/2610.30571)); Mohammadi et al. found agents followed a written standard over working code on every contested decision ([arXiv 2608.16630](https://arxiv.org/abs/2608.16630)); untidy code alone didn't change pass rates in a SonarSource study ([arXiv 2605.20049](https://arxiv.org/abs/2605.20049)); context files didn't generally raise success in Gloaguen et al. ([arXiv 2602.11988](https://arxiv.org/abs/2602.11988)). Read our results as a small replication; what we didn't find measured elsewhere is the README against the rules file, the score cost of a rule that blocks the request, and the prediction test.
+
 Four rounds so far: the guide's rules on clean tasks (first test), a messy repository and older models (second), rules inside the messy repository (third), and which kind of contradiction does the damage (fourth). Results of each follow its method.
 
 ## Test your own rules file (about 10 minutes)
@@ -18,7 +20,7 @@ python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy    # 6 runs in the messy 
 python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
 ```
 
-It asks before it starts, runs each task with your file and without it in folders under `/tmp` (never inside your home folder or a git repository), scores them blind and prints a table like the ones above. On Haiku it costs little quota; Sonnet costs more. With one run per cell a one-point gap is noise; use `--reps 3` or more before you believe a difference.
+It asks before it starts, runs each task with your file and without it in folders under `/tmp` (never inside your home folder or a git repository), scores them blind and prints a table like the ones in the results below. On Haiku it costs little quota; Sonnet costs more. With one run per cell a one-point gap is noise; use `--reps 3` or more before you believe a difference.
 
 Expect a ceiling on the tidy tasks; the messy ones are where we saw differences. The tool is most useful once you add a task your own agent gets wrong: copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`.
 

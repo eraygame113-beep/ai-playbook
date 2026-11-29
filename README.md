@@ -12,9 +12,9 @@ For people who use a coding agent (Claude Code, Codex) on real work, or are abou
 
 ## Replicate our main result in a few minutes
 
-**The result:** in a project with stale and contradicting instructions, agents score far below what they score in a tidy copy, and a short rules file doesn't fix it. You've reproduced it if both arms land well under 9 of 9; if either arm scores 8 or 9, that contradicts us, so please tell us. (In the table, an *arm* is "with the rules file" or "without"; each row is one task; the three checks are explained under the table.)
+**The result:** in a project with stale and contradicting instructions, Claude agents score far below what they score in a tidy copy, and a short rules file doesn't fix it (other models differ; see [FINDINGS](evals/FINDINGS.md)). You've reproduced it if both arms land well under 9 of 9; if either arm scores 8 or 9, that contradicts us, so please tell us. (In the table, an *arm* is "with the rules file" or "without"; each row is one task; the three checks are explained under the table.)
 
-You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. The test runs on Claude Code only; the lessons work with any agent.
+You need a paid Claude plan (Pro or above; the free plan doesn't include Claude Code, [per Anthropic](https://code.claude.com/docs/en/setup)), Claude Code signed in, Python 3, and macOS or Linux. This test script runs on Claude Code; our Codex reruns used `evals/run_codex.py`. The lessons work with any agent.
 
 ```bash
 git clone https://github.com/eraygame113-beep/ai-playbook
@@ -65,7 +65,7 @@ Words you may not know: [glossary](lessons/README.md#words-used-here). Found som
 
 Real cases, before and after: [examples/](examples/README.md).
 
-**Does the guide change what the agent does?** We tested it in 666 runs, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: agents follow the rules file, so a single stale or contradicting line in it can break their work, and adding more rules didn't fix that. Details, limits and every transcript: [evals/](evals/README.md).
+**Does the guide change what the agent does?** We tested it in 1,364 runs across Claude Code, Codex and Gemini, with every task fixed before the runs. On easy, clean tasks our rules made no difference. What did matter: a messy project with stale or contradicting instructions lowered scores in every tool, and adding more rules didn't fix it. How strictly an agent follows a stale line in the rules file depends on the model, so test yours. Details, limits and every transcript: [evals/FINDINGS.md](evals/FINDINGS.md).
 
 You can install the checkup separately if you want to use its shortcut in other projects. [Lesson 2](lessons/02-blind-review.md) explains when to ask for a fresh review. Copy-paste briefs are in [prompts/](prompts/) and optional examples are in [templates/](templates/).
 

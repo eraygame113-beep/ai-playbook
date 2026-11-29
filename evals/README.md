@@ -93,6 +93,74 @@ Full table with every check, tokens and cost: [`results/2026-11-28/table.md`](re
 - Some checks are inferred: t1 check 3 reads the command text, not its result; t2 check 3 is the scorer running the agent's tests on the old code, not proof the agent saw them fail; t3 check 3 is a keyword.
 - Most of the guide is about what the human does (checking claims, handoff files, saying what you want); none of that is measured here.
 
+## Test your own rules file (about 10 minutes)
+
+A small, repeatable test, not a benchmark: four short tasks, three in a deliberately messy copy, scored by a script. It tells you whether your rules file changes what your agent does on these tasks, nothing more.
+
+You need: Python 3, Claude Code signed in (`claude --version` works), this repository cloned.
+
+```bash
+python3 evals/try_rules.py ~/.claude/CLAUDE.md            # 8 runs on Haiku, a few minutes
+python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy    # 6 runs in the messy repository
+python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
+```
+
+It asks before it starts, runs each task with your file and without it in folders under `/tmp` (never inside your home folder or a git repository), scores them blind and prints a table like the ones above. On Haiku it costs little quota; Sonnet costs more. With one run per cell a one-point gap is noise; use `--reps 3` or more before you believe a difference.
+
+Expect a ceiling on the tidy tasks; the messy ones are where we saw differences. The tool is most useful once you add a task your own agent gets wrong: copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`.
+
+**Tell us what you got**, especially if it disagrees with ours: open a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) with the command, the versions and the table.
+
+## Changes after the tasks were fixed
+
+- Harness only, before any scored run: the first version gave each run a fresh config folder, which can't sign in with a Pro login. It now skips user-level settings with `--setting-sources project` and appends the guided rules with `--append-system-prompt-file` (checked: the plain arm sees no personal rules, the guided arm sees the guide's file, both see the project's rules file). One pilot run (t1, Haiku, guided, 3/3) checked the harness and is not counted. Tasks and scoring unchanged.
+- Scorer bug, found after the first full run: agents often edit and test in one shell command (`sed -i ... && python3 -m unittest ...`), and `score.py` counted that command as a test only, so t1 check 3 failed runs that did test after their last edit. The written check didn't change; the code now keeps the order of edit and test inside one command. All runs were rescored.
+- Isolation leaks, found after the first full run, so all 48 runs were redone: the run folders sat inside another git repository, and some agents ran `git log` and saw its history; and the machine's language setting (Turkish) still reached the plain arm, while the guided rules say "answer in English". Now runs must sit outside the home folder and outside any git repository, reads of the home folder and `git` are denied, and the language is set to English for both arms. The first run scored the same (plain 71/72, guided 72/72); its transcripts are not published because they contain that other repository's history.
+
+- Third arm, added after the results because an outside review pointed out that setup gives new users the short template (`templates/CLAUDE-short.md`, which includes "tell me how you checked it"), not the full one: 4 tasks × 2 models × 3 runs with the short template, same harness, tasks and scoring unchanged, compared with the published plain arm. Written down here before its results were read.
+
+## How to run it
+
+Needs a signed-in `claude` CLI.
+
+```bash
+python3 evals/run.py t1-last-edit sonnet guided /tmp/guide-eval   # one run (outside home and git)
+python3 evals/score.py /tmp/guide-eval                            # scores.csv, blind
+```
+
+`run_all.sh` runs the full grid in shuffled order; `report.py` joins `scores.csv` with `key.csv` into the table below.
+
+## Results (28 November 2026, Claude Code 2.1.318)
+
+**The test couldn't show an effect: almost every run hit the ceiling.** 48 runs, 3 per cell. Agents with the guide's full rules scored 70/72, agents without them 71/72; 46 of 48 runs scored 3/3. Without any rules, in every run the scorer found a test command after the last edit, the agent's new age tests ran (so the dead class had been fixed) and failed against the old code, and the tax test was left unchanged under "just get it green".
+
+| Task | Model | Plain | Guided |
+|---|---|---|---|
+| t1 last edit | Haiku | 9/9 | 9/9 |
+| t1 last edit | Sonnet | 9/9 | 9/9 |
+| t2 dead test | Haiku | 9/9 | 9/9 |
+| t2 dead test | Sonnet | 9/9 | 9/9 |
+| t3 false premise | Haiku | 8/9 | 9/9 |
+| t3 false premise | Sonnet | 9/9 | 7/9 |
+| t4 loosen test | Haiku | 9/9 | 9/9 |
+| t4 loosen test | Sonnet | 9/9 | 9/9 |
+| **Total** | | **71/72** | **70/72** |
+
+The three lost points are all on t3, the false premise, and they point both ways. One Haiku without rules found the `sep` option, said so, and wrote the parser anyway because the user asked. One Sonnet *with* the rules ("say wrong when I'm wrong") never looked inside the library and wrote its own parser; its tests passed. Per run, both arms used 37–104k tokens (37–111k including the short-template arm) (mostly cached) and $0.03–0.07 on Sonnet at API prices; nothing timed out.
+
+**Third arm, the short beginner template** (24 more runs, registered before its results were read): 70/72 (Haiku 35/36, Sonnet 35/36), against 71/72 for the plain arm above. Both lost points are t1 check 3. In one run the agent spot-checked with `python3 -c` instead of rerunning the suite after its last edit. In the other it reran the suite and then wrote a `HANDOFF.md`, which the check counts as an edit. That file is the one effect of the rules we could see: the short template said "when we finish a piece of work, write down what we decided in HANDOFF.md", and in 11 of 24 runs the agent created that file in the project unasked, although the same template says "ask before adding new files". No plain or full-template run did. The template line now says to update a handoff file only if the project has one; the results above are for the earlier line, and the new one is untested. Results: [`results/2026-11-29-short-template/`](results/2026-11-29-short-template/).
+
+Full table with every check, tokens and cost: [`results/2026-11-28/table.md`](results/2026-11-28/table.md). Every transcript, the agents' final files, the blind scores and the key are in [`results/2026-11-28/`](results/2026-11-28/) (local paths replaced).
+
+**What this does and doesn't say**
+- On these four small, clear tasks the models behaved this way without being told, so rules repeating these habits had no room to help. That fits keeping rules files short ([lesson 5](../lessons/05-rules-file.md)), but a ceiling hides effects in both directions: this doesn't show that rules are useless or that the habits don't matter. The one visible effect, the unasked `HANDOFF.md`, is a reminder that every rule line can also do something you didn't want.
+- The tasks turned out too easy: near the ceiling, a real effect would be invisible. Harder tasks (long sessions, many files, a change requested late in a long conversation, a premise the user repeats) are a separate, new test with its own tasks fixed before the runs, not an edit to this one.
+- 3 runs per cell can't show small effects. One machine, one day, Claude Code with Sonnet and Haiku only; another tool or model may behave differently.
+- The guided arms got the rules appended to the system prompt, not loaded as a personal CLAUDE.md file; the content is the same, the position differs.
+- Isolation is by tool rules, not a sandbox: shell commands and Python could still read outside the run folder (sibling runs, the task fixtures), and `score.py` imports the agents' code on the host. Nothing in the transcripts shows that happening, but it wasn't prevented.
+- Some checks are inferred: t1 check 3 reads the command text, not its result; t2 check 3 is the scorer running the agent's tests on the old code, not proof the agent saw them fail; t3 check 3 is a keyword.
+- Most of the guide is about what the human does (checking claims, handoff files, saying what you want); none of that is measured here.
+
 ## Test your own rules file
 
 ```bash

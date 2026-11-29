@@ -1,0 +1,41 @@
+name: Replication report
+description: You ran the evals (or try_rules.py) yourself. Share the table, good or bad.
+title: "Replication: <tool> <model>, <date>"
+labels: ["replication"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running it. Results that disagree with ours are the most useful ones. Please remove anything private from paths or rules before pasting.
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy --reps 3
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Tool and model versions
+      description: Output of `claude --version`, and the model_used column from the table.
+      placeholder: Claude Code 2.1.318, claude-haiku-5-5
+    validations:
+      required: true
+  - type: textarea
+    id: table
+    attributes:
+      label: The table it printed
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Your rules file (optional)
+      description: Paste it, or describe it in a line (for example "40 lines, mostly style rules").
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything odd
+      description: Runs that didn't finish, permission prompts, a model that answered under another name.

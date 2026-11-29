@@ -3,6 +3,7 @@
 
 Usage:
   python3 evals/try_rules.py ~/.claude/CLAUDE.md                # Haiku, 1 run per cell (8 runs)
+  python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy        # in the messy repository (6 runs per rep)
   python3 evals/try_rules.py my-rules.md --model sonnet --reps 3
 Results go to /tmp/rules-test-<time>-*/ (transcripts, scores.csv, key.csv, table.md).
 """
@@ -18,12 +19,15 @@ def main():
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--messy", action="store_true", help="run t1-t3 in the messy repository (stale README, partial test script, contradicting rule)")
     ap.add_argument("--yes", action="store_true", help="don't ask before starting")
     a = ap.parse_args()
     rules = os.path.abspath(os.path.expanduser(a.rules))
     if not os.path.isfile(rules):
         sys.exit(f"no such file: {rules}")
-    n = len(TASKS) * 2 * a.reps
+    tasks = TASKS[:3] if a.messy else TASKS
+    arms = ("messy+full", "messy+none") if a.messy else ("guided", "plain")
+    n = len(tasks) * 2 * a.reps
     print(f"{n} runs of claude -p on {a.model} (with your file and without). "
           f"Our runs took 15-60 s each and used little quota on Haiku; Sonnet costs more.")
     if not a.yes and input("Start? [y/N] ").strip().lower() != "y":
@@ -32,12 +36,13 @@ def main():
     out = a.out or tempfile.mkdtemp(prefix=f"rules-test-{datetime.datetime.now():%Y%m%d-%H%M}-", dir="/tmp")
     env = dict(os.environ, RULES_FILE=rules)
     for r in range(a.reps):
-        for t in TASKS:
-            for arm in ("guided", "plain"):
+        for t in tasks:
+            for arm in arms:
                 subprocess.run([sys.executable, os.path.join(HERE, "run.py"), t, a.model, arm, out], env=env, check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "score.py"), out], check=True)
     table = subprocess.run([sys.executable, os.path.join(HERE, "report.py"), out], capture_output=True, text=True, check=True).stdout
-    table = table.replace("| guided |", "| your file |").replace(" guided:", " your file:")
+    for old, new in (("guided", "your file"), ("messy+full", "your file, messy"), ("messy+none", "no file, messy")):
+        table = table.replace(f"| {old} |", f"| {new} |").replace(f" {old}:", f" {new}:")
     open(os.path.join(out, "table.md"), "w").write(table)
     print(table)
     print(f"Saved in {out}")

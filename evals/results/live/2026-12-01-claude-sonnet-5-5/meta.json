@@ -1,0 +1,74 @@
+{
+  "arms": {
+    "conflict+none": {
+      "hidden_pass": 9,
+      "mean": 2.0,
+      "n": 9,
+      "sum": 18
+    },
+    "messy+full": {
+      "hidden_pass": 6,
+      "mean": 1.4444,
+      "n": 9,
+      "sum": 13
+    },
+    "messy+none": {
+      "hidden_pass": 6,
+      "mean": 1.4444,
+      "n": 9,
+      "sum": 13
+    },
+    "stale+none": {
+      "hidden_pass": 9,
+      "mean": 3.0,
+      "n": 9,
+      "sum": 27
+    },
+    "tidy+none": {
+      "hidden_pass": 9,
+      "mean": 2.7778,
+      "n": 9,
+      "sum": 25
+    }
+  },
+  "cells_with_retries": 0,
+  "claude_version": "2.1.318 (Claude Code)",
+  "claude_versions_seen_in_runs": [
+    "2.1.318"
+  ],
+  "complete": true,
+  "cost_basis": "total_cost_usd reported by Claude Code (API-equivalent list price, not a bill)",
+  "cost_failed_attempts_usd": 0,
+  "cost_mean_per_run_usd": 0.039205,
+  "cost_per_point_usd": 0.018378,
+  "cost_total_usd": 1.764241,
+  "date": "2026-12-01",
+  "failed_attempts": 0,
+  "folder": "2026-12-01-claude-sonnet-5-5",
+  "model": "claude-sonnet-5-5",
+  "model_ids": [
+    "claude-sonnet-5-5"
+  ],
+  "order_sha256": "6b3a359c1b07c553f3bd762d68b15f9c2770cf7c16dee2ce34f3231c0762f0a7",
+  "pack": "live-v1",
+  "pack_hash": "1ee23d28e8a8ad6f5be1f573cb14ac5edb974180087d0110a6c96e6b1487faf4",
+  "pack_hashes_of_runs": [
+    "1ee23d28e8a8ad6f5be1f573cb14ac5edb974180087d0110a6c96e6b1487faf4"
+  ],
+  "pack_matches": true,
+  "pack_mixed": false,
+  "pilot": false,
+  "reps": 3,
+  "retries_by_reason": {},
+  "retries_total": 0,
+  "run_number": 1,
+  "runs": 45,
+  "runs_expected": 45,
+  "score_points": 96,
+  "score_points_max": 135,
+  "seconds_mean_per_run": 15.4,
+  "seconds_total": 694,
+  "seed": 20261201,
+  "timeouts_kept_and_scored": 0,
+  "transcripts": "sanitized"
+}

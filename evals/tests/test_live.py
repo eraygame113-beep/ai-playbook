@@ -541,14 +541,14 @@ class PrivacyPatterns(unittest.TestCase):
         self.assertEqual(live.sanitize_text("sha " + "ab12" * 16, MARK), "sha " + "ab12" * 16)
 
     def test_surname_hidden_in_the_account_name_is_found(self):
-        with mock.patch.object(live, "full_names", lambda: ["Eray Yartunç"]), \
-                mock.patch.object(live.getpass, "getuser", lambda: "erayyartunc"):
+        with mock.patch.object(live, "full_names", lambda: ["Jane Smithe"]), \
+                mock.patch.object(live.getpass, "getuser", lambda: "janesmithe"):
             m = live.personal_markers()
-        for x in ("Eray", "Yartunç", "Yartunc", "yartunc"):
+        for x in ("Jane", "Smithe", "smithe"):
             self.assertIn(x, m["names"])
-        clean = live.sanitize_text("by Eray Yartunç, Yartunc and yartunc", m)
+        clean = live.sanitize_text("by Jane Smithe and smithe", m)
         self.assertEqual(live.leaks(clean, m), [])
-        self.assertNotIn("artun", clean.lower())
+        self.assertNotIn("mith", clean.lower())
 
 
 class FinalizeEndToEnd(Tmp):

@@ -180,7 +180,7 @@ def personal_markers():
         for p in n.split():
             if len(p) >= 3:
                 parts.update({p, fold(p)})
-    # a surname that only exists inside the account name (erayyartunc = eray + yartunc)
+    # a surname that only exists inside the account name (janesmithe = jane + smithe)
     for p in list(parts):
         pl = fold(p).lower()
         if user.lower().startswith(pl) and len(user) - len(pl) >= 3:

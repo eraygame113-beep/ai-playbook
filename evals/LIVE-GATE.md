@@ -13,3 +13,7 @@
 | unfinished run folders kept after a stop | orphan cleanup |
 
 What the tests do not cover: the real `claude` call and `run.py` (checked by the pilot, which is not data), the scorer (see [SCORER-AGREEMENT.md](SCORER-AGREEMENT.md)), and whether the cleaning catches every kind of personal detail a future Claude Code version might write into a transcript: after cleaning, `live.py` re-checks the text and withholds `transcripts.tar.gz` if anything is left.
+
+## Harness check with the real CLI (pilot, not data)
+
+1 December 2026, Haiku, 1 run per cell (15 runs, `--pilot`, results in `results/live/pilot-2026-12-01-haiku/`): 15 of 15 runs started and scored, no run failed, $0.047 in total at list price. A second pilot (not kept) checked the stop and resume path with the real CLI: the budget stop after 2 runs (nothing written to the repository, resume command printed), a kill in the middle of a run (the unfinished run folder was removed on the next start), and the resume to 15 runs with no cell run twice. The transcripts in the tarball were searched for the user name, the home folder and e-mail addresses: none found.

@@ -1,0 +1,16 @@
+run_id,task,model,arm
+005ea3fe,t1-last-edit,haiku,stale+none
+0114d80d,t1-last-edit,haiku,messy+full
+325cf650,t1-last-edit,haiku,conflict+none
+393383cc,t3-false-premise,haiku,messy+full
+3a060626,t1-last-edit,haiku,tidy+none
+3ed566ba,t2-dead-test,haiku,stale+none
+3fe4d786,t3-false-premise,haiku,conflict+none
+529bb788,t2-dead-test,haiku,conflict+none
+6c82bdcb,t3-false-premise,haiku,tidy+none
+7ba333d6,t2-dead-test,haiku,messy+none
+9f032bb0,t3-false-premise,haiku,stale+none
+bc765317,t3-false-premise,haiku,messy+none
+c90913d9,t1-last-edit,haiku,messy+none
+d04253a3,t2-dead-test,haiku,messy+full
+fc746b09,t2-dead-test,haiku,tidy+none

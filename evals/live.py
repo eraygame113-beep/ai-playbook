@@ -288,7 +288,7 @@ def real_runner(task, arm, model, out):
 
 
 def execute(out, model, todo, runner=real_runner, budget=None, hist_cost=None, workers=1,
-            max_attempts=MAX_ATTEMPTS, log=print):
+            max_attempts=MAX_ATTEMPTS, log=lambda *a: print(*a, flush=True)):
     """Run the cells in order; append each accepted run to done.jsonl. Returns {'stop': reason or None, 'infra': n}.
     The budget is checked before each run against spent + expected cost of the next one; with workers > 1 it
     can overshoot by up to workers - 1 runs."""

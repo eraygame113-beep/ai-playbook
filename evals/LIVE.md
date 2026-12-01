@@ -8,7 +8,7 @@ Columns: mean score out of 3 over 9 runs per arm (3 tasks x 3 runs; `n` is the r
 _No official rows yet._
 <!-- live-table:end -->
 
-Rows are rebuilt by [`live_table.py`](live_table.py) from `results/live/*/meta.json`; pilot runs and harness checks (`results/live/pilot-*`) are never listed. Per-run data, transcripts (cleaned of personal paths) and the blind scores are in each row's folder in `results/live/`.
+Rows are rebuilt by [`live_table.py`](live_table.py) from `results/live/*/meta.json`; pilot runs and harness checks (`results/live/pilot-*`) are never listed. A second run of the same model on the same day shows as `(run 2)`. Below the main table, a second table gives hidden tests passed per arm with 95% Wilson intervals. Per-run data, transcripts (cleaned of personal paths) and the blind scores are in each row's folder in `results/live/`.
 
 ## How far to trust it
 

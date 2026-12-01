@@ -8,6 +8,20 @@
 
 <p align="center"><a href="tr/README.md">Türkçe sürüm → tr/</a></p>
 
+## At a glance (1 December 2026)
+
+**The claim we tested:** how well a coding agent does depends less on how many rules you give it than on how messy the project around it is. A messy project with a rule that contradicts the request lowered the score in every model we tried, and a rules template did not repair it.
+
+Same frozen test on three current models ([how it runs](evals/LIVE.md), 45 runs each, score out of 3):
+
+| Model | Tidy project | Messy project | Messy + rules file | Only the contradicting rule |
+|---|---|---|---|---|
+| Haiku 5.5 | 2.67 | 1.33 | 1.78 | 1.78 |
+| Sonnet 5.5 | 2.78 | 1.44 | 1.44 | 2.00 |
+| Opus 5.5 | 3.00 | 2.00 | 2.00 | 2.00 |
+
+What held (pre-registered): mess lowers the score in all three; the contradicting rule costs more than the stale files alone in all three. What did not hold: the rules template did not repair the mess in Sonnet and Opus, but it did raise Haiku's score by 0.45 against our prediction, which may be noise. Nine runs per cell, small projects we built, so read it as a direction, not a ranking of models. Tasks and pass/fail rules were committed before the runs; every transcript is public. Full write-up: [evals/FINDINGS.md](evals/FINDINGS.md).
+
 For people who use a coding agent (Claude Code, Codex, Gemini) on real work, or are about to. **What you get:** a two-minute test that shows whether stale instructions in your project change what your agent does, a setup that checks your project and suggests one small fix, and 13 short lessons. Two ways in: **A)** run the test below, or **B)** go to [Start](#start) and say "set me up". This repo has two parts: what we **measured** about what changes an agent's behaviour, and the **lessons** we wrote from experience before measuring anything. The long write-up of the measurements: [evals/FINDINGS.md](evals/FINDINGS.md).
 
 ## What we measured

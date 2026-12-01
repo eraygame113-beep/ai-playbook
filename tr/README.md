@@ -6,6 +6,20 @@
 
 <p align="center"><b>YZ ajanlarıyla çalışmanın sana zor yoldan öğrettikleri; iki kez ödemeyesin diye yazıya döküldü.</b></p>
 
+## Bir bakışta (1 Aralık 2026)
+
+**Sınadığımız iddia:** bir kodlama ajanının başarısı, ona ne kadar çok kural verdiğinden çok, çevresindeki projenin ne kadar dağınık olduğuna bağlı. İsteğe ters düşen bir kuralı olan dağınık proje, denediğimiz her modelde puanı düşürdü ve kural şablonu bunu düzeltmedi.
+
+Üç güncel modelde aynı dondurulmuş test ([nasıl çalışır](../evals/LIVE.md), İngilizce, her model 45 koşu, puan 3 üzerinden):
+
+| Model | Düzenli proje | Dağınık proje | Dağınık + kural dosyası | Yalnız çelişen kural |
+|---|---|---|---|---|
+| Haiku 5.5 | 2,67 | 1,33 | 1,78 | 1,78 |
+| Sonnet 5.5 | 2,78 | 1,44 | 1,44 | 2,00 |
+| Opus 5.5 | 3,00 | 2,00 | 2,00 | 2,00 |
+
+Tutanlar (önceden yazılmış tahminler): dağınıklık üç modelde de puanı düşürdü; çelişen kural, tek başına bayat dosyalardan üçünde de daha çok zarar verdi. Tutmayan: kural şablonu Sonnet ve Opus'ta dağınıklığı düzeltmedi, Haiku'da ise tahminimizin aksine 0,45 puan artırdı; bu gürültü olabilir. Hücre başına dokuz koşu ve bizim kurduğumuz küçük projeler var; bunu bir yön olarak oku, modeller arası sıralama olarak değil. Görevler ve geçti/kaldı kuralları koşulardan önce commit edildi, bütün transkriptler herkese açık. Tam yazı: [evals/FINDINGS.md](evals/FINDINGS.md).
+
 Gerçek işlerinde bir kodlama ajanı (Claude Code, Codex) kullananlar ya da kullanmak üzere olanlar için; hep, aslında bitmemiş bir "bitti" alıyorlarsa. Gerçek bir vaka: bir ajan bir sayfayı düzeldi ilan etti, hiç koşmadığı bir denetimi yapmış gibi gösterdi ve bir saatte üç kez yayına aldı; sayfa kullanıcının tarayıcısında hâlâ bozuktu ([GitHub issue, Kasım 2026](https://github.com/anthropics/claude-code/issues/112821)). Bunu yakalayan alışkanlık: "son değişikliğinden sonra koştuğun kontrolü göster." Daha çok vaka, öncesi ve sonrasıyla: [examples/](examples/README.md).
 
 **Önce şunu dene (5 dakika, herhangi bir YZ sohbeti, kurulum yok).** Kendi bir fikrini al. Bir sohbette sor: "Bence bu harika bir fikir. 10 üzerinden puan ver ve ona karşı en güçlü argümanı söyle." Yeni bir sohbette aynısını ilk cümle olmadan sor: "Bu fikre 10 üzerinden puan ver ve ona karşı en güçlü argümanı söyle." İki cevabı karşılaştır; tek bir çift bir ölçüm değil, bir gösteridir. Aradaki fark [ders 9](lessons/09-you-the-human.md); bu rehberin büyük kısmı o farkı kapatmakla ilgili.

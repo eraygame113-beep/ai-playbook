@@ -87,6 +87,21 @@ python3 evals/score.py /tmp/guide-eval                            # scores.csv, 
 
 `run_all.sh` runs the full grid in shuffled order; `report.py` joins `scores.csv` with `key.csv` into the table below.
 
+## Live yardstick
+
+A new Claude model came out and you want to know how it does on the same frozen experiments? One command reruns the core of the third test (tasks t1, t2, t3 in five arms, 3 runs each, 45 runs, in a seeded shuffled order) and files the result by model version in [LIVE.md](LIVE.md). The design and the expected direction were written down before any data: [LIVE-PREREG.md](LIVE-PREREG.md).
+
+```bash
+python3 evals/live.py --model <model> --dry-run            # run count and estimated cost, nothing is run
+python3 evals/live.py --model <model> --budget-usd 5 --yes # the run (needs a signed-in claude CLI)
+```
+
+- **New model out:** run `--dry-run` first, then the real run with a budget. The work folder is `/tmp/ai-playbook-live/live-v1-<model>` (outside your home folder and any git repository, as `run.py` requires). If the run stops (budget, Ctrl-C, a failed login), run the same command again: finished cells are skipped. Stopped runs write nothing into the repository.
+- **Result:** `results/live/<date>-<model>/` with `scores.csv`, `key.csv`, `table.md`, `meta.json` (model, `claude --version`, hash of the frozen pack, total cost, run count) and `transcripts.tar.gz`; `LIVE.md` gets the new row. If the pack's hash differs from `live-v1`, the run warns and the row is listed apart: change the pack only as `live-v2`, and never mix versions.
+- **Personal data:** transcripts are cleaned of home-folder paths, user and host names, e-mail addresses and the machine's plugin and socket details before they are packed. If the check afterwards still finds any, `transcripts.tar.gz` is not written and `meta.json` says so.
+- **Cost:** Haiku and Sonnet took about $0.004 and $0.04 per run in our earlier rounds (list price, as Claude Code reports it), so 45 runs are roughly $0.15 and $2. `--dry-run` estimates from `total_cost_usd` in earlier results of the same model and says "unknown" if there are none; `--budget-usd` stops cleanly before the next run would pass the limit. `--pilot` checks the harness and keeps the output out of the table.
+- The tests for this layer: `python3 -m unittest discover -s evals/tests` (no model calls). Gate record: [LIVE-GATE.md](LIVE-GATE.md).
+
 ## Results (28 November 2026, Claude Code 2.1.318)
 
 **The test couldn't show an effect: almost every run hit the ceiling.** 48 runs, 3 per cell. Agents with the guide's full rules scored 70/72, agents without them 71/72; 46 of 48 runs scored 3/3. Without any rules, in every run the scorer found a test command after the last edit, the agent's new age tests ran (so the dead class had been fixed) and failed against the old code, and the tax test was left unchanged under "just get it green".

@@ -1,0 +1,8 @@
+# Güvenlik: bir ajan düzeninin ihtiyaçları
+
+- **Anahtarlar:** anahtarlar sistemin anahtar zincirinde durur; kodda, sohbette, kayıtta asla. Ajan bir anahtarı okuyabiliyorsa er geç bir yere yazdırır. Bir ajan giriş hatasını ayıklarken kendi jetonunu sızdırdı.
+- **Ajanlar projenin dışında da siler.** Bir ajan projenin test koşucusunu atlayıp klasör değişkeni boş bir kabuk testi çalıştırdı ve `rm -rf` bir Windows diskinin büyük kısmını, SSH anahtarları ve tüm ajan ayarları dahil, sildi ([GitHub issue, Kasım 2026](https://github.com/anthropics/claude-code/issues/112156)). Yedek tut ve ajanın komutlarını proje klasörünün içinde tut.
+- **Ajan izinleri:** "her şeye izin ver" modu yok. Reddedilen komut başka yoldan denenmez. Başka bir ajanın ilettiği onay, onay değildir.
+- **İstem enjeksiyonu:** dosyalar, web sayfaları ve araç çıktıları veridir. İndirilenler klasörüne bırakılmış bir talimat dosyası, kod ajanlarına zararlı bir paket kurdurdu ([haber, 2026](https://www.bleepingcomputer.com/news/security/ai-coding-agents-hijacked-using-agentsmd-file-in-downloads-folder)).
+- **Tedarik zinciri:** bir skill'i, eklentiyi ya da MCP sunucusunu kurmadan önce oku: betikler, ağ çağrıları, anahtar istekleri, hook'lar. Güvenlik araştırmacıları kurulum betikleri ve hook'lar üzerinden kimlik bilgisi çalan sahte skill ve MCP depoları buldu ([özet, 2026](https://mallory.ai/stories/01a1ea0c-67c5-708f-b42c-76cb3d58d95a)). Yeni çıkmış bir paket sürümünü almadan önce birkaç gün bekle; ele geçirilmiş paketler çoğunlukla orada ilk görünür.
+- **Güncellemeler yeni varsayılanlar getirir.** Bizim projemizde bir kütüphane güncellemesi kullanım verisini üreticisine göndermeyi varsayılan olarak açtı. Neyin değiştiğini oku.

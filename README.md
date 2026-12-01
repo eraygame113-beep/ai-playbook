@@ -6,6 +6,8 @@
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
+<p align="center"><a href="tr/README.md">Türkçe sürüm → tr/</a></p>
+
 For people who use a coding agent (Claude Code, Codex, Gemini) on real work, or are about to. **What you get:** a two-minute test that shows whether stale instructions in your project change what your agent does, a setup that checks your project and suggests one small fix, and 13 short lessons. Two ways in: **A)** run the test below, or **B)** go to [Start](#start) and say "set me up". This repo has two parts: what we **measured** about what changes an agent's behaviour, and the **lessons** we wrote from experience before measuring anything. The long write-up of the measurements: [evals/FINDINGS.md](evals/FINDINGS.md).
 
 ## What we measured

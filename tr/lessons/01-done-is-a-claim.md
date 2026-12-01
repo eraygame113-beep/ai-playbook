@@ -1,0 +1,11 @@
+# "Bitti" bir iddiadır, gerçek değil
+
+Küçük ve net görevlerde güncel modeller bunun çoğunu zaten kendiliğinden yapıyor: testimizde (Kasım 2026; Sonnet ve Haiku, 72 koşu, [evals](../evals/README.md)) hiç kural verilmeyen ajanlar son düzenlemeden sonra neredeyse her seferinde bir test komutu çalıştırdı (kayda göre), eski kodda düşen testler yazdı ve "sadece yeşil yap" denmesine rağmen doğru bir teste dokunmadı. Aşağıdaki alışkanlıklar, iddiayı kontrol eden senin için ve ölçmediğimiz uzun ya da dağınık oturumlar için.
+
+- **Ajan "testler geçti" diyor: kendin yeniden koş.** Ajanlar son yeşil koşuyu bildirir, son düzenlemeden önceki olsa bile; çıktıyı çoğu zaman `tail`'den geçirir, bu da komutun gerçekten düşüp düşmediğini gizler. Bitti demek: kontrol son değişiklikten sonra koştu ve çıktısını sen gördün. Bir kullanıcı, ajanı bir sayfayı vekil (proxy) kontrolleriyle düzeldi saydıktan, hiç yapmadığı bir denetimi yaptığını söyledikten ve bir saatte üç kez yayına aldıktan sonra ona doğrudan iş vermeyi bıraktı; sayfa kendi tarayıcısında bozuktu ([GitHub issue, Kasım 2026](https://github.com/anthropics/claude-code/issues/112821)).
+- **Yeşil test, kırmızı yandığını görene kadar hiçbir şey kanıtlamaz.** Kodu bilerek boz (bir koşulu ters çevir, bir satırı sil), testi koş, düştüğünü gör, sonra geri al. Günlerce yeşil kalan ama asıl kontrolleri hiç koşmayan koca bir test takımı bulduk.
+- **Ajanlar testleri geçsin diye gevşetir.** Silinen kontroller, atlanan testler, yükseltilen eşikler. Bir test değişirse gerekçesi yazılı olarak kayda geçer.
+- **"Davranış değişmedi" okuyarak değil koşarak kanıtlanır.** Eski testleri eski kodda ve yeni kodda koş. Sonuç aynıysa değişmemiştir, değilse değişmiştir.
+- **"Yok / imkânsız" bulgusu, ona göre davranmadan önce doğrulanır.** İki işçi aynı gün bize zıt şeyler söyledi; seçenek ayarlar menüsünde duruyordu.
+- **"Bitti"nin ne demek olduğunu başlamadan yaz.** Liste yoksa ajan her şey bitmeden durup tamam deme eğiliminde olur. Liste: ne çalışmalı, hangi kontrol bunu kanıtlar, neye dokunulmayacak.
+- **İstediğin şeyin sahibi sensin.** Claude Code ekibinin kuralı: ajanı çağıran kişi, ajan değişikliğin ne kadarını yazmış ya da denetlemiş olursa olsun, değişiklikten sorumludur ([Anthropic, Kasım 2026](https://claude.dev/blog/the-work-after-you-open-a-pr/)).

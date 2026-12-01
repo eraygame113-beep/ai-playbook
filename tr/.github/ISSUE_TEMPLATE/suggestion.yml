@@ -1,0 +1,31 @@
+name: Öneri
+description: Derslerde yanlış, eksik ya da belirsiz bir şey var
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Ne tür bir öneri?
+      options:
+        - Bir şey yanlış ya da eskimiş
+        - Bir ders eksik
+        - Bir şey belirsiz
+        - Kurulum ya da check-up çalışmadı
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Nerede?
+      description: Varsa dosya ya da ders numarası
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne oldu, ya da ne değişmeli?
+      description: Yanarak öğrendiğin bir dersse, ne olduğunu ve sana neye mal olduğunu yaz.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Kaynak (isteğe bağlı)
+      description: Varsa herkesin açabileceği bir bağlantı

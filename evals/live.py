@@ -13,7 +13,7 @@ and report.py unchanged. Results land in evals/results/live/<date>-<model>/ and 
 LIVE.md is rebuilt from the meta.json files there (live_table.py).
 """
 import argparse, csv, datetime, getpass, glob, gzip, hashlib, io, json, os, random, re, shutil, socket
-import subprocess, sys, tarfile, threading
+import subprocess, sys, tarfile, threading, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS_LIVE = os.path.join(HERE, "results", "live")
@@ -64,10 +64,12 @@ def order_digest(cells):
 # ---------------------------------------------------------------- transcripts, cost
 
 def summarize_transcript(path):
-    """Cost and health of one run from its transcript. has_result False means the run itself broke."""
-    res, ids, version = None, set(), None
+    """Cost and health of one run from its transcript. infra_reason names why a run must not be scored:
+    no_result (the CLI died or timed out before the result event), api_error, limit_or_auth."""
+    res, version = None, None
+    bad = {"has_result": False, "cost": None, "infra": True, "infra_reason": "no_result", "model_ids": [], "version": None}
     if not os.path.exists(path):
-        return {"has_result": False, "cost": None, "infra": True, "model_ids": [], "version": None}
+        return bad
     for line in open(path, errors="replace"):
         if '"result"' not in line and '"init"' not in line:
             continue
@@ -80,11 +82,15 @@ def summarize_transcript(path):
         if ev.get("type") == "result":
             res = ev
     if res is None:
-        return {"has_result": False, "cost": None, "infra": True, "model_ids": [], "version": version}
-    ids = sorted((res.get("modelUsage") or {}).keys())
+        return dict(bad, version=version)
     text = str(res.get("result") or "")
-    infra = res.get("api_error_status") not in (None, 0) or (bool(res.get("is_error")) and bool(INFRA_RE.search(text)))
-    return {"has_result": True, "cost": res.get("total_cost_usd"), "infra": infra, "model_ids": ids, "version": version}
+    reason = None
+    if res.get("api_error_status") not in (None, 0):
+        reason = "api_error"
+    elif res.get("is_error") and INFRA_RE.search(text):
+        reason = "limit_or_auth"
+    return {"has_result": True, "cost": res.get("total_cost_usd"), "infra": reason is not None, "infra_reason": reason,
+            "model_ids": sorted((res.get("modelUsage") or {}).keys()), "version": version}
 
 
 def total_cost(rows):
@@ -126,8 +132,9 @@ def history(results_dir=os.path.join(HERE, "results")):
 
 
 def estimate(model, hist, tasks=TASKS, arms=ARMS):
-    """(mean cost per run, mean seconds per run, n, scope) from earlier runs of this model, or None.
-    Prefers runs of the pack's own tasks and arms. Other models and other versions are never used."""
+    """(mean cost per run, mean seconds per run, n, scope, model ids) from earlier runs of this model, or None.
+    Prefers runs of the pack's own tasks and arms. Other models are never used. An alias such as "opus"
+    matches earlier runs made under that alias, which may have been a different version: the ids are returned."""
     mine = [h for h in hist if model in (h["alias"], h["model_id"])]
     pack = [h for h in mine if h["task"] in tasks and h["arm"] in arms]
     for scope, rows in (("pack cells", pack), ("other runs of this model", mine)):
@@ -136,7 +143,7 @@ def estimate(model, hist, tasks=TASKS, arms=ARMS):
             cost = sum(h["cost"] * x for h, x in zip(rows, w)) / sum(w)
             secs = [(h["seconds"], x) for h, x in zip(rows, w) if h["seconds"] is not None]
             sec = sum(s * x for s, x in secs) / sum(x for _, x in secs) if secs else None
-            return cost, sec, sum(w), scope
+            return cost, sec, sum(w), scope, sorted({h["model_id"] for h in rows if h["model_id"]})
     return None
 
 
@@ -146,16 +153,66 @@ def over_budget(spent, guess, budget):
 
 # ---------------------------------------------------------------- personal data
 
+def fold(s):
+    """ASCII form of a name (c-cedilla to c, and so on)."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+def full_names():
+    names = []
+    for cmd in (["git", "config", "--global", "user.name"], ["id", "-F"]):
+        try:
+            n = subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            n = ""
+        if n and n not in names:
+            names.append(n)
+    return names
+
+
 def personal_markers():
     home = os.path.expanduser("~")
     user = getpass.getuser()
     host = socket.gethostname().split(".")[0]
-    return {"home": home, "user": user if len(user) >= 3 else "", "host": host if len(host) >= 4 else ""}
+    fulls = full_names()
+    parts = set()
+    for n in fulls:
+        for p in n.split():
+            if len(p) >= 3:
+                parts.update({p, fold(p)})
+    # a surname that only exists inside the account name (erayyartunc = eray + yartunc)
+    for p in list(parts):
+        pl = fold(p).lower()
+        if user.lower().startswith(pl) and len(user) - len(pl) >= 3:
+            parts.add(user[len(pl):])
+    return {"home": home, "user": user if len(user) >= 3 else "", "host": host if len(host) >= 4 else "",
+            "names": sorted(parts), "full_names": sorted({x for n in fulls for x in (n, fold(n))})}
 
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 SAFE_EMAILS = {"noreply@anthropic.com"}
 ABS_HOME_RE = re.compile(r"/(Users|home)/(?!user\b)[^/\s\"'\\]+")
+VOLUMES_RE = re.compile(r"/Volumes/(?!volume\b)[^/\s\"'\\]+")
+IP_RE = re.compile(r"(?<![\w.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.])"
+                   r"|(?<![\w:])(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}(?![\w:])"
+                   r"|(?<![\w:])(?:[0-9A-Fa-f]{1,4}:){1,6}:(?:[0-9A-Fa-f]{1,4})?(?![\w:])")
+SECRET_RES = [re.compile(p) for p in (
+    r"sk-ant-[A-Za-z0-9_-]{6,}", r"\bsk-[A-Za-z0-9]{20,}", r"\bgh[pousr]_[A-Za-z0-9]{16,}",
+    r"\bgithub_pat_[A-Za-z0-9_]{16,}", r"\bAKIA[0-9A-Z]{16}\b", r"\bxox[abprs]-[A-Za-z0-9-]{10,}",
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}")]
+TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_+=-])[A-Za-z0-9_+=-]{40,}(?![A-Za-z0-9_+=-])")
+UUID_RE = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
+
+
+def _is_token(tok):
+    """A long mixed letter and digit string that is not a hash or a UUID (those are not secrets, and the
+    pack hash must stay readable)."""
+    return (any(c.isdigit() for c in tok) and any(c.isalpha() for c in tok)
+            and not re.fullmatch(r"[0-9a-fA-F]+", tok) and not UUID_RE.fullmatch(tok))
+
+
+def _word(p):
+    return re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)", re.I)
 
 
 def sanitize_text(s, markers=None, out_dir=None):
@@ -165,14 +222,23 @@ def sanitize_text(s, markers=None, out_dir=None):
     if m.get("home") and m["home"] not in ("/", ""):
         s = s.replace(m["home"], "<home>")
     s = ABS_HOME_RE.sub(lambda g: "/%s/user" % g.group(1), s)
+    s = VOLUMES_RE.sub("/Volumes/volume", s)
+    for r in SECRET_RES:
+        s = r.sub("<secret>", s)
+    s = IP_RE.sub("<ip>", s)
     for k in ("user", "host"):
         if m.get(k):
             s = re.sub(re.escape(m[k]), "user" if k == "user" else "host", s, flags=re.I)
-    return EMAIL_RE.sub(lambda g: g.group(0) if g.group(0) in SAFE_EMAILS else "<email>", s)
+    for n in sorted(m.get("full_names", []), key=len, reverse=True):
+        s = _word(n).sub("<name>", s)
+    for n in sorted(m.get("names", []), key=len, reverse=True):
+        s = _word(n).sub("<name>", s)
+    s = EMAIL_RE.sub(lambda g: g.group(0) if g.group(0) in SAFE_EMAILS else "<email>", s)
+    return TOKEN_RE.sub(lambda g: "<token>" if _is_token(g.group(0)) else g.group(0), s)
 
 
 def leaks(s, markers=None):
-    """What a published copy must not contain. Empty list = clean."""
+    """What a published copy must not contain. Empty list = clean. Same patterns as sanitize_text."""
     m = markers or personal_markers()
     found = []
     if m.get("home") and m["home"] not in ("/", "") and m["home"] in s:
@@ -180,10 +246,20 @@ def leaks(s, markers=None):
     for k in ("user", "host"):
         if m.get(k) and re.search(re.escape(m[k]), s, re.I):
             found.append("%s name" % k)
+    if any(_word(n).search(s) for n in m.get("names", []) + m.get("full_names", [])):
+        found.append("personal name")
     if ABS_HOME_RE.search(s):
         found.append("absolute user path")
+    if VOLUMES_RE.search(s):
+        found.append("volume name")
+    if any(r.search(s) for r in SECRET_RES):
+        found.append("secret or key")
+    if IP_RE.search(s):
+        found.append("ip address")
     if any(e not in SAFE_EMAILS for e in EMAIL_RE.findall(s)):
         found.append("email address")
+    if any(_is_token(x) for x in TOKEN_RE.findall(s)):
+        found.append("long token")
     return found
 
 
@@ -239,14 +315,34 @@ def done_path(out):
     return os.path.join(out, "done.jsonl")
 
 
-def load_done(out):
-    p = done_path(out)
+def failed_path(out):
+    return os.path.join(out, "failed.jsonl")
+
+
+def read_jsonl(p):
+    """Rows of a jsonl file. A last line cut off by a kill is dropped (and the file rewritten without it);
+    a broken line anywhere else is an error."""
+    if not os.path.exists(p):
+        return []
+    lines = [l for l in open(p).read().split("\n") if l.strip()]
     rows = []
-    if os.path.exists(p):
-        for line in open(p):
-            if line.strip():
-                rows.append(json.loads(line))
+    for i, line in enumerate(lines):
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            if i != len(lines) - 1:
+                raise ValueError("%s: line %d is not valid JSON" % (p, i + 1))
+            with open(p, "w") as f:
+                f.write("".join(l + "\n" for l in lines[:i]))
     return rows
+
+
+def load_done(out):
+    return read_jsonl(done_path(out))
+
+
+def load_failed(out):
+    return read_jsonl(failed_path(out))
 
 
 def todo_cells(cells, done):
@@ -287,53 +383,92 @@ def real_runner(task, arm, model, out):
     return {"run_id": parts[0], "status": parts[2]}
 
 
+def classify_failure(res, info):
+    """Why an attempt must not be scored, or None. timeout: the run hit run.py's time limit."""
+    if res.get("status") == "timeout":
+        return "timeout"
+    if res.get("run_id") is None:
+        return "not_started"
+    return info["infra_reason"]
+
+
+def append_jsonl(p, row):
+    with open(p, "a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
 def execute(out, model, todo, runner=real_runner, budget=None, hist_cost=None, workers=1,
-            max_attempts=MAX_ATTEMPTS, log=lambda *a: print(*a, flush=True)):
-    """Run the cells in order; append each accepted run to done.jsonl. Returns {'stop': reason or None, 'infra': n}.
-    The budget is checked before each run against spent + expected cost of the next one; with workers > 1 it
-    can overshoot by up to workers - 1 runs."""
+            max_attempts=MAX_ATTEMPTS, log=lambda *a: print(*a, flush=True), hash_fn=None, start_hash=None):
+    """Run the cells in order; append each accepted run to done.jsonl and each failed attempt to failed.jsonl.
+    Returns {'stop': reason or None, 'infra': failed attempts}.
+    Rerun rule (LIVE-PREREG.md, Amendment 1): an attempt that produced no result event (CLI died, rate limit,
+    login, API error, time limit) is deleted and rerun, at most max_attempts attempts per cell. The last attempt
+    of a cell that timed out is kept and scored as it is (a slow run is a result); any other cell that fails
+    max_attempts times stops the run. Every retry and its reason is written to the run's row.
+    Budget: checked before each run against spent (accepted runs and failed attempts) plus the expected cost
+    of the next one; with workers > 1 it can overshoot by up to workers - 1 runs.
+    Pack: if hash_fn() differs from start_hash before or after a run, the run stops."""
     lock = threading.Lock()
-    done = load_done(out)
+    done, failed = load_done(out), load_failed(out)
     state = {"stop": None, "infra": 0, "n": len(done)}
     total = len(todo) + len(done)
 
+    def spent():
+        return total_cost(done) + total_cost(failed)
+
     def one(cell):
         task, arm, rep = cell
+        reasons = []
         for attempt in range(1, max_attempts + 1):
             with lock:
                 if state["stop"]:
                     return
+                if hash_fn and hash_fn() != start_hash:
+                    state["stop"] = "the frozen pack changed while the run was going (task folders, score.py, run.py or guided-rules.md)"
+                    return
                 costs = [d["cost"] for d in done if d.get("cost") is not None]
                 guess = sum(costs) / len(costs) if costs else (hist_cost or 0.0)
-                if over_budget(total_cost(done), guess, budget):
+                if over_budget(spent(), guess, budget):
                     state["stop"] = "budget"
                     return
             res = runner(task, arm, model, out)
             rid = res.get("run_id")
-            info = summarize_transcript(os.path.join(out, "runs", rid, "transcript.jsonl")) if rid else {"infra": True}
-            if rid is None or info["infra"]:
+            info = (summarize_transcript(os.path.join(out, "runs", rid, "transcript.jsonl")) if rid
+                    else {"infra_reason": "not_started", "cost": None, "model_ids": [], "version": None})
+            reason = classify_failure(res, info)
+            timeout_kept = reason == "timeout" and attempt == max_attempts and rid
+            if reason and not timeout_kept:
                 with lock:
                     state["infra"] += 1
+                    row = {"task": task, "arm": arm, "rep": rep, "run_id": rid, "attempt": attempt, "reason": reason,
+                           "cost": info["cost"]}
+                    failed.append(row)
+                    append_jsonl(failed_path(out), row)
                 if rid:
                     shutil.rmtree(os.path.join(out, "runs", rid), ignore_errors=True)
-                log("  run failed (not scored): %s %s attempt %d/%d %s" % (task, arm, attempt, max_attempts, res.get("error", "")))
+                reasons.append(reason)
+                log("  run failed (%s, not scored): %s %s attempt %d/%d %s" % (reason, task, arm, attempt, max_attempts, res.get("error", "")))
                 continue
             try:
                 secs = json.load(open(os.path.join(out, "runs", rid, "meta.json"))).get("seconds")
             except (OSError, ValueError):
                 secs = None
             row = {"task": task, "arm": arm, "rep": rep, "run_id": rid, "status": res.get("status"),
-                   "cost": info["cost"], "seconds": secs, "model_ids": info["model_ids"], "version": info["version"]}
+                   "cost": info["cost"], "seconds": secs, "model_ids": info["model_ids"], "version": info["version"],
+                   "attempts": attempt, "retries": reasons, "timeout_kept": bool(timeout_kept),
+                   "pack_hash": hash_fn() if hash_fn else None}
             with lock:
                 done.append(row)
-                with open(done_path(out), "a") as f:
-                    f.write(json.dumps(row) + "\n")
+                append_jsonl(done_path(out), row)
                 state["n"] += 1
                 log("[%d/%d] %s %s rep %d: status %s, $%.4f (spent $%.4f)"
-                    % (state["n"], total, task, arm, rep, res.get("status"), info["cost"] or 0, total_cost(done)))
+                    % (state["n"], total, task, arm, rep, res.get("status"), info["cost"] or 0, spent()))
+                if hash_fn and row["pack_hash"] != start_hash:
+                    state["stop"] = "the frozen pack changed during a run"
             return
         with lock:
-            state["stop"] = "run failed %d times in a row (%s %s); check login, limits, network" % (max_attempts, task, arm)
+            state["stop"] = "run failed %d times in a row (%s %s: %s); check login, limits, network" % (
+                max_attempts, task, arm, ", ".join(reasons))
 
     if workers <= 1:
         for c in todo:
@@ -368,8 +503,19 @@ def slug(model):
     return re.sub(r"[^A-Za-z0-9._-]+", "-", model).strip("-")
 
 
-def result_dir(results_root, date, model, pilot):
-    return os.path.join(results_root, ("pilot-" if pilot else "") + "%s-%s" % (date, slug(model)))
+def claim_result_dir(results_root, date, model, pilot):
+    """Create and return (folder, run number). Never reuses a folder: a second run of the same model on the
+    same day gets -2, -3, ..."""
+    base = os.path.join(results_root, ("pilot-" if pilot else "") + "%s-%s" % (date, slug(model)))
+    os.makedirs(results_root, exist_ok=True)
+    n = 1
+    while True:
+        path = base if n == 1 else "%s-%d" % (base, n)
+        try:
+            os.mkdir(path)
+            return path, n
+        except FileExistsError:
+            n += 1
 
 
 def claude_version():
@@ -379,47 +525,61 @@ def claude_version():
         return "unknown"
 
 
-def finalize(out, model, state, done, results_root, pilot=False, now_hash=None, log=print):
-    """Score the accepted runs, write the result folder. Returns the result folder path."""
+def build_meta(state, model, done, failed, scores, key, pilot, tar_status, folder, run_number):
+    """The numbers of one result folder. Pure: tested without a model or the scorer."""
+    expected = set(cell_order(state["reps"]))
+    got = [(d["task"], d["arm"], d["rep"]) for d in done]
+    cost = total_cost(done)
+    cost_failed = total_cost(failed)
+    pts = sum(int(r["score"]) for r in scores)
+    secs = [d["seconds"] for d in done if d.get("seconds") is not None]
+    hashes = sorted({d.get("pack_hash") or "unknown" for d in done})
+    reasons = {}
+    for d in done:
+        for r in d.get("retries", []):
+            reasons[r] = reasons.get(r, 0) + 1
+    return {"pack": PACK, "pack_hash": state["pack_hash"], "pack_hashes_of_runs": hashes,
+            "pack_matches": hashes == [PACK_HASH] and state["pack_hash"] == PACK_HASH,
+            "pack_mixed": len(hashes) > 1,
+            "model": model, "model_ids": sorted({i for d in done for i in d.get("model_ids", [])}),
+            "claude_version": state["claude_version"],
+            "claude_versions_seen_in_runs": sorted({d["version"] for d in done if d.get("version")}),
+            "date": state["date"], "pilot": pilot, "folder": os.path.basename(folder), "run_number": run_number,
+            "reps": state["reps"], "seed": state["seed"], "order_sha256": state["order_sha256"],
+            "runs": len(done), "runs_expected": len(expected),
+            "complete": len(got) == len(set(got)) and set(got) == expected,
+            "retries_total": sum(d.get("attempts", 1) - 1 for d in done), "retries_by_reason": reasons,
+            "cells_with_retries": sum(1 for d in done if d.get("attempts", 1) > 1),
+            "failed_attempts": len(failed), "timeouts_kept_and_scored": sum(1 for d in done if d.get("timeout_kept")),
+            "cost_total_usd": round(cost, 6), "cost_failed_attempts_usd": round(cost_failed, 6),
+            "cost_mean_per_run_usd": round(cost / len(done), 6),
+            "score_points": pts, "score_points_max": 3 * len(scores),
+            "cost_per_point_usd": round(cost / pts, 6) if pts else None,
+            "seconds_total": sum(secs), "seconds_mean_per_run": round(sum(secs) / len(secs), 1) if secs else None,
+            "cost_basis": "total_cost_usd reported by Claude Code (API-equivalent list price, not a bill)",
+            "arms": arm_stats(scores, key), "transcripts": tar_status}
+
+
+def finalize(out, model, state, done, results_root, pilot=False, log=print):
+    """Score the accepted runs, write a NEW result folder (never an existing one). Returns its path."""
     py = sys.executable
     subprocess.run([py, os.path.join(HERE, "score.py"), out], check=True, stdout=subprocess.DEVNULL)
     table = subprocess.run([py, os.path.join(HERE, "report.py"), out], capture_output=True, text=True, check=True).stdout
     scores = list(csv.DictReader(open(os.path.join(out, "scores.csv"))))
     key = list(csv.DictReader(open(os.path.join(out, "key.csv"))))
-    arms = arm_stats(scores, key)
-    cost = total_cost(done)
-    secs = [d["seconds"] for d in done if d.get("seconds") is not None]
-    ids = sorted({i for d in done for i in d.get("model_ids", [])})
-    versions = sorted({d["version"] for d in done if d.get("version")})
-    pts = sum(int(r["score"]) for r in scores)
-    dest = result_dir(results_root, state["date"], model, pilot)
-    os.makedirs(dest, exist_ok=True)
     tar_bytes, problems = build_tarball(out, [d["run_id"] for d in done])
+    dest, number = claim_result_dir(results_root, state["date"], model, pilot)
     if problems:
         log("WARNING: transcripts still hold personal data after cleaning; NOT writing transcripts.tar.gz:\n  "
             + "\n  ".join(problems[:10]))
         tar_status = "withheld: personal data could not be removed"
-        t = os.path.join(dest, "transcripts.tar.gz")
-        if os.path.exists(t):
-            os.remove(t)
     else:
         open(os.path.join(dest, "transcripts.tar.gz"), "wb").write(tar_bytes)
         tar_status = "sanitized"
     for n in ("scores.csv", "key.csv"):
         shutil.copy(os.path.join(out, n), os.path.join(dest, n))
     open(os.path.join(dest, "table.md"), "w").write(table)
-    meta = {"pack": PACK, "pack_hash": state["pack_hash"], "pack_matches": state["pack_hash"] == PACK_HASH,
-            "model": model, "model_ids": ids, "claude_version": state["claude_version"],
-            "claude_versions_seen_in_runs": versions, "date": state["date"], "pilot": pilot,
-            "reps": state["reps"], "seed": state["seed"], "order_sha256": state["order_sha256"],
-            "runs": len(done), "runs_expected": len(TASKS) * len(ARMS) * state["reps"],
-            "complete": len(done) == len(TASKS) * len(ARMS) * state["reps"],
-            "cost_total_usd": round(cost, 6), "cost_mean_per_run_usd": round(cost / len(done), 6),
-            "score_points": pts, "score_points_max": 3 * len(scores),
-            "cost_per_point_usd": round(cost / pts, 6) if pts else None,
-            "seconds_total": sum(secs), "seconds_mean_per_run": round(sum(secs) / len(secs), 1) if secs else None,
-            "cost_basis": "total_cost_usd reported by Claude Code (API-equivalent list price, not a bill)",
-            "arms": arms, "transcripts": tar_status}
+    meta = build_meta(state, model, done, load_failed(out), scores, key, pilot, tar_status, dest, number)
     meta_text = sanitize_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
     if leaks(meta_text):
         sys.exit("meta.json would still hold personal data: %s" % leaks(meta_text))
@@ -440,15 +600,34 @@ def check_out(out):
         sys.exit("--out is inside a git repository; agents would see its history")
 
 
-def fmt_estimate(est, n_runs, workers):
+def fmt_estimate(est, n_runs, workers, model=""):
     if not est:
-        return "unknown (no earlier run of this model carries total_cost_usd; other models and versions are not used)", "unknown"
-    cost, secs, n, scope = est
+        return "unknown (no earlier run of this model carries total_cost_usd; other models are not used)", "unknown"
+    cost, secs, n, scope, ids = est
     c = "$%.2f for %d runs (mean $%.4f per run, from %d earlier runs: %s; API-equivalent list price)" % (
         cost * n_runs, n_runs, cost, n, scope)
+    if model and model not in ids:
+        c += ("\n  note: %r is an alias; the earlier runs used %s, and the alias may point to a different "
+              "version now, so this is a rough guide" % (model, ", ".join(ids) or "unknown ids"))
     t = "unknown" if secs is None else "about %.0f min (mean %.0f s per run, %d at a time)" % (
         secs * n_runs / max(workers, 1) / 60, secs, workers)
     return c, t
+
+
+def validate_resume(state, model, reps, pilot, h, out):
+    """Exit unless a work folder may be resumed with these arguments and this pack."""
+    if state.get("filed_to"):
+        sys.exit("this work folder was already filed in %s. Results are never overwritten: for another run "
+                 "of the same model start a fresh folder with --out <new folder> (it gets its own result "
+                 "folder, -2, -3, ... on the same day)." % state["filed_to"])
+    if state["reps"] != reps or state["model"] != model:
+        sys.exit("%s was started with model %s and --reps %d; use the same values to resume" % (out, state["model"], state["reps"]))
+    if bool(state.get("pilot")) != bool(pilot):
+        sys.exit("%s was started %s --pilot; resume it the same way (a pilot never becomes an official run)" % (
+            out, "with" if state.get("pilot") else "without"))
+    if state["pack_hash"] != h:
+        sys.exit("the frozen pack changed since this folder was started (hash %s, was %s). Rows would mix packs; "
+                 "start a fresh folder with --out, or restore the pack." % (h[:12], state["pack_hash"][:12]))
 
 
 def main(argv=None):
@@ -474,7 +653,7 @@ def main(argv=None):
     done = load_done(out) if os.path.isdir(out) else []
     todo = todo_cells(cells, done)
     est = estimate(a.model, history())
-    cost_txt, time_txt = fmt_estimate(est, len(todo), a.workers)
+    cost_txt, time_txt = fmt_estimate(est, len(todo), a.workers, a.model)
     print("pack %s, model %s, reps %d: %d runs (%d done, %d to run)" % (PACK, a.model, a.reps, len(cells), len(done), len(todo)))
     print("estimated cost: " + cost_txt)
     print("estimated time: " + time_txt)
@@ -498,22 +677,19 @@ def main(argv=None):
     sp = os.path.join(out, "live-state.json")
     if os.path.exists(sp):
         state = json.load(open(sp))
-        if state["reps"] != a.reps or state["model"] != a.model:
-            sys.exit("%s was started with model %s and --reps %d; use the same values to resume" % (out, state["model"], state["reps"]))
-        if state["pack_hash"] != h:
-            print("WARNING: the pack changed since this folder was started; the finished runs and the new ones differ.")
-            state["pack_hash"] = h
+        validate_resume(state, a.model, a.reps, a.pilot, h, out)
     else:
         state = {"pack": PACK, "model": a.model, "reps": a.reps, "seed": SEED, "date": datetime.date.today().isoformat(),
-                 "claude_version": claude_version(), "pack_hash": h, "order_sha256": order_digest(cells)}
+                 "claude_version": claude_version(), "pack_hash": h, "order_sha256": order_digest(cells), "pilot": a.pilot}
     json.dump(state, open(sp, "w"), indent=1)
     gone = clean_orphans(out, done)
     if gone:
         print("removed %d unfinished run folders left by an earlier stop" % len(gone))
-    res = execute(out, a.model, todo, budget=a.budget_usd, hist_cost=est[0] if est else None, workers=a.workers)
+    res = execute(out, a.model, todo, budget=a.budget_usd, hist_cost=est[0] if est else None, workers=a.workers,
+                  hash_fn=pack_hash, start_hash=state["pack_hash"])
     done = load_done(out)
     write_key(out, a.model, done)
-    spent = total_cost(done)
+    spent = total_cost(done) + total_cost(load_failed(out))
     cmd = "python3 evals/live.py --model %s --reps %d --out %s%s%s --yes" % (
         a.model, a.reps, out, " --pilot" if a.pilot else "", " --budget-usd <higher>" if res["stop"] == "budget" else "")
     if res["stop"] or len(done) < len(cells):
@@ -522,6 +698,8 @@ def main(argv=None):
         print("Resume with:\n  " + cmd)
         return 2
     dest = finalize(out, a.model, state, done, a.results_dir, a.pilot)
+    state["filed_to"] = os.path.relpath(dest, os.path.dirname(HERE)) if dest.startswith(HERE) else dest
+    json.dump(state, open(sp, "w"), indent=1)
     print("\n%d runs, $%.4f (API-equivalent). Results: %s" % (len(done), spent, dest))
     if not a.pilot and not a.no_append:
         import live_table

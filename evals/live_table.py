@@ -7,6 +7,10 @@ Rows whose frozen pack differs from live-v1 go into a separate table: they are n
 """
 import glob, json, os, sys
 
+HERE_ = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE_)
+import stats  # noqa: E402  (wilson interval for counts)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = "<!-- live-table:start -->", "<!-- live-table:end -->"
 COLS = ["tidy+none", "messy+none", "messy+full", "stale+none", "conflict+none"]
@@ -32,6 +36,27 @@ def cell(m, arm):
     return "%.2f (n=%d)" % (s["mean"], s["n"]) if s else "-"
 
 
+def label(m):
+    n = m.get("run_number", 1)
+    return m["date"] + (" (run %d)" % n if n > 1 else "")
+
+
+def hidden_cell(m, arm):
+    s = m["arms"].get(arm)
+    if not s:
+        return "-"
+    lo, hi = stats.wilson(s["hidden_pass"], s["n"])
+    return "%d/%d (%.0f-%.0f%%)" % (s["hidden_pass"], s["n"], 100 * lo, 100 * hi)
+
+
+def hidden_table(ms):
+    head = ["Date", "Model"] + ["tidy", "messy", "messy + rules file", "stale", "conflict"]
+    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for m in ms:
+        out.append("| " + " | ".join([label(m), m["model"]] + [hidden_cell(m, c) for c in COLS]) + " |")
+    return "\n".join(out)
+
+
 def row(m):
     a = m["arms"]
     drop = "%.2f" % (a["tidy+none"]["mean"] - a["messy+none"]["mean"]) if "tidy+none" in a and "messy+none" in a else "-"
@@ -39,7 +64,7 @@ def row(m):
     ids = ", ".join(m.get("model_ids") or [])
     model = m["model"] + (" (%s)" % ids if ids and ids != m["model"] else "")
     perpt = m.get("cost_per_point_usd")
-    return [m["date"], model, m.get("claude_version", "?")] + [cell(m, c) for c in COLS] + [
+    return [label(m), model, m.get("claude_version", "?")] + [cell(m, c) for c in COLS] + [
         drop, diff, "$%.3f" % m["cost_mean_per_run_usd"], "$%.4f" % perpt if perpt is not None else "-"]
 
 
@@ -53,6 +78,9 @@ def render(rows, other):
     if not rows and not other:
         return "_No official rows yet._"
     parts = [table(rows) if rows else "_No official rows yet._"]
+    if rows:
+        parts.append("\nHidden tests passed per arm (passes/runs, 95% Wilson interval; exact tests between two rows: "
+                     "`stats.fisher`, by hand):\n\n" + hidden_table(rows))
     if other:
         parts.append("\nRows from a pack that is not identical to `live-v1` (not comparable with the rows above):\n\n" + table(other))
     return "\n".join(parts)

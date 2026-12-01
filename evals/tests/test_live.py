@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import live, live_table  # noqa: E402
 
-MARK = {"home": "/Users/jane", "user": "jane", "host": "janes-mac"}
+MARK = {"home": "/Users/jane", "user": "jane", "host": "janes-mac", "names": ["Jane", "Roe"], "full_names": ["Jane Roe"]}
 
 
 def write_run(out, rid, cost=1.0, result=True, extra=None, seconds=10):
@@ -126,9 +126,9 @@ class Cost(Tmp):
             f.write("run_id,task,model,arm\nx0,t1-last-edit,haiku,tidy+none\nx1,t2-dead-test,haiku,messy+none\n"
                     "x2,t1-last-edit,sonnet,tidy+none\n")
         h = live.history(os.path.join(self.tmp, "results"))
-        cost, secs, n, scope = live.estimate("haiku", h)
+        cost, secs, n, scope, ids = live.estimate("haiku", h)
         self.assertAlmostEqual(cost, 0.02)
-        self.assertEqual((n, scope, secs), (2, "pack cells", 10))
+        self.assertEqual((n, scope, secs, ids), (2, "pack cells", 10, ["claude-test-1"]))
         self.assertIsNone(live.estimate("opus", h))
         self.assertAlmostEqual(live.estimate("claude-test-1", h)[0], (0.01 + 0.03 + 0.5) / 3)  # by model id too
 
@@ -284,6 +284,23 @@ class Table(Tmp):
         self.assertIn("haiku (claude-x-1)", t)
         self.assertNotIn("old", t)
 
+    def test_drop_and_difference_values(self):
+        arms = {"tidy+none": 2.9, "messy+none": 1.4, "messy+full": 1.5, "stale+none": 2.7, "conflict+none": 1.9}
+        m = {"date": "2026-12-01", "model": "x", "claude_version": "2.1", "cost_mean_per_run_usd": 0.01, "cost_per_point_usd": 0.005,
+             "arms": {a: {"n": 9, "sum": 0, "mean": v, "hidden_pass": 9} for a, v in arms.items()}}
+        r = live_table.row(m)
+        self.assertEqual(r[8], "1.50")    # tidy minus messy: positive means the mess costs points
+        self.assertEqual(r[9], "-0.80")   # conflict minus stale: negative means the rule costs more
+        self.assertEqual(r[3:8], ["2.90 (n=9)", "1.40 (n=9)", "1.50 (n=9)", "2.70 (n=9)", "1.90 (n=9)"])
+        self.assertEqual((r[10], r[11]), ("$0.010", "$0.0050"))
+
+    def test_run_number_and_hidden_interval_columns(self):
+        self.meta("2026-12-01-haiku-2")
+        rows, _ = live_table.load(os.path.join(self.tmp, "live"))
+        rows[0]["run_number"] = 2
+        self.assertEqual(live_table.row(rows[0])[0], "2026-12-01 (run 2)")
+        self.assertEqual(live_table.hidden_cell(rows[0], "tidy+none"), "9/9 (70-100%)")
+
     def test_arm_stats(self):
         s = live.arm_stats([{"run_id": "a", "score": "3", "c1": "1"}, {"run_id": "b", "score": "1", "c1": "0"}],
                            [{"run_id": "a", "arm": "x"}, {"run_id": "b", "arm": "x"}])
@@ -304,6 +321,267 @@ class Isolation(unittest.TestCase):
         os.system("git init -q '%s'" % tmp)
         with self.assertRaises(SystemExit):
             live.check_out(os.path.join(tmp, "sub", "out"))
+
+
+# ---------------------------------------------------------------- review round 1 (1 December 2026)
+
+class Collision(Tmp):
+    def test_result_folder_is_never_reused(self):
+        root = os.path.join(self.tmp, "res")
+        a, n1 = live.claim_result_dir(root, "2026-12-01", "haiku", False)
+        open(os.path.join(a, "keep.txt"), "w").write("first")
+        b, n2 = live.claim_result_dir(root, "2026-12-01", "haiku", False)
+        c, n3 = live.claim_result_dir(root, "2026-12-01", "haiku", False)
+        p, _ = live.claim_result_dir(root, "2026-12-01", "haiku", True)
+        self.assertEqual([os.path.basename(x) for x in (a, b, c, p)],
+                         ["2026-12-01-haiku", "2026-12-01-haiku-2", "2026-12-01-haiku-3", "pilot-2026-12-01-haiku"])
+        self.assertEqual((n1, n2, n3), (1, 2, 3))
+        self.assertEqual(open(os.path.join(a, "keep.txt")).read(), "first")
+
+    def test_filed_work_folder_refuses_another_run(self):
+        st = {"reps": 3, "model": "m", "pack_hash": "h", "filed_to": "evals/results/live/x"}
+        with self.assertRaises(SystemExit):
+            live.validate_resume(st, "m", 3, False, "h", "/tmp/o")
+
+
+class ResumeRules(unittest.TestCase):
+    def test_pilot_state_is_not_inherited_by_official_runs(self):
+        st = {"reps": 1, "model": "m", "pack_hash": "h", "pilot": True}
+        with self.assertRaises(SystemExit):
+            live.validate_resume(st, "m", 1, False, "h", "/tmp/o")
+        live.validate_resume(st, "m", 1, True, "h", "/tmp/o")  # resuming the pilot as a pilot is fine
+        with self.assertRaises(SystemExit):
+            live.validate_resume({"reps": 3, "model": "m", "pack_hash": "h", "pilot": False}, "m", 3, True, "h", "/tmp/o")
+
+    def test_changed_pack_blocks_resume(self):
+        with self.assertRaises(SystemExit):
+            live.validate_resume({"reps": 3, "model": "m", "pack_hash": "old"}, "m", 3, False, "new", "/tmp/o")
+
+
+class Jsonl(Tmp):
+    def test_cut_last_line_is_dropped(self):
+        p = live.done_path(self.out)
+        open(p, "w").write('{"a": 1}\n{"a": 2}\n{"task": "t1')
+        self.assertEqual(live.load_done(self.out), [{"a": 1}, {"a": 2}])
+        self.assertEqual(open(p).read(), '{"a": 1}\n{"a": 2}\n')  # file repaired, next append is clean
+
+    def test_broken_middle_line_is_an_error(self):
+        open(live.done_path(self.out), "w").write('{"a": 1}\nnot json\n{"a": 3}\n')
+        with self.assertRaises(ValueError):
+            live.load_done(self.out)
+
+
+class PackPerRun(Tmp):
+    def test_rows_record_the_hash(self):
+        live.execute(self.out, "m", live.cell_order(1)[:2], runner=FakeRunner(), hash_fn=lambda: "H", start_hash="H",
+                     log=lambda *_: None)
+        self.assertEqual({d["pack_hash"] for d in live.load_done(self.out)}, {"H"})
+
+    def test_pack_change_mid_run_stops(self):
+        calls = {"n": 0}
+
+        def h():
+            calls["n"] += 1
+            return "H" if calls["n"] <= 4 else "X"  # 2 cells use 2 calls each, the 3rd cell sees X
+        res = live.execute(self.out, "m", live.cell_order(1), runner=FakeRunner(), hash_fn=h, start_hash="H",
+                           log=lambda *_: None)
+        self.assertIn("pack changed", res["stop"])
+        self.assertEqual(len(live.load_done(self.out)), 2)
+
+    def test_pack_change_during_a_run_is_recorded_and_stops(self):
+        seq = iter(["H", "X", "X", "X"])  # before: H, after the run: X
+        res = live.execute(self.out, "m", live.cell_order(1), runner=FakeRunner(), hash_fn=lambda: next(seq),
+                           start_hash="H", log=lambda *_: None)
+        self.assertIn("pack changed", res["stop"])
+        self.assertEqual([d["pack_hash"] for d in live.load_done(self.out)], ["X"])
+
+
+def fake_scores(done, pts=2, c1=1):
+    arm = {d["run_id"]: d["arm"] for d in done}
+    return ([{"run_id": d["run_id"], "score": str(pts), "c1": str(c1)} for d in done],
+            [{"run_id": r, "arm": a} for r, a in arm.items()])
+
+
+def fake_done(reps=1, cost=0.3, h=None):
+    return [{"task": t, "arm": a, "rep": r, "run_id": "r%02d" % i, "cost": cost, "seconds": 10, "model_ids": ["claude-x-1"],
+             "version": "9", "attempts": 1, "retries": [], "pack_hash": h or live.PACK_HASH}
+            for i, (t, a, r) in enumerate(live.cell_order(reps))]
+
+
+STATE = {"reps": 1, "pack_hash": live.PACK_HASH, "claude_version": "9.9", "date": "2026-12-01", "seed": 1, "order_sha256": "x"}
+
+
+class BuildMeta(unittest.TestCase):
+    def meta(self, done, failed=(), pts=2):
+        s, k = fake_scores(done, pts)
+        return live.build_meta(STATE, "m", done, list(failed), s, k, False, "sanitized", "/x/2026-12-01-m", 1)
+
+    def test_complete_flag(self):
+        done = fake_done()
+        self.assertTrue(self.meta(done)["complete"])
+        self.assertFalse(self.meta(done[:-1])["complete"])
+        dup = done[:-1] + [dict(done[0], run_id="rdup")]  # right count, one cell twice, one missing
+        self.assertFalse(self.meta(dup)["complete"])
+        self.assertEqual(self.meta(done)["runs_expected"], 15)
+
+    def test_cost_per_point_divides_by_score_points(self):
+        m = self.meta(fake_done(cost=0.3), pts=2)  # 15 runs: $4.50 for 30 points
+        self.assertAlmostEqual(m["cost_total_usd"], 4.5)
+        self.assertAlmostEqual(m["cost_mean_per_run_usd"], 0.3)
+        self.assertAlmostEqual(m["cost_per_point_usd"], 0.15)
+        self.assertIsNone(self.meta(fake_done(), pts=0)["cost_per_point_usd"])
+
+    def test_pack_hashes(self):
+        done = fake_done()
+        self.assertTrue(self.meta(done)["pack_matches"])
+        mixed = [dict(d) for d in done]
+        mixed[3]["pack_hash"] = "other"
+        m = self.meta(mixed)
+        self.assertEqual((m["pack_matches"], m["pack_mixed"]), (False, True))
+        unknown = [dict(d) for d in done]
+        del unknown[0]["pack_hash"]
+        self.assertFalse(self.meta(unknown)["pack_matches"])
+
+    def test_retries_and_failed_attempts_are_visible(self):
+        done = fake_done()
+        done[0] = dict(done[0], attempts=3, retries=["timeout", "no_result"])
+        done[1] = dict(done[1], attempts=3, retries=["timeout", "timeout"], timeout_kept=True)
+        m = self.meta(done, failed=[{"cost": 1.5}, {"cost": None}])
+        self.assertEqual((m["retries_total"], m["cells_with_retries"], m["timeouts_kept_and_scored"]), (4, 2, 1))
+        self.assertEqual(m["retries_by_reason"], {"timeout": 3, "no_result": 1})
+        self.assertEqual((m["failed_attempts"], m["cost_failed_attempts_usd"]), (2, 1.5))
+
+
+class RerunRules(Tmp):
+    def test_failed_attempt_cost_counts_toward_the_budget(self):
+        class R(FakeRunner):
+            def __call__(s, task, arm, model, out):
+                s.calls.append((task, arm))
+                s.n += 1
+                rid = "r%03d" % s.n
+                if len(s.calls) == 1:  # first attempt: API error that still cost $5
+                    write_run(out, rid, 5.0, extra={"api_error_status": 500, "is_error": True})
+                else:
+                    write_run(out, rid, 1.0)
+                return {"run_id": rid, "status": 0}
+        res = live.execute(self.out, "m", live.cell_order(1), runner=R(), budget=5.5, log=lambda *_: None)
+        self.assertEqual(res["stop"], "budget")
+        self.assertEqual(len(live.load_done(self.out)), 1)  # 5 (failed) + 1 + expected 1 > 5.5
+        self.assertEqual(live.total_cost(live.load_failed(self.out)), 5.0)
+
+    def test_timeouts_are_rerun_then_kept_and_scored(self):
+        class R(FakeRunner):
+            def __call__(s, task, arm, model, out):
+                s.calls.append((task, arm))
+                s.n += 1
+                rid = "r%03d" % s.n
+                write_run(out, rid, result=False)
+                return {"run_id": rid, "status": "timeout"}
+        r = R()
+        res = live.execute(self.out, "m", live.cell_order(1)[:1], runner=r, log=lambda *_: None)
+        self.assertIsNone(res["stop"])
+        row = live.load_done(self.out)[0]
+        self.assertEqual((row["attempts"], row["retries"], row["timeout_kept"]), (3, ["timeout", "timeout"], True))
+        self.assertEqual(len(r.calls), live.MAX_ATTEMPTS)
+        self.assertEqual([f["reason"] for f in live.load_failed(self.out)], ["timeout", "timeout"])
+
+    def test_reasons_are_recorded_per_retry(self):
+        class R(FakeRunner):
+            def __call__(s, task, arm, model, out):
+                s.calls.append((task, arm))
+                s.n += 1
+                rid = "r%03d" % s.n
+                k = len(s.calls)
+                if k == 1:
+                    write_run(out, rid, extra={"api_error_status": 529, "is_error": True})
+                elif k == 2:
+                    write_run(out, rid, result=False)
+                else:
+                    write_run(out, rid)
+                return {"run_id": rid, "status": 0}
+        live.execute(self.out, "m", live.cell_order(1)[:1], runner=R(), log=lambda *_: None)
+        row = live.load_done(self.out)[0]
+        self.assertEqual((row["attempts"], row["retries"]), (3, ["api_error", "no_result"]))
+
+
+class EstimateNote(unittest.TestCase):
+    def test_alias_estimate_says_so(self):
+        est = (0.02, 10, 2, "pack cells", ["claude-test-1"])
+        self.assertIn("alias", live.fmt_estimate(est, 45, 1, "opus")[0])
+        self.assertNotIn("alias", live.fmt_estimate(est, 45, 1, "claude-test-1")[0])
+
+
+class PrivacyPatterns(unittest.TestCase):
+    CASES = {
+        "anthropic key": "key sk-ant-api03-AbCdEf123456_xyz",
+        "github token": "token ghp_" + "a1B2c3D4e5" * 4,
+        "github pat": "github_pat_11ABCDEFG0123456789_abcdefghijklmnopqrst",
+        "aws key": "AKIAIOSFODNN7EXAMPLE",
+        "ipv4": "ssh 192.168.1.20 and 10.0.0.5",
+        "ipv6 full": "addr 2001:db8:0:0:0:0:0:1 end",
+        "ipv6 short": "addr fe80::1 end",
+        "volume": "cp x /Volumes/MyDisk/secret/y",
+        "name pair": "written by Jane Roe today",
+        "surname alone": "mail to roe",
+        "long token": "Authorization: A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0U1v2",
+    }
+
+    def test_every_pattern_is_cleaned_and_detected(self):
+        for name, text in self.CASES.items():
+            self.assertTrue(live.leaks(text, MARK), "leaks() missed: " + name)
+            clean = live.sanitize_text(text, MARK)
+            self.assertEqual(live.leaks(clean, MARK), [], "left over after cleaning: %s -> %s" % (name, clean))
+            self.assertNotEqual(clean, text, name)
+
+    def test_harmless_text_is_untouched(self):
+        for ok in ("version 2.1.318 at 11:15:30", "std::string and a:b:c", "claude-haiku-5-5 toolu_01DNFMMnRzu3qdqPgkA2zDyu",
+                   "sha " + "ab12" * 16, "id 5a580ed2-cbf5-4a73-892e-f5936eb9d02e", "path /Volumes/volume/x and /Users/user/x",
+                   "mail noreply@anthropic.com", "frequency 127.0.0.1x"):
+            self.assertEqual(live.leaks(ok, MARK), [], ok)
+        self.assertEqual(live.sanitize_text("sha " + "ab12" * 16, MARK), "sha " + "ab12" * 16)
+
+    def test_surname_hidden_in_the_account_name_is_found(self):
+        with mock.patch.object(live, "full_names", lambda: ["Eray Yartunç"]), \
+                mock.patch.object(live.getpass, "getuser", lambda: "erayyartunc"):
+            m = live.personal_markers()
+        for x in ("Eray", "Yartunç", "Yartunc", "yartunc"):
+            self.assertIn(x, m["names"])
+        clean = live.sanitize_text("by Eray Yartunç, Yartunc and yartunc", m)
+        self.assertEqual(live.leaks(clean, m), [])
+        self.assertNotIn("artun", clean.lower())
+
+
+class FinalizeEndToEnd(Tmp):
+    """finalize with the real score.py and report.py on 15 untouched copies of the task projects."""
+
+    def make(self):
+        done = []
+        for i, (task, arm, rep) in enumerate(live.cell_order(1)):
+            rid = "r%02d" % i
+            write_run(self.out, rid, 0.2)
+            shutil.copytree(os.path.join(live.HERE, "tasks", task, "project"), os.path.join(self.out, "runs", rid, "work"))
+            json.dump({"task": task, "overlay": "", "seconds": 5}, open(os.path.join(self.out, "runs", rid, "meta.json"), "w"))
+            done.append({"task": task, "arm": arm, "rep": rep, "run_id": rid, "cost": 0.2, "seconds": 5, "model_ids": ["claude-test-1"],
+                         "version": "9.9.9", "attempts": 1, "retries": [], "pack_hash": live.PACK_HASH})
+        live.write_key(self.out, "m", done)
+        return done
+
+    def test_second_filing_never_overwrites_the_first(self):
+        done = self.make()
+        res = os.path.join(self.tmp, "res")
+        first = live.finalize(self.out, "m", dict(STATE), done, res, log=lambda *_: None)
+        meta1 = open(os.path.join(first, "meta.json")).read()
+        second = live.finalize(self.out, "m", dict(STATE), done, res, log=lambda *_: None)
+        self.assertNotEqual(first, second)
+        self.assertTrue(second.endswith("-2"))
+        self.assertEqual(open(os.path.join(first, "meta.json")).read(), meta1)
+        m = json.loads(open(os.path.join(second, "meta.json")).read())
+        self.assertEqual((m["runs"], m["complete"], m["pack_matches"], m["run_number"]), (15, True, True, 2))
+        self.assertEqual(m["transcripts"], "sanitized")
+        for n in ("scores.csv", "key.csv", "table.md", "transcripts.tar.gz"):
+            self.assertTrue(os.path.exists(os.path.join(second, n)), n)
+        with tarfile.open(os.path.join(second, "transcripts.tar.gz")) as tf:
+            self.assertEqual(len(tf.getnames()), 30)
 
 
 if __name__ == "__main__":

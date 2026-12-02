@@ -72,7 +72,7 @@ Bunun benim kendi deponda nasıl göründüğünü de yazayım. Bu bir gözlem; 
 
 Sonuncusunun işe yaradığına dair elimde sayı yok; yalnızca ilk günlerdeki izlenimim. Bu yüzden bunu bir sonuç olarak değil, ölçmeye değer bir hipotez olarak okuyun: aşırı kural ajanı boğabilir, ve kuralların çoğu verilen işin dışında yanlış davranış üretiyor olabilir.
 
-Burada Steve Jobs'un bir hikâyesi aklıma geliyor: babası bir çitin görünmeyen arka yüzünü bile özenle yapmış, o da kimsenin görmediği yerlerin de önemli olduğunu öğrenmiş. Kod deposu da o görünmeyen yerlerden biri. Tasarımı insana bırakırım. Atölyeyi temiz tutmaksa ajanların iyi yapabileceği bir iş; yeter ki onlardan silmelerini isteyelim.
+Burada Steve Jobs'un bir hikâyesi aklıma geliyor: babası bir çitin görünmeyen arka yüzünü bile özenle yapmış, o da kimsenin görmediği yerlerin de önemli olduğunu öğrenmiş. Kod deposu da o görünmeyen yerlerden biri. Mac'lerin ve iPhone'ların içi de dışı kadar derli toplu. Ürünün nasıl görüneceğine ve ne olacağına karar vermeyi insana bırakırım. Kod deposunu, yani atölyeyi temiz tutmaksa ajanların iyi yapabileceği bir iş; yeter ki onlardan silmelerini isteyelim.
 
 ## Deneyin
 

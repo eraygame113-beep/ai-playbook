@@ -72,7 +72,7 @@ Here is how this looks in my own repository. It is an observation, not a control
 
 I have no number showing the last change helped, only my impression in the first days. Read it as a hypothesis worth measuring, not a result: too many rules can smother an agent, and many rules may cause wrong behavior outside the task they were written for.
 
-A story about Steve Jobs comes to mind here: his father built even the back of a fence neatly, and he learned that the parts nobody sees matter too. A repository is one of those parts. Design I'd keep as a human job; keeping the workshop clean is where agents can help, if they're asked to delete.
+A story about Steve Jobs comes to mind here: his father built even the back of a fence neatly, and he learned that the parts nobody sees matter too. A repository is one of those parts. Macs and iPhones are just as tidy inside as outside. Deciding what the product looks like and what it should be I'd keep as a human job; keeping the code repository, the workshop, clean is where agents can help, if they're asked to delete.
 
 ## Try it
 

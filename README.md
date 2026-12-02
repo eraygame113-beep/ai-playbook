@@ -24,6 +24,8 @@ What held (pre-registered): mess lowers the score in all three; the contradictin
 
 For people who use a coding agent (Claude Code, Codex, Gemini) on real work, or are about to. **What you get:** a two-minute test that shows whether stale instructions in your project change what your agent does, a setup that checks your project and suggests one small fix, and 13 short lessons. Two ways in: **A)** run the test below, or **B)** go to [Start](#start) and say "set me up". This repo has two parts: what we **measured** about what changes an agent's behaviour, and the **lessons** we wrote from experience before measuring anything. The long write-up of the measurements: [evals/FINDINGS.md](evals/FINDINGS.md).
 
+The short article behind these results: [English](article/en.md) · [Türkçe](article/tr.md).
+
 ## What we measured
 
 1,353 runs of fresh agents on small projects, in Claude Code, Codex and Antigravity/Gemini (plus 11 unfinished OpenCode runs), with every task and pass/fail rule committed before the runs and every transcript public. Three findings:

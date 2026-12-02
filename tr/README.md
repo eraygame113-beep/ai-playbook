@@ -28,6 +28,8 @@ Gerçek işlerinde bir kodlama ajanı (Claude Code, Codex) kullananlar ya da kul
 
 **Sonuç:** bayat ve birbiriyle çelişen talimatlar olan bir projede Claude ajanları derli toplu kopyadakinden çok daha düşük puan alıyor ve kısa bir kural dosyası bunu düzeltmiyor (diğer modeller farklı davranıyor; bkz. [FINDINGS](evals/FINDINGS.md)). İki kol da 9 üzerinden 9'un epey altında kalırsa sonucu tekrarlamışsın demektir; kollardan biri 8 ya da 9 alırsa bu bizi yalanlar, lütfen bize söyle. (Tabloda *kol*, "kural dosyasıyla" ya da "kural dosyasız" demektir; her satır bir görev; üç kontrol tablonun altında açıklanıyor.)
 
+Bu sonuçların arkasındaki kısa yazı: [Türkçe](../article/tr.md) · [English](../article/en.md).
+
 Ücretli bir Claude planı (Pro ya da üstü; ücretsiz planda Claude Code yok, [Anthropic'e göre](https://code.claude.com/docs/en/setup)), oturum açmış Claude Code, Python 3 ve macOS ya da Linux gerekir. Bu test betiği Claude Code'da çalışır; Codex tekrarlarımız `evals/run_codex.py` kullandı. Dersler her ajanla işe yarar.
 
 ```bash

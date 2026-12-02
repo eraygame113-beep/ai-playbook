@@ -4,6 +4,8 @@
 
 <h1 align="center">stale-rules</h1>
 
+<p align="center"><b>Kural no. 1: eskimiş olanı sil.</b></p>
+
 <p align="center"><b>YZ ajanlarıyla çalışmanın sana zor yoldan öğrettikleri; iki kez ödemeyesin diye yazıya döküldü.</b></p>
 
 ## Bir bakışta (1 Aralık 2026)

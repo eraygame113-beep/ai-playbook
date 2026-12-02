@@ -4,6 +4,8 @@
 
 <h1 align="center">stale-rules</h1>
 
+<p align="center"><b>Rule #1: delete the stale one.</b></p>
+
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
 <p align="center"><a href="tr/README.md">Türkçe sürüm → tr/</a></p>

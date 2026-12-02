@@ -26,7 +26,7 @@ It asks before it starts, runs each task with your file and without it in folder
 
 Expect a ceiling on the tidy tasks; the messy ones are where we saw differences. The tool is most useful once you add a task your own agent gets wrong: copy a folder under `tasks/`, write `prompt.txt` and `hidden/test_hidden.py`, and add its checks to `score.py`.
 
-**Tell us what you got**, especially if it disagrees with ours: open a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) with the command, the versions and the table.
+**Tell us what you got**, especially if it disagrees with ours: open a [replication report](https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml) with the command, the versions and the table.
 
 
 ## What is compared

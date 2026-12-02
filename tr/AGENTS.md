@@ -1,4 +1,4 @@
-# ai-playbook
+# stale-rules
 
 YZ ajanlarıyla çalışmak için dersler. Okurun sorularını `lessons/` klasöründen cevapla (liste `README.md`'de) ve kullandığın dersin adını söyle. İlk kurulum için `SETUP.md`'yi izle.
 

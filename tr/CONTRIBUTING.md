@@ -2,7 +2,7 @@
 
 Öneriler, düzeltmeler ve yeni dersler, kimden gelirse gelsin, hoş karşılanır.
 
-**En hızlı yol:** [öneri formuyla](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=suggestion.yml) bir issue aç. Neyin yanlış, eksik ya da belirsiz olduğunu ve nerede olduğunu yaz.
+**En hızlı yol:** [öneri formuyla](https://github.com/eraygame113-beep/stale-rules/issues/new?template=suggestion.yml) bir issue aç. Neyin yanlış, eksik ya da belirsiz olduğunu ve nerede olduğunu yaz.
 
 **Metni kendin değiştirmek istersen:** depoyu fork'la, düzenle ve pull request aç. Bunu hiç yapmadıysan ajanın sana adım adım gösterebilir.
 

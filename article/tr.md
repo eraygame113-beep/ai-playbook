@@ -79,14 +79,14 @@ Burada Steve Jobs'un bir hikâyesi aklıma geliyor: babası bir çitin görünme
 Kural dosyanızdaki eskimiş bir satır ajanınızın yaptığını değiştiriyor mu? İki dakika kadar sürer (Claude Code ve ücretli bir plan, Python 3, macOS ya da Linux gerekiyor):
 
 ```bash
-git clone https://github.com/eraygame113-beep/ai-playbook
-cd ai-playbook
+git clone https://github.com/eraygame113-beep/stale-rules
+cd stale-rules
 python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy
 ```
 
-Ne çıktığını bana yazın; benim sonucumla çelişiyorsa daha da iyi. Sonucu depoda bir [tekrar raporu](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) olarak paylaşabilirsiniz.
+Ne çıktığını bana yazın; benim sonucumla çelişiyorsa daha da iyi. Sonucu depoda bir [tekrar raporu](https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml) olarak paylaşabilirsiniz.
 
-Yöntem, bütün tablolar, her turdan önce koyduğum geçti/kaldı kuralları ve ayrıntılar [bulgular sayfasında](https://github.com/eraygame113-beep/ai-playbook/blob/main/evals/FINDINGS.md); 1.353 denemenin hepsi kayıtlarıyla birlikte [depoda](https://github.com/eraygame113-beep/ai-playbook/tree/main/evals). Başlıca sınırlar: projeler küçük, dağınıklığı ben kurdum, Claude'da her koşulda 3 ila 15, diğer araçlarda 10 ila 60 deneme var, diğer araçlarda araç ve model birlikte değişiyor.
+Yöntem, bütün tablolar, her turdan önce koyduğum geçti/kaldı kuralları ve ayrıntılar [bulgular sayfasında](https://github.com/eraygame113-beep/stale-rules/blob/main/evals/FINDINGS.md); 1.353 denemenin hepsi kayıtlarıyla birlikte [depoda](https://github.com/eraygame113-beep/stale-rules/tree/main/evals). Başlıca sınırlar: projeler küçük, dağınıklığı ben kurdum, Claude'da her koşulda 3 ila 15, diğer araçlarda 10 ila 60 deneme var, diğer araçlarda araç ve model birlikte değişiyor.
 
 [1] Xu ve Wu, "Stale Instruction Files Override the Code in Coding Agents: A One-Sentence Fix", arXiv 2610.30571, Ekim 2026. https://arxiv.org/abs/2610.30571
 

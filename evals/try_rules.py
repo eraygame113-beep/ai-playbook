@@ -71,7 +71,7 @@ def main():
     print(f"Transcripts and the agents' final files: {out}")
     print("Checks per task are listed in evals/README.md. With one run per cell, a one-point gap is noise.")
     print("Please paste this table into a replication report, whatever it says: "
-          "https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml")
+          "https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml")
 
 
 if __name__ == "__main__":

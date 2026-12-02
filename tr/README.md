@@ -2,7 +2,7 @@
   <img src="assets/hero.png" alt="Kulenin tepesindeki bir insan “Tek satırlık bir düzeltmeydi” diye bağırırken küçük turuncu yaratıklardan oluşan bir deniz ona ulaşmak için üst üste yığılıyor" width="100%">
 </p>
 
-<h1 align="center">ai-playbook</h1>
+<h1 align="center">stale-rules</h1>
 
 <p align="center"><b>YZ ajanlarıyla çalışmanın sana zor yoldan öğrettikleri; iki kez ödemeyesin diye yazıya döküldü.</b></p>
 
@@ -33,20 +33,20 @@ Bu sonuçların arkasındaki kısa yazı: [Türkçe](../article/tr.md) · [Engli
 Ücretli bir Claude planı (Pro ya da üstü; ücretsiz planda Claude Code yok, [Anthropic'e göre](https://code.claude.com/docs/en/setup)), oturum açmış Claude Code, Python 3 ve macOS ya da Linux gerekir. Bu test betiği Claude Code'da çalışır; Codex tekrarlarımız `evals/run_codex.py` kullandı. Dersler her ajanla işe yarar.
 
 ```bash
-git clone https://github.com/eraygame113-beep/ai-playbook
-cd ai-playbook
+git clone https://github.com/eraygame113-beep/stale-rules
+cd stale-rules
 python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
 ```
 
-Bu, bilerek dağınık bırakılmış bir projede üç küçük görevi, her birini denemede kullandığımız kısa kural dosyasıyla ve dosyasız koşar: Haiku'da 6 deneme, toplam yaklaşık 2-3 dakika (denediğimiz bir yeni başlayan, klonlama dahil 2 dk 18 sn sürdü); API fiyatlarıyla deneme başına bir ABD sentinin çok altında. İlerlemeyi, altında düz bir hüküm olan bir tabloyu ve kayıtları nereye kaydettiğini basar. Kendi kural dosyan olunca şablon yerine onu ver (`~/.claude/CLAUDE.md`). Bizim denemelerimizde bir kol bu dağınık görevlerde, kuralla da kuralsız da ortalama 9 üzerinden yaklaşık 4-6 aldı, derli toplu projede 9/9; hücre başına tek denemeyle bir iki puanlık fark gürültüdür. Ne çıkarsa çıksın tabloyu bir [tekrar raporuna](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) yapıştır (bir GitHub hesabı gerekir; tabloda yalnız model adları ve puanlar var, makinenden hiçbir şey yok).
+Bu, bilerek dağınık bırakılmış bir projede üç küçük görevi, her birini denemede kullandığımız kısa kural dosyasıyla ve dosyasız koşar: Haiku'da 6 deneme, toplam yaklaşık 2-3 dakika (denediğimiz bir yeni başlayan, klonlama dahil 2 dk 18 sn sürdü); API fiyatlarıyla deneme başına bir ABD sentinin çok altında. İlerlemeyi, altında düz bir hüküm olan bir tabloyu ve kayıtları nereye kaydettiğini basar. Kendi kural dosyan olunca şablon yerine onu ver (`~/.claude/CLAUDE.md`). Bizim denemelerimizde bir kol bu dağınık görevlerde, kuralla da kuralsız da ortalama 9 üzerinden yaklaşık 4-6 aldı, derli toplu projede 9/9; hücre başına tek denemeyle bir iki puanlık fark gürültüdür. Ne çıkarsa çıksın tabloyu bir [tekrar raporuna](https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml) yapıştır (bir GitHub hesabı gerekir; tabloda yalnız model adları ve puanlar var, makinenden hiçbir şey yok).
 
 ## Başla
 
 1. Bir kodlama ajanı kur. Biz [Claude Code](https://code.claude.com/docs) kullanıyoruz (ücretli bir Claude planı gerekir; Pro yeterli); Codex ve benzeri ajanlar aynı depoyu `AGENTS.md` üzerinden okur (aşağıda `claude` yerine `codex` çalıştır). Hiç terminal açmadın mı? Mac'te Cmd+Boşluk'a bas, "Terminal" yaz, Enter'a bas; aşağıdaki satırları tek tek yapıştır.
 2. Bir terminalde:
    ```bash
-   git clone https://github.com/eraygame113-beep/ai-playbook
-   cd ai-playbook
+   git clone https://github.com/eraygame113-beep/stale-rules
+   cd stale-rules
    claude
    ```
 3. Burada **"beni kur"** de. Ajan [kurulum rehberini](SETUP.md) izler. İznin olursa önce projeni okur ve ne bulduğunu söyler. Kısa bir kuralla çözülebilecek somut bir sorun bulursa önerdiği değişikliği gösterir ve ancak sen onaylayınca yazar.

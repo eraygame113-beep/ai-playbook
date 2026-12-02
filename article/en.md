@@ -79,14 +79,14 @@ A story about Steve Jobs comes to mind here: his father built even the back of a
 Does a stale line in your rules file change what your agent does? Find out in about two minutes (Claude Code on a paid plan, Python 3, macOS or Linux):
 
 ```bash
-git clone https://github.com/eraygame113-beep/ai-playbook
-cd ai-playbook
+git clone https://github.com/eraygame113-beep/stale-rules
+cd stale-rules
 python3 evals/try_rules.py ~/.claude/CLAUDE.md --messy
 ```
 
-Then tell me what you got, especially if it disagrees with me, in a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml).
+Then tell me what you got, especially if it disagrees with me, in a [replication report](https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml).
 
-The method, every table, the pass or fail rules I set before each round and the details are on the [findings page](https://github.com/eraygame113-beep/ai-playbook/blob/main/evals/FINDINGS.md); all 1,353 runs, with transcripts or tool traces, are in the [repository](https://github.com/eraygame113-beep/ai-playbook/tree/main/evals). The main limits: small projects, mess I built, 3 to 15 runs per condition in Claude and 10 to 60 in the other tools, and in the other tools the tool and the model change together.
+The method, every table, the pass or fail rules I set before each round and the details are on the [findings page](https://github.com/eraygame113-beep/stale-rules/blob/main/evals/FINDINGS.md); all 1,353 runs, with transcripts or tool traces, are in the [repository](https://github.com/eraygame113-beep/stale-rules/tree/main/evals). The main limits: small projects, mess I built, 3 to 15 runs per condition in Claude and 10 to 60 in the other tools, and in the other tools the tool and the model change together.
 
 [1] Xu and Wu, "Stale Instruction Files Override the Code in Coding Agents: A One-Sentence Fix", arXiv 2610.30571, October 2026. https://arxiv.org/abs/2610.30571
 

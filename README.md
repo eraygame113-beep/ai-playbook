@@ -2,7 +2,7 @@
   <img src="assets/hero.png" alt="A person on a tower shouts “It was a one-line fix” while a sea of small orange creatures piles up to reach them" width="100%">
 </p>
 
-<h1 align="center">ai-playbook</h1>
+<h1 align="center">stale-rules</h1>
 
 <p align="center"><b>What working with AI agents teaches you the hard way, written down so you don't have to pay for it twice.</b></p>
 
@@ -41,22 +41,22 @@ Small samples (3 to 15 runs per cell), projects we or other agents built, and th
 You need Claude Code on a paid plan (Pro or above; the free plan doesn't include it, [per Anthropic](https://code.claude.com/docs/en/setup)), Python 3, and macOS or Linux. (Our Codex reruns used `evals/run_codex.py`; the quick script below is Claude Code only.)
 
 ```bash
-git clone https://github.com/eraygame113-beep/ai-playbook
-cd ai-playbook
+git clone https://github.com/eraygame113-beep/stale-rules
+cd stale-rules
 python3 evals/try_rules.py templates/CLAUDE-short.md --messy --yes
 ```
 
 It runs three small tasks in a deliberately messy copy of a project, each once with and once without a short rules file (`templates/CLAUDE-short.md`, the one from the experiment): 6 runs on Haiku, about 2–3 minutes, well under one US cent per run at API prices. Pass your own `~/.claude/CLAUDE.md` instead to test yours.
 
-**What you should see:** both rows ("with the rules file", "without") well under 9 of 9, about 4–6 each, because the messy project hurts with or without rules; a gap of a point or two between them is noise. If either scores 8 or 9, that contradicts us. The script prints a table, a one-line verdict and a legend. Paste the table into a [replication report](https://github.com/eraygame113-beep/ai-playbook/issues/new?template=replication.yml) whatever it says (needs a GitHub account; the table holds only model names and scores).
+**What you should see:** both rows ("with the rules file", "without") well under 9 of 9, about 4–6 each, because the messy project hurts with or without rules; a gap of a point or two between them is noise. If either scores 8 or 9, that contradicts us. The script prints a table, a one-line verdict and a legend. Paste the table into a [replication report](https://github.com/eraygame113-beep/stale-rules/issues/new?template=replication.yml) whatever it says (needs a GitHub account; the table holds only model names and scores).
 
 ## Start
 
 1. Install a coding agent. We use [Claude Code](https://code.claude.com/docs); Codex and similar agents read the same repo through `AGENTS.md` (run `codex` instead of `claude` below). Never opened a terminal? On a Mac press Cmd+Space, type "Terminal", press Enter; paste the lines below one at a time.
 2. In a terminal:
    ```bash
-   git clone https://github.com/eraygame113-beep/ai-playbook
-   cd ai-playbook
+   git clone https://github.com/eraygame113-beep/stale-rules
+   cd stale-rules
    claude
    ```
 3. Say **"set me up"** here. The agent follows [the setup guide](SETUP.md). With your permission, it first reads your project and reports what it found. For a concrete problem that a short rule can solve, it shows you the proposed change and writes it only after you approve.

@@ -4,8 +4,8 @@ import html
 
 W, LH, PAD, TOP = 900, 21, 22, 52
 SCRIPT = [  # (kind, text, seconds before this line appears)
-    ("cmd", "$ git clone https://github.com/eraygame113-beep/ai-playbook", 0.5),
-    ("cmd", "$ cd ai-playbook && claude", 1.5),
+    ("cmd", "$ git clone https://github.com/eraygame113-beep/stale-rules", 0.5),
+    ("cmd", "$ cd stale-rules && claude", 1.5),
     ("you", "> set me up", 2.0),
     ("ai", "Three quick questions:", 2.5),
     ("ai", "1. What do you build? \"Nothing yet\" is a fine answer.", 0.6),
@@ -34,7 +34,7 @@ out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W
        f'<rect width="{W}" height="{H}" rx="10" fill="#17141f"/>',
        f'<rect width="{W}" height="32" rx="10" fill="#2a2536"/><rect y="22" width="{W}" height="10" fill="#2a2536"/>',
        '<circle cx="20" cy="16" r="6" fill="#ff5f57"/><circle cx="40" cy="16" r="6" fill="#febc2e"/><circle cx="60" cy="16" r="6" fill="#28c840"/>',
-       f'<text x="{W/2}" y="20" fill="#9a93ab" text-anchor="middle" font-size="12">ai-playbook: "set me up" (real run, shortened)</text>']
+       f'<text x="{W/2}" y="20" fill="#9a93ab" text-anchor="middle" font-size="12">stale-rules: "set me up" (real run, shortened)</text>']
 t = 0.0
 for i, (kind, text, gap) in enumerate(SCRIPT):
     t += gap

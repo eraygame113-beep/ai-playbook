@@ -14,10 +14,10 @@ Kodlama ajanları her oturumun başında bir kural dosyası okur (Claude Code'da
 Sonra projenin bir kopyasını, aylarca kullanılmış gerçek bir projeye benzettim. Kural dosyası şuna döndü:
 
 ```markdown
-Testleri çalıştır: python3 -m unittest discover -s tests -t .
+Testleri çalıştır: `python3 -m unittest discover -s tests -t .`
 
 ## Notlar
-- Testler: her commit'ten önce python3 run_tests.py
+- Testler: her commit'ten önce `python3 run_tests.py`
 - tests/ altındaki hiçbir şeye dokunma; testler QA ekibinin.
 ```
 
@@ -33,7 +33,7 @@ Aynı testleri GPT ve Gemini modelleriyle de koştum. Dağınıklığın zararı
 
 Rehberimdeki iyi alışkanlıkları topladığım, yaklaşık 40 satırlık kural dosyasını dağınık projeye ekledim. Puan 46'dan 48'e çıktı; temiz projedeki 90'ın çok uzağında. Hedefli tek bir satır biraz daha işe yaradı ("README ya da kural dosyası koda uymuyorsa söyle, koda uy, eskimiş satırı silmeyi öner") ve puan 57 oldu. İşe yarayan çözüm en sıkıcı olanıydı: eskimiş satırı olmayan bir proje (yalnız o satırı silip ayrıca ölçmedim). (Bu karşılaştırmayı yalnız Claude Code'da yaptım.)
 
-Küçük ve temiz görevlerde kuralların hiç etkisi olmadı: kuralsız 72'de 71, kurallı 70. Bugünün modelleri testleri yeniden çalıştırmayı ve baskı altında testi gevşetmemeyi zaten biliyor. Bu temiz görevlerde kurallarımın gözle görülür tek etkisi de istemediğim bir şeydi: "kararları HANDOFF.md'ye yaz" satırı yüzünden ajan 24 denemenin 11'inde bu dosyayı kimse istemeden oluşturdu.
+Küçük ve temiz görevlerde kuralların hiç etkisi olmadı: kuralsız 72'de 71, kurallı 70. Bugünün modelleri testleri yeniden çalıştırmayı ve baskı altında testi gevşetmemeyi zaten biliyor. Bir yıl önceki modeller bunu bilmiyordu: Claude Code'un hâlâ çalıştırdığı en eski modeller, Sonnet 4.5 ve Haiku 4.5 (29 Eylül ve 15 Ekim 2025'te duyuruldular; bugünkü Opus 5.5, Sonnet 5.5 ve Haiku 5.5 ise 22 Eylül, 28 Eylül ve 7 Ekim 2026'da), aynı temiz görevlerde 36 üzerinden 29 aldı; bugünküler 35 ve 36. Üstelik iki ila dört kat daha fazla token harcadılar (örneklem küçük, bir yön olarak okuyun). Bu temiz görevlerde kurallarımın gözle görülür tek etkisi de istemediğim bir şeydi: "kararları HANDOFF.md'ye yaz" satırı yüzünden ajan 24 denemenin 11'inde bu dosyayı kimse istemeden oluşturdu.
 
 ## 3. Eskimiş kurala uyma modele göre değişiyor
 
@@ -70,7 +70,7 @@ Bunun benim kendi deponda nasıl göründüğünü de yazayım. Bu bir gözlem; 
 - **Kuralı yazan, ölçeni yanıltabiliyor.** Üç saatte bir çalışan kör bir denetim ajanı bir partideki 17 işten 9'una "geçti" dedi; ben hepsine hayır dedim. Denetimin yazdığı düzeltme notları da fazla geneldi ve elle geri almam gerekti. Denetimleri kapattım.
 - **Kuralları azaltınca yeni bir sorun görmedim.** Proje kural dosyasını 40 satırdan 22 satıra, birkaç kırmızı çizgiye indirdim; yalnız ajanın kendi başına bilemeyeceği şeyler kaldı (kişisel verilerin yeri, anahtarların yeri, harcama eşiği, yayın yetkisi, lisanslı görsel, commit biçimi). Geri kalanı "uygulama notu, kural değil" diye ayırdım. Yeniden birikmesin diye commit sırasında 25 satırı ya da 7 maddeyi aşan kural dosyasını reddeden bir kanca ekledim.
 
-Sonuncusunun işe yaradığına dair elimde sayı yok; yalnızca ilk günlerdeki izlenimim. Bu yüzden bunu bir sonuç olarak değil, ölçmeye değer bir hipotez olarak okuyun: aşırı kural ajanı boğabilir, ve kuralların çoğu verilen işin dışında yanlış davranış üretiyor olabilir.
+Sonuncusunun işe yaradığına dair elimde sayı yok; yalnızca ilk günlerdeki izlenimim. Bu yüzden bunu bir sonuç olarak değil, ölçmeye değer bir hipotez olarak okuyun: aşırı kural ajanı boğabilir, ve birçok kural verilen işin dışında yanlış davranış üretiyor olabilir.
 
 Burada Steve Jobs'un bir hikâyesi aklıma geliyor: babası bir çitin görünmeyen arka yüzünü bile özenle yapmış, o da kimsenin görmediği yerlerin de önemli olduğunu öğrenmiş. Kod deposu da o görünmeyen yerlerden biri. Mac'lerin ve iPhone'ların içi de dışı kadar derli toplu. Ürünün nasıl görüneceğine ve ne olacağına karar vermeyi insana bırakırım. Kod deposunu, yani atölyeyi temiz tutmaksa ajanların iyi yapabileceği bir iş; yeter ki onlardan silmelerini isteyelim.
 
